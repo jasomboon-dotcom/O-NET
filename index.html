@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศูนย์รวมลิงค์ฝึกทำข้อสอบ O-NET</title>
+    
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- โหลดฟอนต์ภาษาไทย 'Prompt' และ 'Sarabun' จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- โหลดไอคอนจาก Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- ตั้งค่า Font Family ให้กับ Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- แถบส่วนหัว (Header) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-200">
+                    <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">คลังข้อสอบ O-NET ออนไลน์</h1>
+                    <p class="text-xs sm:text-sm text-slate-500">รวมลิงค์แบบทดสอบเพื่อเตรียมความพร้อมสำหรับนักเรียน</p>
+                </div>
+            </div>
+
+            <!-- ปุ่มรีเซ็ตค่าเริ่มต้น -->
+            <button onclick="openResetModal()" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>รีเซ็ตค่าเริ่มต้น</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ส่วนเนื้อหาหลัก (Main Content) -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        
+        <!-- แถบแสดงจำนวนข้อสอบและคำแนะนำ -->
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                <h2 class="text-lg font-semibold text-slate-800">รายการชุดข้อสอบทั้งหมด (<span id="exam-count">0</span>)</h2>
+            </div>
+            <span class="text-xs text-slate-400 hidden sm:inline">ข้อมูลถูกบันทึกอัตโนมัติบนเบราว์เซอร์นี้</span>
+        </div>
+
+        <!-- ตารางแสดงการ์ดข้อสอบ (Grid Layout) -->
+        <div id="exam-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- การ์ดจะถูกสร้างขึ้นที่นี่ด้วย JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- ส่วนท้ายเว็บ (Footer) -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm text-slate-500">
+            <p>สื่อการเรียนรู้และเตรียมความพร้อมการทดสอบทางการศึกษาระดับชาติขั้นพื้นฐาน (O-NET)</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: หน้าต่างสำหรับ เพิ่ม / แก้ไข ลิงค์ข้อสอบ -->
+    <!-- ===================================================================== -->
+    <div id="form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden border border-slate-100 transform transition-all">
+            <!-- หัวข้อ Modal -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div id="modal-icon-bg" class="p-2 bg-indigo-100 text-indigo-600 rounded-lg">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    </div>
+                    <h3 id="modal-title" class="text-lg font-semibold text-slate-800">เพิ่มลิงค์ข้อสอบใหม่</h3>
+                </div>
+                <button onclick="closeFormModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200/50 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- ฟอร์มกรอกข้อมูล -->
+            <form id="exam-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="edit-id" value="">
+
+                <!-- ช่องกรอกชื่อข้อสอบ -->
+                <div>
+                    <label for="exam-name" class="block text-sm font-medium text-slate-700 mb-1.5">
+                        ชื่อข้อสอบ / ชื่อลิงค์ <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="exam-name" required placeholder="เช่น ลองทำข้อสอบวิชาภาษาอังกฤษ"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-slate-800 placeholder:text-slate-400">
+                </div>
+
+                <!-- ช่องกรอก URL / ชื่อไฟล์ -->
+                <div>
+                    <label for="exam-url" class="block text-sm font-medium text-slate-700 mb-1.5">
+                        URL หรือ ชื่อไฟล์ HTML <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="exam-url" required placeholder="เช่น o_net-english.html หรือ https://..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-slate-800 placeholder:text-slate-400 font-mono text-sm">
+                    <p class="mt-1.5 text-xs text-slate-500">ระบุชื่อไฟล์ที่อยู่ในโฟลเดอร์เดียวกัน หรือลิงค์เว็บไซต์ภายนอก</p>
+                </div>
+
+                <!-- เลือกหมวดหมู่ไอคอน (เสริมความสวยงาม) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">เลือกไอคอนประจำวิชา</label>
+                    <div class="grid grid-cols-5 gap-2" id="icon-selector">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="exam-icon" value="flask-conical" class="peer sr-only" checked>
+                            <div class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-600 text-slate-500 hover:bg-slate-50 transition-all" title="วิทยาศาสตร์">
+                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="exam-icon" value="calculator" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-600 text-slate-500 hover:bg-slate-50 transition-all" title="คณิตศาสตร์">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="exam-icon" value="languages" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-600 text-slate-500 hover:bg-slate-50 transition-all" title="ภาษา">
+                                <i data-lucide="languages" class="w-5 h-5"></i>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="exam-icon" value="globe" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-600 text-slate-500 hover:bg-slate-50 transition-all" title="สังคมศึกษา">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="exam-icon" value="book-open" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-600 text-slate-500 hover:bg-slate-50 transition-all" title="ทั่วไป">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ปุ่มบันทึกและยกเลิก -->
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
+                    <button type="button" onclick="closeFormModal()"
+                        class="px-4 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                        ยกเลิก
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm shadow-indigo-200 transition-colors flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>บันทึกข้อมูล</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: หน้าต่างยืนยันการลบ / รีเซ็ต (แทนการใช้ confirm() ของเบราว์เซอร์) -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-100 text-center">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-rose-100 text-rose-600 mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">ยืนยันการดำเนินการ</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 mb-6">คุณต้องการดำเนินการนี้ใช่หรือไม่?</p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                    ยกเลิก
+                </button>
+                <button id="confirm-action-btn" class="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-sm shadow-rose-200 transition-colors">
+                    ยืนยัน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION: แจ้งเตือนสถานะมุมขวาล่าง -->
+    <!-- ===================================================================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toast-message">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC -->
+    <!-- ===================================================================== -->
+    <script>
+        // คีย์สำหรับเก็บข้อมูลใน localStorage
+        const STORAGE_KEY = 'onet_exam_links_v1';
+
+        // ข้อมูลเริ่มต้นตามที่กำหนด
+        const DEFAULT_LINKS = [
+            {
+                id: 'default-1',
+                title: 'ลองทำข้อสอบวิชาวิทยาศาสตร์',
+                url: 'o_net-science.html',
+                icon: 'flask-conical',
+                colorTheme: 'emerald'
+            },
+            {
+                id: 'default-2',
+                title: 'ลองทำข้อสอบวิชาคณิตศาสตร์',
+                url: 'o_net-math.html',
+                icon: 'calculator',
+                colorTheme: 'blue'
+            }
+        ];
+
+        // ชุดสีสำหรับตกแต่งการ์ดแต่ละวิชาให้ดูมีชีวิตชีวา
+        const COLOR_THEMES = {
+            'flask-conical': { bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'group-hover:border-emerald-300', badge: 'bg-emerald-100 text-emerald-700' },
+            'calculator': { bg: 'bg-blue-50', text: 'text-blue-600', border: 'group-hover:border-blue-300', badge: 'bg-blue-100 text-blue-700' },
+            'languages': { bg: 'bg-purple-50', text: 'text-purple-600', border: 'group-hover:border-purple-300', badge: 'bg-purple-100 text-purple-700' },
+            'globe': { bg: 'bg-amber-50', text: 'text-amber-600', border: 'group-hover:border-amber-300', badge: 'bg-amber-100 text-amber-700' },
+            'book-open': { bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'group-hover:border-indigo-300', badge: 'bg-indigo-100 text-indigo-700' }
+        };
+
+        let examLinks = [];
+
+        // โหลดข้อมูลเมื่อเปิดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLinksFromStorage();
+            renderGrid();
+        });
+
+        // ดึงข้อมูลจาก localStorage (ถ้าไม่มีให้ใช้ค่าเริ่มต้น)
+        function loadLinksFromStorage() {
+            try {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    examLinks = JSON.parse(savedData);
+                } else {
+                    examLinks = [...DEFAULT_LINKS];
+                    saveLinksToStorage();
+                }
+            } catch (error) {
+                console.error('Error reading from localStorage:', error);
+                examLinks = [...DEFAULT_LINKS];
+            }
+        }
+
+        // บันทึกข้อมูลลง localStorage
+        function saveLinksToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(examLinks));
+            } catch (error) {
+                console.error('Error saving to localStorage:', error);
+                showToast('ไม่สามารถบันทึกข้อมูลลงเครื่องได้');
+            }
+        }
+
+        // ฟังก์ชันวาดการ์ดทั้งหมดลงบนหน้าเว็บ
+        function renderGrid() {
+            const grid = document.getElementById('exam-grid');
+            const countSpan = document.getElementById('exam-count');
+            
+            grid.innerHTML = '';
+            countSpan.textContent = examLinks.length;
+
+            // 1. สร้างการ์ดสำหรับแต่ละข้อสอบ
+            examLinks.forEach((item, index) => {
+                const iconName = item.icon || detectIconFromTitle(item.title);
+                const theme = COLOR_THEMES[iconName] || COLOR_THEMES['book-open'];
+
+                const card = document.createElement('div');
+                card.className = `group relative bg-white rounded-2xl border border-slate-200 ${theme.border} shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden`;
+
+                card.innerHTML = `
+                    <!-- ส่วนคลิกเพื่อเปิดลิงค์ข้อสอบ -->
+                    <a href="${escapeHTML(item.url)}" class="block p-6 flex-grow focus:outline-none">
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div class="p-3.5 rounded-2xl ${theme.bg} ${theme.text} transition-transform duration-200 group-hover:scale-105">
+                                <i data-lucide="${iconName}" class="w-7 h-7"></i>
+                            </div>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                                ชุดที่ ${index + 1}
+                            </span>
+                        </div>
+                        
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-indigo-600 transition-colors line-clamp-2 mb-2">
+                            ${escapeHTML(item.title)}
+                        </h3>
+                        
+                        <div class="flex items-center gap-1.5 text-xs text-slate-400 font-mono truncate">
+                            <i data-lucide="link" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                            <span class="truncate">${escapeHTML(item.url)}</span>
+                        </div>
+                    </a>
+
+                    <!-- แถบเครื่องมือด้านล่างการ์ด (เริ่มทำข้อสอบ / แก้ไข / ลบ) -->
+                    <div class="px-6 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+                        <a href="${escapeHTML(item.url)}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
+                            <span>เริ่มทำข้อสอบ</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+
+                        <div class="flex items-center gap-1">
+                            <button onclick="openEditModal('${item.id}')" title="แก้ไขลิงค์" 
+                                class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="openDeleteModal('${item.id}', '${escapeHTML(item.title)}')" title="ลบลิงค์" 
+                                class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // 2. สร้างการ์ด "+ (กดเพื่อเพิ่มลิงค์ใหม่)" ต่อท้ายสุดเสมอ
+            const addCard = document.createElement('button');
+            addCard.type = 'button';
+            addCard.onclick = openAddModal;
+            addCard.className = "group min-h-[210px] rounded-2xl border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-white/50 hover:bg-indigo-50/40 p-6 flex flex-col items-center justify-center text-center transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-400";
+            
+            addCard.innerHTML = `
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 group-hover:bg-indigo-600 text-slate-500 group-hover:text-white flex items-center justify-center mb-3 transition-all duration-200 shadow-sm group-hover:scale-110">
+                    <i data-lucide="plus" class="w-8 h-8"></i>
+                </div>
+                <span class="text-base font-bold text-slate-700 group-hover:text-indigo-700 transition-colors">
+                    + กดเพื่อเพิ่มลิงค์ใหม่
+                </span>
+                <span class="text-xs text-slate-400 mt-1">
+                    เพิ่มชุดข้อสอบหรือแบบฝึกหัดเพิ่มเติม
+                </span>
+            `;
+            grid.appendChild(addCard);
+
+            // สั่งให้ Lucide วาดไอคอนทั้งหมดใหม่
+            lucide.createIcons();
+        }
+
+        // เดาไอคอนอัตโนมัติจากชื่อวิชา (กรณีผู้ใช้ไม่ได้เลือก)
+        function detectIconFromTitle(title) {
+            if (title.includes('วิทย์')) return 'flask-conical';
+            if (title.includes('คณิต')) return 'calculator';
+            if (title.includes('อังกฤษ') || title.includes('ไทย') || title.includes('ภาษา')) return 'languages';
+            if (title.includes('สังคม') || title.includes('ประวัติ')) return 'globe';
+            return 'book-open';
+        }
+
+        // =====================================================================
+        // การจัดการ Modal เพิ่ม / แก้ไข
+        // =====================================================================
+        function openAddModal() {
+            document.getElementById('edit-id').value = '';
+            document.getElementById('exam-name').value = '';
+            document.getElementById('exam-url').value = '';
+            document.querySelector('input[name="exam-icon"][value="book-open"]').checked = true;
+            
+            document.getElementById('modal-title').textContent = 'เพิ่มลิงค์ข้อสอบใหม่';
+            const modal = document.getElementById('form-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => document.getElementById('exam-name').focus(), 100);
+        }
+
+        function openEditModal(id) {
+            const item = examLinks.find(link => link.id === id);
+            if (!item) return;
+
+            document.getElementById('edit-id').value = item.id;
+            document.getElementById('exam-name').value = item.title;
+            document.getElementById('exam-url').value = item.url;
+            
+            const iconRadio = document.querySelector(`input[name="exam-icon"][value="${item.icon || 'book-open'}"]`);
+            if (iconRadio) iconRadio.checked = true;
+
+            document.getElementById('modal-title').textContent = 'แก้ไขข้อมูลลิงค์ข้อสอบ';
+            const modal = document.getElementById('form-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFormModal() {
+            const modal = document.getElementById('form-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // บันทึกข้อมูลเมื่อกด Submit ฟอร์ม
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const editId = document.getElementById('edit-id').value;
+            const title = document.getElementById('exam-name').value.trim();
+            const url = document.getElementById('exam-url').value.trim();
+            const selectedIcon = document.querySelector('input[name="exam-icon"]:checked').value;
+
+            if (!title || !url) return;
+
+            if (editId) {
+                // โหมดแก้ไขรายการเดิม
+                const index = examLinks.findIndex(item => item.id === editId);
+                if (index !== -1) {
+                    examLinks[index] = {
+                        ...examLinks[index],
+                        title: title,
+                        url: url,
+                        icon: selectedIcon
+                    };
+                    showToast('แก้ไขข้อมูลลิงค์เรียบร้อยแล้ว');
+                }
+            } else {
+                // โหมดเพิ่มรายการใหม่
+                const newItem = {
+                    id: 'exam-' + Date.now(),
+                    title: title,
+                    url: url,
+                    icon: selectedIcon
+                };
+                examLinks.push(newItem);
+                showToast('เพิ่มลิงค์ข้อสอบใหม่เรียบร้อยแล้ว');
+            }
+
+            saveLinksToStorage();
+            renderGrid();
+            closeFormModal();
+        }
+
+        // =====================================================================
+        // การจัดการ Modal ยืนยันการลบ และ รีเซ็ต
+        // =====================================================================
+        function openDeleteModal(id, title) {
+            document.getElementById('confirm-title').textContent = 'ยืนยันการลบลิงค์';
+            document.getElementById('confirm-message').textContent = `คุณต้องการลบ "${title}" ออกจากรายการใช่หรือไม่?`;
+            
+            const confirmBtn = document.getElementById('confirm-action-btn');
+            confirmBtn.onclick = () => {
+                examLinks = examLinks.filter(item => item.id !== id);
+                saveLinksToStorage();
+                renderGrid();
+                closeConfirmModal();
+                showToast('ลบลิงค์เรียบร้อยแล้ว');
+            };
+
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openResetModal() {
+            document.getElementById('confirm-title').textContent = 'รีเซ็ตกลับเป็นค่าเริ่มต้น';
+            document.getElementById('confirm-message').textContent = 'ลิงค์ที่คุณเพิ่มเข้ามาใหม่ทั้งหมดจะถูกลบ และกลับไปแสดงเฉพาะวิชาวิทยาศาสตร์และคณิตศาสตร์เริ่มต้น ยืนยันหรือไม่?';
+            
+            const confirmBtn = document.getElementById('confirm-action-btn');
+            confirmBtn.onclick = () => {
+                examLinks = [...DEFAULT_LINKS];
+                saveLinksToStorage();
+                renderGrid();
+                closeConfirmModal();
+                showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว');
+            };
+
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ปิด Modal เมื่อกดปุ่ม ESC บนคีย์บอร์ด
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeFormModal();
+                closeConfirmModal();
+            }
+        });
+
+        // แสดงแจ้งเตือน Toast มุมขวาล่าง
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // ป้องกัน XSS เมื่อแสดงข้อความที่ผู้ใช้กรอก
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>
