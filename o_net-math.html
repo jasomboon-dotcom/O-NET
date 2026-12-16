@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบทดสอบออนไลน์ O-NET วิชาคณิตศาสตร์ ป.6 (สทศ.)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* เศษส่วนคณิตศาสตร์ */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.9em;
+      line-height: 1.1;
+      margin: 0 3px;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px;
+    }
+    .frac > span:last-child {
+      padding: 0 3px;
+    }
+
+    /* กระดาษคำตอบ 2B */
+    .bubble-2b {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1.5px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background-color: #ffffff;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .bubble-2b.filled {
+      background: radial-gradient(circle at 35% 35%, #475569 0%, #1e293b 65%, #090d16 100%);
+      border-color: #0f172a;
+      color: #f8fafc;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ตารางฝนตัวเลข O-NET */
+    .grid-bubble {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 1.5px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .grid-bubble:hover {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .grid-bubble.filled {
+      background: radial-gradient(circle at 35% 35%, #334155 0%, #0f172a 75%);
+      border-color: #020617;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Animation เตือนเวลาใกล้หมด */
+    @keyframes pulse-urgent {
+      0%, 100% { background-color: #dc2626; transform: scale(1); }
+      50% { background-color: #991b1b; transform: scale(1.03); }
+    }
+    .timer-urgent {
+      animation: pulse-urgent 1s infinite;
+      color: #ffffff !important;
+    }
+
+    /* Print Styles สำหรับพิมพ์รายงานผลลงกระดาษ A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .print-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 10px !important;
+      }
+      .print-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. หน้าลงทะเบียนผู้เข้าสอบ ==================== -->
+  <div id="screen-start" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-amber-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full mb-2 tracking-wide">
+              NIETS TEST BLUEPRINT • O-NET ป.6
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              ระบบทดสอบออนไลน์ วิชาคณิตศาสตร์ ป.6
+            </h1>
+            <p class="text-blue-100 text-sm sm:text-base mt-1">
+              อ้างอิงโครงสร้างผังการสร้างข้อสอบ (Test Blueprint) สถาบันทดสอบทางการศึกษาแห่งชาติ (สทศ.)
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-3 text-center min-w-[120px]">
+            <div class="text-xs text-blue-200">เวลาทำข้อสอบ</div>
+            <div class="text-2xl font-extrabold text-amber-300">60 นาที</div>
+            <div class="text-xs text-blue-200">จำนวน 15 ข้อ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <!-- ฟอร์มกรอกข้อมูลผู้เข้าสอบ -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-sm">1</span>
+              ข้อมูลผู้เข้าสอบ
+            </h2>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">
+                  ชื่อ - นามสกุล <span class="text-red-500">*</span>
+                </label>
+                <input id="input-name" type="text" placeholder="เช่น เด็กชายรักเรียน เพียรศึกษา"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">
+                    เลขประจำตัวผู้เข้าสอบ <span class="text-red-500">*</span>
+                  </label>
+                  <input id="input-id" type="text" placeholder="เช่น 6601045"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">
+                    ชั้น / ห้องเรียน
+                  </label>
+                  <input id="input-room" type="text" placeholder="เช่น ป.6/1"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">
+                  โรงเรียน / สนามสอบ
+                </label>
+                <input id="input-school" type="text" placeholder="เช่น โรงเรียนอนุบาลประจำจังหวัด"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition" />
+              </div>
+            </div>
+
+            <!-- กล่องแจ้งเตือนข้อผิดพลาด -->
+            <div id="start-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+              กรุณากรอก "ชื่อ - นามสกุล" และ "เลขประจำตัวผู้เข้าสอบ" ก่อนเริ่มทำข้อสอบ
+            </div>
+          </div>
+
+          <button onclick="startExam()"
+            class="mt-6 w-full py-3.5 px-6 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-base rounded-xl shadow-lg shadow-blue-700/30 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>เริ่มทำข้อสอบ (สุ่มชุดข้อสอบ 15 ข้อ)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- โครงสร้างข้อสอบและกติกา -->
+        <div class="lg:col-span-6 bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 border-b border-slate-200 pb-2 mb-3 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-sm">2</span>
+              โครงสร้างข้อสอบตาม Test Blueprint สทศ.
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    <th class="p-2 text-left">สาระ / มาตรฐาน</th>
+                    <th class="p-2 text-center">ปรนัย</th>
+                    <th class="p-2 text-center">ระบายเลข</th>
+                    <th class="p-2 text-center">รวม</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="p-2 font-medium">ค 1.1 จำนวนและพีชคณิต</td>
+                    <td class="p-2 text-center">4 ข้อ</td>
+                    <td class="p-2 text-center">2 ข้อ</td>
+                    <td class="p-2 text-center font-bold">6 ข้อ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">ค 1.2 แบบรูปและความสัมพันธ์</td>
+                    <td class="p-2 text-center">1 ข้อ</td>
+                    <td class="p-2 text-center">-</td>
+                    <td class="p-2 text-center font-bold">1 ข้อ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">ค 2.1 การวัด ปริมาตร พื้นที่</td>
+                    <td class="p-2 text-center">4 ข้อ</td>
+                    <td class="p-2 text-center">1 ข้อ</td>
+                    <td class="p-2 text-center font-bold">5 ข้อ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">ค 2.2 สมบัติรูปสี่เหลี่ยม</td>
+                    <td class="p-2 text-center">1 ข้อ</td>
+                    <td class="p-2 text-center">-</td>
+                    <td class="p-2 text-center font-bold">1 ข้อ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-medium">ค 3.1 กราฟเส้นและแผนภูมิวงกลม</td>
+                    <td class="p-2 text-center">1 ข้อ</td>
+                    <td class="p-2 text-center">1 ข้อ</td>
+                    <td class="p-2 text-center font-bold">2 ข้อ</td>
+                  </tr>
+                  <tr class="bg-blue-50 font-bold text-blue-900">
+                    <td class="p-2">รวมทั้งหมด (คะแนนเต็ม 100)</td>
+                    <td class="p-2 text-center">11 ข้อ<br><span class="text-[11px] font-normal">(ข้อละ 6.50)</span></td>
+                    <td class="p-2 text-center">4 ข้อ<br><span class="text-[11px] font-normal">(ข้อละ 7.125)</span></td>
+                    <td class="p-2 text-center">15 ข้อ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 space-y-1.5">
+            <div class="font-bold text-amber-900">กติกาการทำแบบทดสอบ:</div>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>ระบบจะสุ่มข้อสอบจากคลังข้อสอบมาตรฐาน 50 ข้อ ให้ตรงตามโครงสร้าง สทศ. ครั้งละ 15 ข้อ</li>
+              <li>แสดงข้อสอบทีละ 1 ข้อ สามารถดูสถานะการฝนกระดาษคำตอบ 2B ได้ทางแถบขวามือ</li>
+              <li><strong>ต้องทำครบทั้ง 15 ข้อ</strong> ปุ่ม "ส่งข้อสอบ" จึงจะเปิดให้กดส่งได้ (หรือเมื่อหมดเวลา 1 ชั่วโมง)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. หน้าจอทำข้อสอบ (2 คอลัมน์: 85% / 15%) ==================== -->
+  <div id="screen-exam" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    <!-- Top Header -->
+    <header class="bg-slate-900 text-white px-4 py-2.5 shadow-md flex flex-wrap items-center justify-between gap-3 shrink-0 z-10">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">
+          O-NET คณิตศาสตร์ ป.6
+        </div>
+        <div class="text-xs sm:text-sm">
+          <span class="text-slate-400">ผู้เข้าสอบ:</span>
+          <span id="hdr-name" class="font-bold text-white mr-2">-</span>
+          <span class="hidden sm:inline text-slate-400">| รหัส:</span>
+          <span id="hdr-id" class="hidden sm:inline font-semibold text-blue-300">-</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="text-xs sm:text-sm bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+          ทำแล้ว <span id="hdr-answered-count" class="font-extrabold text-amber-400">0</span> / 15 ข้อ
+        </div>
+        <div id="timer-box" class="flex items-center gap-2 bg-slate-800 border border-slate-600 px-3.5 py-1.5 rounded-lg font-mono text-base sm:text-lg font-extrabold text-emerald-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">01:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <!-- คอลัมน์ซ้าย (85%): พื้นที่แสดงโจทย์ทีละข้อ -->
+      <main class="w-full lg:w-[85%] flex-1 flex flex-col bg-slate-50 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <div class="max-w-4xl w-full mx-auto flex-1 flex flex-col justify-between">
+          <!-- การ์ดโจทย์ข้อสอบ -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+            <!-- หัวข้อของข้อสอบ -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-5">
+              <div class="flex items-center gap-3">
+                <span id="q-number-badge" class="bg-blue-800 text-white font-extrabold text-lg px-4 py-1 rounded-xl">
+                  ข้อที่ 1
+                </span>
+                <span id="q-type-badge" class="bg-blue-50 text-blue-800 border border-blue-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-lg">
+                  ตอนที่ 1 : ปรนัย 4 ตัวเลือก
+                </span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-500">
+                <span id="q-standard-badge" class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md mr-2">ค 1.1</span>
+                <span id="q-score-badge" class="text-indigo-700 font-bold">6.50 คะแนน</span>
+              </div>
+            </div>
+
+            <!-- เนื้อหาโจทย์ -->
+            <div id="q-stem" class="text-base sm:text-lg text-slate-900 leading-relaxed font-medium mb-5">
+              <!-- โจทย์จะถูกแทรกด้วย JS -->
+            </div>
+
+            <!-- พื้นที่ภาพประกอบ SVG / ตารางข้อมูล (ถ้ามี) -->
+            <div id="q-visual" class="mb-6 flex justify-center">
+              <!-- ภาพ SVG หรือตาราง -->
+            </div>
+
+            <!-- พื้นที่ตอบคำถาม (ปรนัย หรือ ระบายตัวเลข O-NET) -->
+            <div id="q-answer-area">
+              <!-- ตัวเลือกหรือตารางฝนตัวเลข -->
+            </div>
+          </div>
+
+          <!-- แถบปุ่มควบคุมด้านล่าง (ข้อก่อนหน้า / ข้อถัดไป) -->
+          <div class="mt-6 flex items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <button id="btn-prev" onclick="prevQuestion()"
+              class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>ข้อก่อนหน้า</span>
+            </button>
+
+            <div class="text-xs sm:text-sm text-slate-500 font-medium text-center">
+              ข้อที่ <span id="nav-current-idx" class="font-bold text-slate-900">1</span> จาก 15
+            </div>
+
+            <button id="btn-next" onclick="nextQuestion()"
+              class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer">
+              <span>ข้อถัดไป</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- คอลัมน์ขวา (15% ของหน้าจอ): กระดาษคำตอบจำลอง O-NET 2B -->
+      <aside class="w-full lg:w-[15%] lg:min-w-[235px] bg-white border-t lg:border-t-0 lg:border-l border-slate-300 flex flex-col justify-between shrink-0 max-h-[38vh] lg:max-h-full">
+        <div class="p-3 bg-slate-100 border-b border-slate-300 text-center">
+          <div class="text-xs font-extrabold text-slate-800 tracking-wide uppercase">กระดาษคำตอบ O-NET</div>
+          <div class="text-[11px] text-slate-500">คลิกเลขข้อเพื่อข้ามไปยังข้อนั้น</div>
+        </div>
+
+        <!-- รายการฝนดินสอ 2B ข้อ 1 - 15 -->
+        <div id="omr-sheet" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 bg-[#fcfbf9]">
+          <!-- สร้างรายการข้อ 1-15 ด้วย JS -->
+        </div>
+
+        <!-- ส่วนปุ่มส่งข้อสอบ -->
+        <div class="p-3 bg-slate-50 border-t border-slate-300 space-y-2">
+          <div id="submit-hint" class="text-[11px] text-center text-amber-700 font-semibold">
+            กรุณาทำข้อสอบให้ครบ 15 ข้อเพื่อส่ง
+          </div>
+          <button id="btn-submit-exam" disabled onclick="openConfirmModal()"
+            class="w-full py-2.5 px-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-1.5 bg-slate-300 text-slate-500 cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>ส่งข้อสอบ</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal ยืนยันการส่งข้อสอบ -->
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-center text-slate-900">ยืนยันการส่งกระดาษคำตอบ?</h3>
+      <p class="text-sm text-slate-600 text-center mt-2">
+        คุณได้ทำข้อสอบครบทั้ง <strong>15 ข้อ</strong> เรียบร้อยแล้ว เมื่อกดยืนยันระบบจะทำการตรวจคะแนนและแสดงผลวิเคราะห์ทันที
+      </p>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <button onclick="closeConfirmModal()"
+          class="py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 transition cursor-pointer">
+          กลับไปทบทวน
+        </button>
+        <button onclick="submitExam(false)"
+          class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md transition cursor-pointer">
+          ยืนยันส่งข้อสอบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. หน้าแสดงผลคะแนน วิเคราะห์ผล และพิมพ์รายงาน ==================== -->
+  <div id="screen-result" class="hidden flex-1 p-4 sm:p-8">
+    <div class="max-w-5xl mx-auto print-container space-y-6">
+      <!-- แถบปุ่มคำสั่ง (ซ่อนเวลาสั่งพิมพ์) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex items-center gap-2 text-sm font-bold text-slate-700">
+          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+          ตรวจข้อสอบและวิเคราะห์ผลตามผังการสร้างข้อสอบ สทศ. เรียบร้อยแล้ว
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="window.print()"
+            class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>พิมพ์รายงานผลสอบ (Print A4)</span>
+          </button>
+          <button onclick="resetToStart()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm transition cursor-pointer">
+            ทำแบบทดสอบชุดใหม่
+          </button>
+        </div>
+      </div>
+
+      <!-- ส่วนหัวรายงานผลสอบ & สรุปคะแนนรวม -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-card">
+        <div class="bg-slate-900 text-white p-6">
+          <div class="flex flex-wrap justify-between items-start gap-4">
+            <div>
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
+                รายงานผลการทดสอบทางการศึกษาระดับชาติขั้นพื้นฐาน (O-NET จำลอง)
+              </div>
+              <h1 class="text-2xl font-extrabold">วิชาคณิตศาสตร์ ชั้นประถมศึกษาปีที่ 6</h1>
+              <div id="res-meta-info" class="mt-2 text-sm text-slate-300 space-y-0.5">
+                <!-- ข้อมูลผู้สอบ -->
+              </div>
+            </div>
+            <div class="bg-white text-slate-900 rounded-2xl p-4 text-center min-w-[160px] shadow-inner">
+              <div class="text-xs font-bold text-slate-500">คะแนนรวมที่ได้</div>
+              <div id="res-total-score" class="text-3xl font-extrabold text-blue-800 my-0.5">0.00</div>
+              <div class="text-xs font-semibold text-slate-500">เต็ม 100.00 คะแนน</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- สถิติย่อย 4 กล่อง -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-slate-50">
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500 font-semibold">ตอบถูกทั้งหมด</div>
+            <div id="res-correct-count" class="text-xl font-extrabold text-emerald-700 mt-1">0 / 15 ข้อ</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500 font-semibold">ปรนัย (ข้อ 1–11)</div>
+            <div id="res-mc-score" class="text-xl font-extrabold text-slate-800 mt-1">0.00 / 71.50</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500 font-semibold">ระบายตัวเลข (ข้อ 12–15)</div>
+            <div id="res-grid-score" class="text-xl font-extrabold text-slate-800 mt-1">0.00 / 28.50</div>
+          </div>
+          <div class="p-4 text-center">
+            <div class="text-xs text-slate-500 font-semibold">เวลาที่ใช้ในการสอบ</div>
+            <div id="res-time-used" class="text-xl font-extrabold text-indigo-700 mt-1">00:00 นาที</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ตารางวิเคราะห์ผลตามโครงสร้าง Test Blueprint (มาตรฐาน/ตัวชี้วัด) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">
+              ตารางวิเคราะห์ผลสัมฤทธิ์ตามมาตรฐานและตัวชี้วัด (Test Blueprint สทศ.)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              ประเมินระดับความเร่งด่วนในการพัฒนาผู้เรียนรายมาตรฐานจากร้อยละของคะแนนที่ได้
+            </p>
+          </div>
+          <!-- คำอธิบายเฉดสี -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 border border-red-200">&lt; 50% เร่งด่วนมาก</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">50%–74.9% ควรเร่งพัฒนา</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">&ge; 75% ผ่านเกณฑ์ดีมาก</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse border border-slate-200">
+            <thead>
+              <tr class="bg-slate-100 text-slate-800">
+                <th class="border border-slate-200 p-2.5 text-left">มาตรฐาน / ตัวชี้วัด</th>
+                <th class="border border-slate-200 p-2.5 text-center w-24">จำนวนข้อ</th>
+                <th class="border border-slate-200 p-2.5 text-center w-32">คะแนนที่ได้ / เต็ม</th>
+                <th class="border border-slate-200 p-2.5 text-center w-28">ร้อยละ (%)</th>
+                <th class="border border-slate-200 p-2.5 text-center w-48">ระดับความเร่งด่วนในการพัฒนา</th>
+              </tr>
+            </thead>
+            <tbody id="res-blueprint-tbody" class="divide-y divide-slate-200">
+              <!-- แทรกข้อมูลวิเคราะห์ผลรายมาตรฐานด้วย JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- เฉลยและคำอธิบายเหตุผลประกอบรายข้อ -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 print-break-before">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">
+              เฉลยคำตอบและคำอธิบายวิธีคิดอย่างละเอียด (ครบทั้ง 15 ข้อ)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              ตรวจสอบคำตอบของคุณเปรียบเทียบกับเฉลยมาตรฐาน สทศ. พร้อมขั้นตอนการคำนวณ
+            </p>
+          </div>
+          <!-- ปุ่มตัวกรองดูข้อผิด/ทั้งหมด (ซ่อนตอนพิมพ์) -->
+          <div class="no-print flex items-center gap-2">
+            <button id="filter-all" onclick="filterReview('all')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white cursor-pointer">
+              แสดงทั้งหมด (15)
+            </button>
+            <button id="filter-wrong" onclick="filterReview('wrong')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              เฉพาะข้อที่ตอบผิด
+            </button>
+          </div>
+        </div>
+
+        <div id="res-review-list" class="space-y-5">
+          <!-- แทรกรายการเฉลยรายข้อด้วย JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & QUESTION BANK ==================== -->
+  <script>
+    // =========================================================================
+    // 1. คลังข้อสอบมาตรฐาน O-NET คณิตศาสตร์ ป.6 (50 ข้อ ครอบคลุม 5 หมวดตัวชี้วัด)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // -----------------------------------------------------------------------
+      // หมวด 1: ค 1.1 จำนวนและพีชคณิต (ปรนัย 4 ข้อ / ระบายตัวเลข 2 ข้อ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'C11_MC_01', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.4/10',
+        stem: 'ผลลัพธ์ของ (145,800 &minus; 67,320) &divide; 36 + 1,485 &times; 12 เท่ากับข้อใด',
+        choices: ['19,980', '20,000', '20,120', '21,820'],
+        answer: 2,
+        explanation: 'ขั้นที่ 1 คำนวณในวงเล็บ: 145,800 &minus; 67,320 = 78,480<br>ขั้นที่ 2 ดำเนินการหารและคูณ: 78,480 &divide; 36 = 2,180 และ 1,485 &times; 12 = 17,820<br>ขั้นที่ 3 นำผลลัพธ์มาบวกกัน: 2,180 + 17,820 = 20,000'
+      },
+      {
+        id: 'C11_MC_02', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.4/10',
+        stem: 'โรงงานผลิตดินสอได้ 125,400 แท่ง นำมาจัดใส่กล่อง กล่องละ 12 แท่ง แล้วนำไปขายส่งราคากล่องละ 45 บาท หากขายหมดจะได้รับเงินทั้งหมดกี่บาท',
+        choices: ['469,250 บาท', '470,250 บาท', '471,150 บาท', '475,200 บาท'],
+        answer: 2,
+        explanation: 'จำนวนกล่องดินสอที่จัดได้ = 125,400 &divide; 12 = 10,450 กล่อง<br>ขายส่งราคากล่องละ 45 บาท จะได้รับเงิน = 10,450 &times; 45 = 470,250 บาท'
+      },
+      {
+        id: 'C11_MC_03', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.5/8',
+        stem: 'แม่ซื้อเนื้อไก่ 2.5 กิโลกรัม ราคากิโลกรัมละ 78.50 บาท และซื้อกุ้งสด 1.2 กิโลกรัม ราคากิโลกรัมละ 240.00 บาท แม่ให้ธนบัตรฉบับละ 500 บาท 1 ฉบับ แม่จะได้รับเงินทอนกี่บาท',
+        choices: ['15.75 บาท', '16.25 บาท', '25.75 บาท', '35.75 บาท'],
+        answer: 1,
+        explanation: 'ค่าเนื้อไก่ = 2.5 &times; 78.50 = 196.25 บาท<br>ค่ากุ้งสด = 1.2 &times; 240.00 = 288.00 บาท<br>รวมเป็นเงินที่ต้องจ่าย = 196.25 + 288.00 = 484.25 บาท<br>ได้รับเงินทอน = 500 &minus; 484.25 = 15.75 บาท'
+      },
+      {
+        id: 'C11_MC_04', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.5/8',
+        stem: 'เชือกเส้นหนึ่งยาว 18.6 เมตร ตัดแบ่งเป็นเส้นสั้น ๆ ยาวเส้นละ 0.75 เมตร ได้มากที่สุดกี่เส้น และเหลือเชือกยาวกี่เมตร',
+        choices: ['ได้ 24 เส้น เหลือเชือก 0.6 เมตร', 'ได้ 24 เส้น เหลือเชือก 0.8 เมตร', 'ได้ 25 เส้น เหลือเชือก 0.15 เมตร', 'ได้ 248 เส้น เหลือเชือก 0.06 เมตร'],
+        answer: 1,
+        explanation: 'นำความยาวเชือกทั้งหมดหารด้วย 0.75 เมตร: 18.6 &divide; 0.75 = 24.8 เส้น<br>ดังนั้นตัดได้มากที่สุด 24 เส้น ใช้เชือกไป = 24 &times; 0.75 = 18.0 เมตร<br>เหลือเชือกยาว = 18.6 &minus; 18.0 = 0.6 เมตร'
+      },
+      {
+        id: 'C11_MC_05', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/1',
+        stem: 'ข้อใดเรียงลำดับเศษส่วนและจำนวนคละจาก <strong>น้อยไปมาก</strong> ได้ถูกต้อง',
+        choices: [
+          '1<span class="frac"><span>3</span><span>4</span></span> , <span class="frac"><span>11</span><span>6</span></span> , 1<span class="frac"><span>5</span><span>12</span></span> , <span class="frac"><span>5</span><span>3</span></span>',
+          '1<span class="frac"><span>5</span><span>12</span></span> , <span class="frac"><span>5</span><span>3</span></span> , 1<span class="frac"><span>3</span><span>4</span></span> , <span class="frac"><span>11</span><span>6</span></span>',
+          '<span class="frac"><span>5</span><span>3</span></span> , 1<span class="frac"><span>5</span><span>12</span></span> , 1<span class="frac"><span>3</span><span>4</span></span> , <span class="frac"><span>11</span><span>6</span></span>',
+          '1<span class="frac"><span>5</span><span>12</span></span> , 1<span class="frac"><span>3</span><span>4</span></span> , <span class="frac"><span>5</span><span>3</span></span> , <span class="frac"><span>11</span><span>6</span></span>'
+        ],
+        answer: 2,
+        explanation: 'หา ค.ร.น. ของตัวส่วน (12, 3, 4, 6) คือ 12 แล้วแปลงเป็นเศษเกิน:<br>&bull; 1<span class="frac"><span>5</span><span>12</span></span> = <span class="frac"><span>17</span><span>12</span></span><br>&bull; <span class="frac"><span>5</span><span>3</span></span> = <span class="frac"><span>20</span><span>12</span></span><br>&bull; 1<span class="frac"><span>3</span><span>4</span></span> = <span class="frac"><span>21</span><span>12</span></span><br>&bull; <span class="frac"><span>11</span><span>6</span></span> = <span class="frac"><span>22</span><span>12</span></span><br>เรียงจากน้อยไปมากได้ 17/12, 20/12, 21/12, 22/12 ตรงกับตัวเลือก 2)'
+      },
+      {
+        id: 'C11_MC_06', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/1',
+        stem: 'นักเรียน 4 คน วิ่งรอบสนามในเวลา 10 นาที ได้ระยะทางดังนี้: ก้องได้ 1<span class="frac"><span>7</span><span>10</span></span> กม., ขิมได้ <span class="frac"><span>9</span><span>5</span></span> กม., คิมได้ 1<span class="frac"><span>3</span><span>4</span></span> กม. และ แคทได้ <span class="frac"><span>33</span><span>20</span></span> กม. ใครวิ่งได้ระยะทาง<strong>มากที่สุด</strong>และ<strong>น้อยที่สุด</strong>ตามลำดับ',
+        choices: ['ขิม และ แคท', 'คิม และ แคท', 'ขิม และ ก้อง', 'คิม และ ก้อง'],
+        answer: 1,
+        explanation: 'ทำตัวส่วนให้เท่ากับ 20 (ค.ร.น. ของ 10, 5, 4, 20):<br>&bull; ก้อง = 1<span class="frac"><span>7</span><span>10</span></span> = <span class="frac"><span>34</span><span>20</span></span> กม.<br>&bull; ขิม = <span class="frac"><span>9</span><span>5</span></span> = <span class="frac"><span>36</span><span>20</span></span> กม. (มากที่สุด)<br>&bull; คิม = 1<span class="frac"><span>3</span><span>4</span></span> = <span class="frac"><span>35</span><span>20</span></span> กม.<br>&bull; แคท = <span class="frac"><span>33</span><span>20</span></span> กม. (น้อยที่สุด)'
+      },
+      {
+        id: 'C11_MC_07', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/11',
+        stem: 'อัตราส่วนของอายุของพ่อต่ออายุของลูกชายเป็น 7 : 2 ถ้าปัจจุบันพ่ออายุ 42 ปี อีก 6 ปีข้างหน้า อัตราส่วนของอายุของพ่อต่ออายุของลูกชายจะเป็นเท่าใด',
+        choices: ['8 : 3', '9 : 4', '13 : 4', '16 : 5'],
+        answer: 1,
+        explanation: 'ปัจจุบันพ่ออายุ 42 ปี เทียบอัตราส่วน 7 ส่วน = 42 ปี &rarr; 1 ส่วน = 6 ปี<br>ดังนั้นปัจจุบันลูกชายอายุ = 2 &times; 6 = 12 ปี<br>อีก 6 ปีข้างหน้า: พ่ออายุ 42 + 6 = 48 ปี และลูกชายอายุ 12 + 6 = 18 ปี<br>อัตราส่วนอายุพ่อต่อลูกชาย = 48 : 18 (หารด้วย 6 ทั้งสองจำนวน) = 8 : 3'
+      },
+      {
+        id: 'C11_MC_08', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/11',
+        stem: 'แผนผังของโรงเรียนแห่งหนึ่งใช้มาตราส่วน 1 ซม. : 25 ม. ถ้าวัดความยาวของสนามฟุตบอลในแผนผังได้ 4.2 ซม. และความกว้างได้ 2.6 ซม. ความยาวรอบสนามฟุตบอลจริงเท่ากับกี่เมตร',
+        choices: ['170 เมตร', '273 เมตร', '340 เมตร', '420 เมตร'],
+        answer: 3,
+        explanation: 'ความยาวรอบสนามในแผนผัง = 2 &times; (4.2 + 2.6) = 2 &times; 6.8 = 13.6 ซม.<br>เทียบมาตราส่วน 1 ซม. : 25 ม. &rarr; ความยาวรอบสนามจริง = 13.6 &times; 25 = 340 เมตร'
+      },
+      {
+        id: 'C11_MC_09', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/12',
+        stem: 'ร้านค้าติดป้ายราคากระเป๋าเดินทางใบละ 2,400 บาท ในช่วงโปรโมชันร้านค้าลดราคาให้ 20% จากราคาป้าย และหากลูกค้าชำระด้วยเงินสดจะลดเพิ่มให้อีก 5% จากราคาที่ลดแล้ว ลูกค้าที่ชำระด้วยเงินสดต้องจ่ายเงินกี่บาท',
+        choices: ['1,800 บาท', '1,824 บาท', '1,920 บาท', '2,280 บาท'],
+        answer: 2,
+        explanation: 'ลดราคาครั้งที่ 1 (ลด 20% เหลือ 80%): 2,400 &times; <span class="frac"><span>80</span><span>100</span></span> = 1,920 บาท<br>ลดราคาครั้งที่ 2 (ลดเพิ่มอีก 5% เหลือ 95%): 1,920 &times; <span class="frac"><span>95</span><span>100</span></span> = 1,824 บาท'
+      },
+      {
+        id: 'C11_MC_10', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/12',
+        stem: 'พ่อค้าซื้อเสื้อมาตัวละ 250 บาท ตั้งราคาขายไว้โดยคิดกำไร 40% แต่ขายไม่ออกจึงลดราคาลง 15% จากราคาที่ตั้งไว้ พ่อค้าขายเสื้อตัวนี้ได้กำไรหรือขาดทุนกี่บาท',
+        choices: ['ขาดทุน 12.50 บาท', 'กำไร 47.50 บาท', 'กำไร 52.50 บาท', 'กำไร 62.50 บาท'],
+        answer: 2,
+        explanation: 'ตั้งราคาขาย (กำไร 40%) = 250 &times; <span class="frac"><span>140</span><span>100</span></span> = 350 บาท<br>ลดราคาลง 15% ขายจริง (85%) = 350 &times; <span class="frac"><span>85</span><span>100</span></span> = 297.50 บาท<br>เปรียบเทียบกับทุน 250 บาท: ได้กำไร = 297.50 &minus; 250 = 47.50 บาท'
+      },
+      {
+        id: 'C11_MC_11', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/12',
+        stem: 'ร้านขายเครื่องใช้ไฟฟ้าขายตู้เย็นราคา 10,800 บาท ทำให้ได้กำไร 20% ถ้าต้องการขายตู้เย็นใบนี้ให้ได้กำไร 35% ร้านค้าจะต้องขายตู้เย็นในราคากี่บาท',
+        choices: ['11,880 บาท', '12,150 บาท', '12,420 บาท', '12,960 บาท'],
+        answer: 2,
+        explanation: 'ขายได้กำไร 20% หมายความว่า ราคาขาย 120% = 10,800 บาท<br>หาต้นทุน (100%) = (10,800 &divide; 120) &times; 100 = 9,000 บาท<br>ต้องการกำไร 35% ต้องขาย (135%) = 9,000 &times; <span class="frac"><span>135</span><span>100</span></span> = 12,150 บาท'
+      },
+      {
+        id: 'C11_MC_12', category: 'C11', type: 'mc', standard: 'ค 1.1 ป.6/11',
+        stem: 'การผสมปูนซีเมนต์สำหรับฉาบผนังใช้อัตราส่วน ปูนซีเมนต์ : ทราย : น้ำ โดยปริมาตร เป็น 2 : 5 : 1 ถ้าช่างต้องการผสมปูนซีเมนต์ให้ได้ปริมาตรรวม 40 ลูกบาศก์เมตร จะต้องใช้ทรายกี่ลูกบาศก์เมตร',
+        choices: ['5 ลูกบาศก์เมตร', '10 ลูกบาศก์เมตร', '20 ลูกบาศก์เมตร', '25 ลูกบาศก์เมตร'],
+        answer: 4,
+        explanation: 'จำนวนส่วนทั้งหมด = 2 + 5 + 1 = 8 ส่วน เท่ากับ 40 ลูกบาศก์เมตร<br>1 ส่วน = 40 &divide; 8 = 5 ลูกบาศก์เมตร<br>ต้องใช้ทราย 5 ส่วน = 5 &times; 5 = 25 ลูกบาศก์เมตร'
+      },
+
+      // หมวด 1: ค 1.1 อัตนัยระบายตัวเลข (2 ข้อ)
+      {
+        id: 'C11_GR_01', category: 'C11', type: 'grid', standard: 'ค 1.1 ป.4/10',
+        stem: 'มูลนิธิแห่งหนึ่งได้รับเงินบริจาค 450,000 บาท นำไปจัดซื้อเครื่องคอมพิวเตอร์ 15 เครื่อง ราคาเครื่องละ 18,500 บาท เงินที่เหลือนำไปมอบเป็นทุนการศึกษาให้แก่นักเรียน 25 ทุน ทุนละเท่า ๆ กัน นักเรียนจะได้รับทุนการศึกษาคนละกี่บาท',
+        unit: 'บาท',
+        answer: 6900,
+        explanation: 'เงินค่าคอมพิวเตอร์ = 15 &times; 18,500 = 277,500 บาท<br>เงินที่เหลือสำหรับทุนการศึกษา = 450,000 &minus; 277,500 = 172,500 บาท<br>แบ่งให้นักเรียน 25 ทุน ทุนละเท่า ๆ กัน = 172,500 &divide; 25 = 6,900 บาท'
+      },
+      {
+        id: 'C11_GR_02', category: 'C11', type: 'grid', standard: 'ค 1.1 ป.5/8',
+        stem: 'คุณแม่ซื้อน้ำมันพืช 3.5 ลิตร ราคาลิตรละ 46.50 บาท และซื้อน้ำปลา 2.4 ลิตร ราคาลิตรละ 28.25 บาท คุณแม่ต้องจ่ายเงินทั้งหมดกี่บาท',
+        unit: 'บาท',
+        answer: 230.55,
+        explanation: 'ค่าน้ำมันพืช = 3.5 &times; 46.50 = 162.75 บาท<br>ค่าน้ำปลา = 2.4 &times; 28.25 = 67.80 บาท<br>รวมเป็นเงินทั้งหมด = 162.75 + 67.80 = 230.55 บาท'
+      },
+      {
+        id: 'C11_GR_03', category: 'C11', type: 'grid', standard: 'ค 1.1 ป.6/11',
+        stem: 'แผนผังบ้านหลังหนึ่งใช้มาตราส่วน 1 เซนติเมตร : 2.5 เมตร ห้องนั่งเล่นในแผนผังเป็นรูปสี่เหลี่ยมผืนผ้ากว้าง 2.4 เซนติเมตร ยาว 3.6 เซนติเมตร ห้องนั่งเล่นจริงมีพื้นที่กี่ตารางเมตร',
+        unit: 'ตารางเมตร',
+        answer: 54,
+        explanation: 'ความกว้างจริง = 2.4 &times; 2.5 = 6 เมตร<br>ความยาวจริง = 3.6 &times; 2.5 = 9 เมตร<br>พื้นที่ห้องนั่งเล่นจริง = กว้าง &times; ยาว = 6 &times; 9 = 54 ตารางเมตร'
+      },
+      {
+        id: 'C11_GR_04', category: 'C11', type: 'grid', standard: 'ค 1.1 ป.6/12',
+        stem: 'พ่อค้าลงทุนซื้อนาฬิกามาเรือนละ 1,600 บาท ต้องการตั้งราคาขายเพื่อให้ได้กำไร 35% แต่เมื่อขายจริงได้ลดราคาให้ผู้ซื้อ 10% จากราคาที่ตั้งไว้ พ่อค้าขายนาฬิกาเรือนนี้ได้กำไรกี่บาท',
+        unit: 'บาท',
+        answer: 344,
+        explanation: 'ตั้งราคาขาย (กำไร 35%) = 1,600 &times; <span class="frac"><span>135</span><span>100</span></span> = 2,160 บาท<br>ขายจริงลดราคา 10% (คิด 90%) = 2,160 &times; <span class="frac"><span>90</span><span>100</span></span> = 1,944 บาท<br>ได้กำไรสุทธิ = 1,944 &minus; 1,600 = 344 บาท'
+      },
+      {
+        id: 'C11_GR_05', category: 'C11', type: 'grid', standard: 'ค 1.1 ป.6/12',
+        stem: 'ในการสอบแข่งขันครั้งหนึ่งมีผู้เข้าสอบทั้งหมด 450 คน สอบผ่านเกณฑ์ร้อยละ 64 ของผู้เข้าสอบทั้งหมด และในจำนวนผู้ที่สอบผ่านเกณฑ์นี้ เป็นผู้หญิงร้อยละ 75 มีผู้ชายที่สอบผ่านเกณฑ์ทั้งหมดกี่คน',
+        unit: 'คน',
+        answer: 72,
+        explanation: 'จำนวนผู้สอบผ่านเกณฑ์ทั้งหมด = 450 &times; <span class="frac"><span>64</span><span>100</span></span> = 288 คน<br>ในจำนวนนี้เป็นผู้หญิง 75% ดังนั้นเป็นผู้ชาย = 100% &minus; 75% = 25%<br>จำนวนผู้ชายที่สอบผ่าน = 288 &times; <span class="frac"><span>25</span><span>100</span></span> = 72 คน'
+      },
+      {
+        id: 'C11_GR_06', category: 'C11', type: 'grid', standard: 'ค 1.1 ป.6/11',
+        stem: 'เงินรางวัลจำนวน 18,000 บาท แบ่งให้ผู้ชนะเลิศ รองชนะเลิศอันดับ 1 และรองชนะเลิศอันดับ 2 ในอัตราส่วน 5 : 3 : 2 ผู้ชนะเลิศจะได้รับเงินรางวัลมากกว่าผู้ได้รองชนะเลิศอันดับ 2 กี่บาท',
+        unit: 'บาท',
+        answer: 5400,
+        explanation: 'จำนวนส่วนทั้งหมด = 5 + 3 + 2 = 10 ส่วน เท่ากับ 18,000 บาท<br>1 ส่วน = 18,000 &divide; 10 = 1,800 บาท<br>ผู้ชนะเลิศ (5 ส่วน) ได้มากกว่า รองชนะเลิศอันดับ 2 (2 ส่วน) = 5 &minus; 2 = 3 ส่วน<br>คิดเป็นเงิน = 3 &times; 1,800 = 5,400 บาท'
+      },
+
+      // -----------------------------------------------------------------------
+      // หมวด 2: ค 1.2 แบบรูปและความสัมพันธ์ (ปรนัย 1 ข้อ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'C12_MC_01', category: 'C12', type: 'mc', standard: 'ค 1.2 ป.6/1',
+        stem: 'พิจารณาแบบรูปของจำนวนต่อไปนี้: &nbsp; <strong>3, &nbsp; 7, &nbsp; 13, &nbsp; 21, &nbsp; 31, &nbsp; A, &nbsp; 57, &nbsp; B</strong> &nbsp; ค่าของ B &minus; A เท่ากับเท่าใด',
+        choices: ['28', '30', '43', '73'],
+        answer: 2,
+        explanation: 'สังเกตระยะห่างระหว่างพจน์ที่ติดกัน:<br>3 (+4) &rarr; 7 (+6) &rarr; 13 (+8) &rarr; 21 (+10) &rarr; 31 (+12) &rarr; <strong>A = 43</strong> (+14) &rarr; 57 (+16) &rarr; <strong>B = 73</strong><br>ดังนั้น B &minus; A = 73 &minus; 43 = 30'
+      },
+      {
+        id: 'C12_MC_02', category: 'C12', type: 'mc', standard: 'ค 1.2 ป.6/1',
+        stem: 'การเรียงไม้ขีดไฟเป็นรูปสามเหลี่ยมด้านเท่าต่อกันในแนวนอนดังรูป ถ้าต้องการสร้างรูปที่ 25 จะต้องใช้ไม้ขีดไฟทั้งหมดกี่ก้าน',
+        visual: `
+          <svg viewBox="0 0 460 95" class="w-full max-w-md bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <!-- รูปที่ 1 -->
+            <polygon points="45,20 20,65 70,65" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
+            <text x="45" y="85" font-size="12" text-anchor="middle" fill="#334155" font-weight="bold">รูปที่ 1 (3 ก้าน)</text>
+            <!-- รูปที่ 2 -->
+            <polygon points="155,20 130,65 180,65" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="155,20 205,20 180,65" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+            <text x="168" y="85" font-size="12" text-anchor="middle" fill="#334155" font-weight="bold">รูปที่ 2 (5 ก้าน)</text>
+            <!-- รูปที่ 3 -->
+            <polygon points="295,20 270,65 320,65" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="295,20 345,20 320,65" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="345,20 320,65 370,65" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round"/>
+            <text x="320" y="85" font-size="12" text-anchor="middle" fill="#334155" font-weight="bold">รูปที่ 3 (7 ก้าน)</text>
+            <text x="415" y="50" font-size="18" text-anchor="middle" fill="#64748b" font-weight="bold">...</text>
+          </svg>
+        `,
+        choices: ['49 ก้าน', '50 ก้าน', '51 ก้าน', '75 ก้าน'],
+        answer: 3,
+        explanation: 'รูปที่ 1 ใช้ 3 ก้าน, รูปที่ 2 เพิ่มขึ้น 2 ก้าน (เป็น 5 ก้าน), รูปที่ 3 เพิ่มขึ้นอีก 2 ก้าน (เป็น 7 ก้าน)<br>ความสัมพันธ์ทั่วไปของรูปที่ n คือ <strong>2n + 1</strong><br>แทนค่า n = 25: (2 &times; 25) + 1 = 50 + 1 = 51 ก้าน'
+      },
+      {
+        id: 'C12_MC_03', category: 'C12', type: 'mc', standard: 'ค 1.2 ป.6/1',
+        stem: 'กำหนดแบบรูปความสัมพันธ์ของจำนวนในแต่ละแถวดังนี้:<br>แถวที่ 1 : &nbsp; 1 = 1<br>แถวที่ 2 : &nbsp; 3 + 5 = 8<br>แถวที่ 3 : &nbsp; 7 + 9 + 11 = 27<br>แถวที่ 4 : &nbsp; 13 + 15 + 17 + 19 = 64<br>ผลบวกของจำนวนทั้งหมดใน<strong>แถวที่ 8</strong> เท่ากับเท่าใด',
+        choices: ['216', '343', '512', '729'],
+        answer: 3,
+        explanation: 'สังเกตผลบวกของแต่ละแถว:<br>&bull; แถวที่ 1 = 1 = 1 &times; 1 &times; 1<br>&bull; แถวที่ 2 = 8 = 2 &times; 2 &times; 2<br>&bull; แถวที่ 3 = 27 = 3 &times; 3 &times; 3<br>&bull; แถวที่ 4 = 64 = 4 &times; 4 &times; 4<br>ดังนั้นผลบวกในแถวที่ 8 = 8 &times; 8 &times; 8 = 512'
+      },
+      {
+        id: 'C12_MC_04', category: 'C12', type: 'mc', standard: 'ค 1.2 ป.6/1',
+        stem: 'ร้านอาหารจัดโต๊ะสี่เหลี่ยมจัตุรัสต่อเรียงเป็นแถวยาว โดยวางเก้าอี้ได้ด้านละ 1 ตัว (หัวโต๊ะและท้ายโต๊ะวางได้ฝั่งละ 1 ตัว) โต๊ะ 1 ตัววางเก้าอี้ได้ 4 ตัว, โต๊ะ 2 ตัววางเก้าอี้ได้ 6 ตัว, โต๊ะ 3 ตัววางเก้าอี้ได้ 8 ตัว หากมีแขกมาร่วมงาน 42 คน ต้องใช้โต๊ะต่อกันอย่างน้อยกี่ตัว',
+        choices: ['19 ตัว', '20 ตัว', '21 ตัว', '22 ตัว'],
+        answer: 2,
+        explanation: 'จำนวนเก้าอี้สำหรับโต๊ะ n ตัว คือ <strong>2n + 2</strong> ตัว<br>ต้องการเก้าอี้ 42 ตัว: 2n + 2 = 42 &rarr; 2n = 40 &rarr; n = 20 ตัว'
+      },
+      {
+        id: 'C12_MC_05', category: 'C12', type: 'mc', standard: 'ค 1.2 ป.6/1',
+        stem: 'การเรียงหลอดไฟประดับตามลำดับสีดังนี้: <strong>แดง, เหลือง, เขียว, น้ำเงิน, ม่วง, แดง, เหลือง, เขียว, น้ำเงิน, ม่วง, ...</strong> หลอดไฟดวงที่ 148 จะมีสีอะไร',
+        choices: ['สีแดง', 'สีเหลือง', 'สีเขียว', 'สีน้ำเงิน'],
+        answer: 3,
+        explanation: 'หลอดไฟเรียงวนซ้ำชุดละ 5 สี (1: แดง, 2: เหลือง, 3: เขียว, 4: น้ำเงิน, 5: ม่วง)<br>นำ 148 หารด้วย 5: 148 &divide; 5 = 29 รอบ เหลือเศษ 3<br>นับต่อไปอีก 3 ดวง คือ แดง (1), เหลือง (2), <strong>เขียว (3)</strong>'
+      },
+      {
+        id: 'C12_MC_06', category: 'C12', type: 'mc', standard: 'ค 1.2 ป.6/1',
+        stem: 'พิจารณาแบบรูปของเศษส่วน: &nbsp; <span class="frac"><span>1</span><span>2</span></span> , &nbsp; <span class="frac"><span>3</span><span>5</span></span> , &nbsp; <span class="frac"><span>5</span><span>10</span></span> , &nbsp; <span class="frac"><span>7</span><span>17</span></span> , &nbsp; <span class="frac"><span>9</span><span>26</span></span> , &nbsp; ... &nbsp; จำนวนในลำดับที่ 8 คือข้อใด',
+        choices: [
+          '<span class="frac"><span>13</span><span>50</span></span>',
+          '<span class="frac"><span>15</span><span>64</span></span>',
+          '<span class="frac"><span>15</span><span>65</span></span>',
+          '<span class="frac"><span>17</span><span>82</span></span>'
+        ],
+        answer: 3,
+        explanation: 'ตัวเศษเป็นเลขคี่ (2n &minus; 1): ลำดับที่ 8 คือ (2 &times; 8) &minus; 1 = 15<br>ตัวส่วนคือ (n &times; n) + 1: ลำดับที่ 8 คือ (8 &times; 8) + 1 = 64 + 1 = 65<br>ดังนั้นจำนวนในลำดับที่ 8 คือ <span class="frac"><span>15</span><span>65</span></span>'
+      },
+
+      // -----------------------------------------------------------------------
+      // หมวด 3: ค 2.1 การวัด เวลา น้ำหนัก ปริมาตร พื้นที่ วงกลม (ปรนัย 4 / ระบายเลข 1)
+      // -----------------------------------------------------------------------
+      {
+        id: 'C21_MC_01', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.4/1',
+        stem: 'รถไฟขบวนหนึ่งออกจากสถานีต้นทางเวลา 21.45 น. และเดินทางถึงสถานีปลายทางเวลา 06.20 น. ของวันรุ่งขึ้น รถไฟขบวนนี้ใช้เวลาเดินทางนานเท่าใด',
+        choices: ['8 ชั่วโมง 25 นาที', '8 ชั่วโมง 35 นาที', '9 ชั่วโมง 25 นาที', '9 ชั่วโมง 35 นาที'],
+        answer: 2,
+        explanation: 'ช่วงเวลาตั้งแต่ 21.45 น. ถึง 24.00 น. = 2 ชั่วโมง 15 นาที<br>ช่วงเวลาตั้งแต่ 00.00 น. ถึง 06.20 น. = 6 ชั่วโมง 20 นาที<br>รวมเวลาเดินทางทั้งหมด = 2 ชม. 15 นาที + 6 ชม. 20 นาที = 8 ชั่วโมง 35 นาที'
+      },
+      {
+        id: 'C21_MC_02', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.5/1',
+        stem: 'ถนนสายหนึ่งยาว 4.85 กิโลเมตร เทศบาลเทคอนกรีตไปแล้ว 2,950 เมตร ยังเหลือระยะทางที่ยังไม่ได้เทคอนกรีตอีกกี่กิโลเมตร',
+        choices: ['1.80 กิโลเมตร', '1.90 กิโลเมตร', '2.10 กิโลเมตร', '2.90 กิโลเมตร'],
+        answer: 2,
+        explanation: 'แปลงหน่วย 2,950 เมตร ให้เป็นกิโลเมตร = 2,950 &divide; 1,000 = 2.95 กิโลเมตร<br>ระยะทางที่เหลือ = 4.85 &minus; 2.95 = 1.90 กิโลเมตร'
+      },
+      {
+        id: 'C21_MC_03', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.5/2',
+        stem: 'กล่องใบหนึ่งบรรจุแอปเปิล 18 ผล ชั่งน้ำหนักรวมกล่องได้ 4.15 กิโลกรัม ถ้ากล่องเปล่าหนัก 550 กรัม แอปเปิลแต่ละผลหนักเฉลี่ยกี่กรัม',
+        choices: ['180 กรัม', '200 กรัม', '220 กรัม', '250 กรัม'],
+        answer: 2,
+        explanation: 'น้ำหนักรวมกล่อง = 4.15 กิโลกรัม = 4,150 กรัม<br>หักน้ำหนักกล่องเปล่าออก 550 กรัม &rarr; น้ำหนักแอปเปิล 18 ผล = 4,150 &minus; 550 = 3,600 กรัม<br>น้ำหนักเฉลี่ยผลละ = 3,600 &divide; 18 = 200 กรัม'
+      },
+      {
+        id: 'C21_MC_04', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.6/1',
+        stem: 'ตู้ปลาทรงสี่เหลี่ยมมุมฉากวัดขนาดภายในได้กว้าง 40 ซม. ยาว 80 ซม. และสูง 50 ซม. ใส่น้ำลงไปในตู้ปลาสูง 35 ซม. จะต้องเติมน้ำอีกกี่ลิตรจึงจะเต็มตู้ปลาพอดี (1 ลิตร = 1,000 ลบ.ซม.)',
+        visual: `
+          <svg viewBox="0 0 320 160" class="w-full max-w-sm bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <!-- ตู้ปลา 3D -->
+            <polygon points="50,50 190,50 240,25 100,25" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="50,50 190,50 190,135 50,135" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="190,50 240,25 240,110 190,135" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <!-- ระดับน้ำ -->
+            <polygon points="50,76 190,76 190,135 50,135" fill="#38bdf8" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.5"/>
+            <polygon points="190,76 240,51 240,110 190,135" fill="#0ea5e9" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="120" y="150" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="bold">ยาว 80 ซม.</text>
+            <text x="235" y="132" font-size="11" text-anchor="start" fill="#1e293b" font-weight="bold">กว้าง 40 ซม.</text>
+            <text x="44" y="95" font-size="11" text-anchor="end" fill="#1e293b" font-weight="bold">สูง 50 ซม.</text>
+            <text x="120" y="110" font-size="11" text-anchor="middle" fill="#0369a1" font-weight="bold">น้ำสูง 35 ซม.</text>
+          </svg>
+        `,
+        choices: ['48 ลิตร', '64 ลิตร', '112 ลิตร', '160 ลิตร'],
+        answer: 1,
+        explanation: 'ความสูงของส่วนที่ยังว่างอยู่ = 50 &minus; 35 = 15 เซนติเมตร<br>ปริมาตรน้ำที่ต้องเติมเพิ่ม = กว้าง &times; ยาว &times; สูงส่วนที่ว่าง = 40 &times; 80 &times; 15 = 48,000 ลบ.ซม.<br>แปลงเป็นลิตร = 48,000 &divide; 1,000 = 48 ลิตร'
+      },
+      {
+        id: 'C21_MC_05', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.6/1',
+        stem: 'แท่งคอนกรีตรูปตัว L เกิดจากทรงสี่เหลี่ยมมุมฉาก 2 ชิ้นประกอบกัน ชิ้นที่หนึ่งกว้าง 20 ซม. ยาว 50 ซม. สูง 30 ซม. ชิ้นที่สองกว้าง 20 ซม. ยาว 30 ซม. สูง 30 ซม. แท่งคอนกรีตนี้มีปริมาตรทั้งหมดกี่ลูกบาศก์เซนติเมตร',
+        choices: ['30,000 ลบ.ซม.', '42,000 ลบ.ซม.', '48,000 ลบ.ซม.', '54,000 ลบ.ซม.'],
+        answer: 3,
+        explanation: 'ปริมาตรชิ้นที่ 1 = 20 &times; 50 &times; 30 = 30,000 ลบ.ซม.<br>ปริมาตรชิ้นที่ 2 = 20 &times; 30 &times; 30 = 18,000 ลบ.ซม.<br>ปริมาตรรวมทั้งหมด = 30,000 + 18,000 = 48,000 ลูกบาศก์เซนติเมตร'
+      },
+      {
+        id: 'C21_MC_06', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.6/2',
+        stem: 'สนามหญ้ารูปสี่เหลี่ยมคางหมูมีด้านคู่ขนานยาว 18 เมตร และ 26 เมตร มีระยะห่างระหว่างด้านคู่ขนาน 12 เมตร ต้องการปูหญ้าแผ่นตารางเมตรละ 45 บาท จะต้องจ่ายค่าหญ้าทั้งหมดกี่บาท',
+        choices: ['10,800 บาท', '11,880 บาท', '14,040 บาท', '23,760 บาท'],
+        answer: 2,
+        explanation: 'พื้นที่รูปสี่เหลี่ยมคางหมู = <span class="frac"><span>1</span><span>2</span></span> &times; สูง &times; ผลบวกด้านคู่ขนาน<br>= <span class="frac"><span>1</span><span>2</span></span> &times; 12 &times; (18 + 26) = 6 &times; 44 = 264 ตารางเมตร<br>ค่าปูหญ้าทั้งหมด = 264 &times; 45 = 11,880 บาท'
+      },
+      {
+        id: 'C21_MC_07', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.6/2',
+        stem: 'ที่ดินรูปสี่เหลี่ยมผืนผ้ากว้าง 24 เมตร ยาว 36 เมตร เจ้าของที่ดินทำทางเดินกว้าง 2 เมตร ล้อมรอบด้านในของที่ดินทั้ง 4 ด้าน พื้นที่ของทางเดินเท่ากับกี่ตารางเมตร',
+        visual: `
+          <svg viewBox="0 0 320 175" class="w-full max-w-sm bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <rect x="40" y="20" width="240" height="130" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <rect x="62" y="42" width="196" height="86" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>
+            <text x="160" y="14" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="bold">ยาว 36 ม.</text>
+            <text x="34" y="90" font-size="12" text-anchor="end" fill="#1e293b" font-weight="bold">กว้าง 24 ม.</text>
+            <text x="160" y="88" font-size="12" text-anchor="middle" fill="#14532d" font-weight="bold">พื้นที่ด้านใน (20 &times; 32 ม.)</text>
+            <text x="160" y="35" font-size="10" text-anchor="middle" fill="#334155" font-weight="bold">ทางเดินกว้าง 2 ม. รอบด้านใน</text>
+          </svg>
+        `,
+        choices: ['208 ตารางเมตร', '224 ตารางเมตร', '240 ตารางเมตร', '640 ตารางเมตร'],
+        answer: 2,
+        explanation: 'พื้นที่ที่ดินทั้งหมด = 24 &times; 36 = 864 ตารางเมตร<br>เมื่อหักทางเดินกว้างด้านละ 2 เมตร ออกทั้ง 2 ฝั่ง: กว้างด้านใน = 24 &minus; 4 = 20 ม., ยาวด้านใน = 36 &minus; 4 = 32 ม.<br>พื้นที่ด้านใน = 20 &times; 32 = 640 ตารางเมตร<br>พื้นที่ของทางเดิน = 864 &minus; 640 = 224 ตารางเมตร'
+      },
+      {
+        id: 'C21_MC_08', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.6/3',
+        stem: 'สระน้ำพุรูปวงกลมมีเส้นผ่านศูนย์กลาง 14 เมตร สร้างทางเดินคอนกรีตกว้าง 3.5 เมตร ล้อมรอบสระน้ำพุ พื้นที่ของทางเดินคอนกรีตเท่ากับกี่ตารางเมตร (กำหนด &pi; &approx; <span class="frac"><span>22</span><span>7</span></span>)',
+        visual: `
+          <svg viewBox="0 0 240 180" class="w-full max-w-xs bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <circle cx="120" cy="90" r="72" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <circle cx="120" cy="90" r="48" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <line x1="120" y1="90" x2="168" y2="90" stroke="#0369a1" stroke-width="2"/>
+            <line x1="168" y1="90" x2="192" y2="90" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="144" y="84" font-size="11" text-anchor="middle" fill="#0369a1" font-weight="bold">r=7</text>
+            <text x="180" y="84" font-size="10" text-anchor="middle" fill="#dc2626" font-weight="bold">3.5</text>
+            <text x="120" y="115" font-size="11" text-anchor="middle" fill="#0c4a6e" font-weight="bold">สระน้ำพุ</text>
+          </svg>
+        `,
+        choices: ['154.0 ตารางเมตร', '192.5 ตารางเมตร', '231.0 ตารางเมตร', '346.5 ตารางเมตร'],
+        answer: 2,
+        explanation: 'รัศมีสระน้ำพุวงใน (r) = 14 &divide; 2 = 7 เมตร<br>รัศมีรวมทางเดินวงนอก (R) = 7 + 3.5 = 10.5 เมตร<br>พื้นที่วงนอก = <span class="frac"><span>22</span><span>7</span></span> &times; 10.5 &times; 10.5 = 346.5 ตารางเมตร<br>พื้นที่สระน้ำพุวงใน = <span class="frac"><span>22</span><span>7</span></span> &times; 7 &times; 7 = 154.0 ตารางเมตร<br>พื้นที่ทางเดินวงแหวน = 346.5 &minus; 154.0 = 192.5 ตารางเมตร'
+      },
+      {
+        id: 'C21_MC_09', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.6/3',
+        stem: 'แผ่นโลหะรูปครึ่งวงกลมมีเส้นผ่านศูนย์กลางยาว 20 เซนติเมตร แผ่นโลหะนี้มีความยาวรอบรูปเท่าใด (กำหนด &pi; &approx; 3.14)',
+        choices: ['31.4 เซนติเมตร', '51.4 เซนติเมตร', '62.8 เซนติเมตร', '82.8 เซนติเมตร'],
+        answer: 2,
+        explanation: 'ความยาวรอบรูปครึ่งวงกลม = ความยาวส่วนโค้งครึ่งวงกลม + เส้นผ่านศูนย์กลาง<br>ความยาวส่วนโค้ง = <span class="frac"><span>1</span><span>2</span></span> &times; &pi; &times; d = <span class="frac"><span>1</span><span>2</span></span> &times; 3.14 &times; 20 = 31.4 เซนติเมตร<br>รวมเส้นผ่านศูนย์กลางอีก 20 ซม. = 31.4 + 20 = 51.4 เซนติเมตร'
+      },
+      {
+        id: 'C21_MC_10', category: 'C21', type: 'mc', standard: 'ค 2.1 ป.6/3',
+        stem: 'สนามกีฬาแห่งหนึ่งเป็นรูปสี่เหลี่ยมผืนผ้ากว้าง 28 เมตร ยาว 50 เมตร และมีส่วนต่อเติมเป็นรูปครึ่งวงกลมประกบอยู่ที่ด้านกว้างทั้งสองด้าน ความยาวรอบสนามกีฬาแห่งนี้เท่ากับกี่เมตร (กำหนด &pi; &approx; <span class="frac"><span>22</span><span>7</span></span>)',
+        visual: `
+          <svg viewBox="0 0 320 140" class="w-full max-w-sm bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <path d="M 90,25 L 230,25 A 45,45 0 0,1 230,115 L 90,115 A 45,45 0 0,1 90,25 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="90" y1="25" x2="90" y2="115" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4"/>
+            <line x1="230" y1="25" x2="230" y2="115" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="160" y="18" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="bold">ยาว 50 ม.</text>
+            <text x="160" y="74" font-size="12" text-anchor="middle" fill="#14532d" font-weight="bold">กว้าง 28 ม.</text>
+          </svg>
+        `,
+        choices: ['144 เมตร', '188 เมตร', '216 เมตร', '244 เมตร'],
+        answer: 2,
+        explanation: 'ส่วนโค้งครึ่งวงกลม 2 ด้านรวมกันเป็นวงกลมเต็มวง 1 วง ที่มีเส้นผ่านศูนย์กลาง 28 เมตร<br>ความยาวเส้นรอบวงกลม = <span class="frac"><span>22</span><span>7</span></span> &times; 28 = 88 เมตร<br>รวมกับด้านตรงยาว 50 เมตร อีก 2 ด้าน = 88 + (50 &times; 2) = 88 + 100 = 188 เมตร'
+      },
+
+      // หมวด 3: ค 2.1 อัตนัยระบายตัวเลข (1 ข้อ)
+      {
+        id: 'C21_GR_01', category: 'C21', type: 'grid', standard: 'ค 2.1 ป.6/1',
+        stem: 'กล่องพลาสติกทรงสี่เหลี่ยมมุมฉากกว้าง 30 ซม. ยาว 40 ซม. สูง 25 ซม. มีน้ำอยู่สูง 18 ซม. หากหย่อนลูกเหล็กทรงลูกบาศก์ขนาดยาวด้านละ 10 ซม. ลงไปในกล่องจำนวน 3 ลูก ระดับน้ำในกล่องจะสูงขึ้นกี่เซนติเมตร (ลูกเหล็กจมมิดและน้ำไม่ล้น)',
+        unit: 'เซนติเมตร',
+        answer: 2.5,
+        explanation: 'ปริมาตรลูกเหล็กทรงลูกบาศก์ 3 ลูก = 3 &times; (10 &times; 10 &times; 10) = 3,000 ลูกบาศก์เซนติเมตร<br>พื้นที่ฐานของกล่อง = 30 &times; 40 = 1,200 ตารางเซนติเมตร<br>ระดับน้ำที่สูงขึ้น = ปริมาตรลูกเหล็ก &divide; พื้นที่ฐาน = 3,000 &divide; 1,200 = 2.5 เซนติเมตร'
+      },
+      {
+        id: 'C21_GR_02', category: 'C21', type: 'grid', standard: 'ค 2.1 ป.6/2',
+        stem: 'รูปสี่เหลี่ยมผืนผ้ารูปหนึ่งมีอัตราส่วนความกว้างต่อความยาวเป็น 3 : 5 และมีความยาวรอบรูป 64 เซนติเมตร รูปสี่เหลี่ยมผืนผ้ารูปนี้มีพื้นที่กี่ตารางเซนติเมตร',
+        unit: 'ตารางเซนติเมตร',
+        answer: 240,
+        explanation: 'ความยาวรอบรูป = 2 &times; (กว้าง + ยาว) = 64 ซม. &rarr; กว้าง + ยาว = 32 ซม.<br>แบ่งตามอัตราส่วน 3 : 5 (รวม 8 ส่วน = 32 ซม. &rarr; 1 ส่วน = 4 ซม.)<br>ดังนั้น กว้าง = 3 &times; 4 = 12 ซม. และ ยาว = 5 &times; 4 = 20 ซม.<br>พื้นที่รูปสี่เหลี่ยมผืนผ้า = 12 &times; 20 = 240 ตารางเซนติเมตร'
+      },
+      {
+        id: 'C21_GR_03', category: 'C21', type: 'grid', standard: 'ค 2.1 ป.6/3',
+        stem: 'แผ่นไม้รูปวงกลมแผ่นหนึ่งมีรัศมียาว 14 เซนติเมตร เจาะรูตรงกลางเป็นรูปวงกลมที่มีรัศมียาว 7 เซนติเมตร พื้นที่ผิวหน้าของแผ่นไม้ส่วนที่เหลือเท่ากับกี่ตารางเซนติเมตร (กำหนด &pi; &approx; <span class="frac"><span>22</span><span>7</span></span>)',
+        unit: 'ตารางเซนติเมตร',
+        answer: 462,
+        explanation: 'พื้นที่แผ่นไม้วงใหญ่ (R = 14) = <span class="frac"><span>22</span><span>7</span></span> &times; 14 &times; 14 = 616 ตารางเซนติเมตร<br>พื้นที่รูวงกลมตรงกลาง (r = 7) = <span class="frac"><span>22</span><span>7</span></span> &times; 7 &times; 7 = 154 ตารางเซนติเมตร<br>พื้นที่แผ่นไม้ส่วนที่เหลือ = 616 &minus; 154 = 462 ตารางเซนติเมตร'
+      },
+      {
+        id: 'C21_GR_04', category: 'C21', type: 'grid', standard: 'ค 2.1 ป.4/1',
+        stem: 'รถโดยสารออกเดินทางจากสถานีขนส่งเวลา 07.40 น. แวะพักรับประทานอาหารกลางทาง 35 นาที แล้วเดินทางต่อจนถึงจุดหมายเวลา 13.15 น. รถโดยสารคันนี้ใช้เวลาวิ่งอยู่บนถนนจริง ๆ กี่นาที',
+        unit: 'นาที',
+        answer: 300,
+        explanation: 'ระยะเวลาทั้งหมดตั้งแต่ 07.40 น. ถึง 13.15 น. คือ 5 ชั่วโมง 35 นาที<br>คิดเป็นนาทีทั้งหมด = (5 &times; 60) + 35 = 335 นาที<br>หักเวลาแวะพักรับประทานอาหาร 35 นาที = 335 &minus; 35 = 300 นาที'
+      },
+
+      // -----------------------------------------------------------------------
+      // หมวด 4: ค 2.2 ชนิดและสมบัติของรูปสี่เหลี่ยม (ปรนัย 1 ข้อ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'C22_MC_01', category: 'C22', type: 'mc', standard: 'ค 2.2 ป.5/2',
+        stem: 'รูปสี่เหลี่ยมชนิดใดที่มีเส้นทแยงมุมยาวเท่ากัน แบ่งครึ่งซึ่งกันและกัน แต่<strong>ไม่</strong>ตัดกันเป็นมุมฉาก',
+        choices: ['รูปสี่เหลี่ยมจัตุรัส', 'รูปสี่เหลี่ยมผืนผ้า', 'รูปสี่เหลี่ยมขนมเปียกปูน', 'รูปสี่เหลี่ยมด้านขนาน'],
+        answer: 2,
+        explanation: '&bull; รูปสี่เหลี่ยมจัตุรัส: เส้นทแยงมุมยาวเท่ากัน แบ่งครึ่งซึ่งกันและกัน และตัดกันเป็นมุมฉาก<br>&bull; <strong>รูปสี่เหลี่ยมผืนผ้า</strong>: เส้นทแยงมุมยาวเท่ากัน แบ่งครึ่งซึ่งกันและกัน แต่<strong>ไม่</strong>ตัดกันเป็นมุมฉาก'
+      },
+      {
+        id: 'C22_MC_02', category: 'C22', type: 'mc', standard: 'ค 2.2 ป.5/2',
+        stem: 'พิจารณาสมบัติของรูปสี่เหลี่ยมต่อไปนี้:<br>ก. ด้านทั้งสี่ยาวเท่ากัน<br>ข. มุมตรงข้ามมีขนาดเท่ากัน แต่ไม่เป็นมุมฉาก<br>ค. เส้นทแยงมุมตัดกันเป็นมุมฉากและแบ่งครึ่งซึ่งกันและกัน<br>รูปสี่เหลี่ยมที่มีสมบัติครบทั้ง 3 ข้อ คือรูปสี่เหลี่ยมชนิดใด',
+        choices: ['รูปสี่เหลี่ยมจัตุรัส', 'รูปสี่เหลี่ยมรูปว่าว', 'รูปสี่เหลี่ยมขนมเปียกปูน', 'รูปสี่เหลี่ยมด้านขนาน'],
+        answer: 3,
+        explanation: 'รูปสี่เหลี่ยมขนมเปียกปูนมีด้านทั้งสี่ยาวเท่ากัน มุมตรงข้ามมีขนาดเท่ากัน (ไม่เป็นมุมฉาก) และเส้นทแยงมุมตัดกันเป็นมุมฉากพร้อมแบ่งครึ่งซึ่งกันและกัน'
+      },
+      {
+        id: 'C22_MC_03', category: 'C22', type: 'mc', standard: 'ค 2.2 ป.5/2',
+        stem: 'กำหนดรูปสี่เหลี่ยมคางหมู PQRS มีด้าน PQ ขนานกับด้าน SR ถ้ามุม P มีขนาด 105 องศา และมุม R มีขนาด 62 องศา มุม Q และมุม S มีขนาดกี่องศาตามลำดับ',
+        visual: `
+          <svg viewBox="0 0 280 130" class="w-full max-w-xs bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <polygon points="75,30 195,30 235,105 45,105" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <text x="68" y="24" font-size="12" font-weight="bold" fill="#1e293b">P (105°)</text>
+            <text x="200" y="24" font-size="12" font-weight="bold" fill="#1e293b">Q (?)</text>
+            <text x="240" y="115" font-size="12" font-weight="bold" fill="#1e293b">R (62°)</text>
+            <text x="32" y="115" font-size="12" font-weight="bold" fill="#1e293b">S (?)</text>
+          </svg>
+        `,
+        choices: ['118 องศา และ 75 องศา', '75 องศา และ 118 องศา', '62 องศา และ 105 องศา', '105 องศา และ 62 องศา'],
+        answer: 1,
+        explanation: 'เนื่องจาก PQ ขนานกับ SR มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวางรวมกันได้ 180 องศา:<br>&bull; มุม Q + มุม R = 180° &rarr; มุม Q = 180° &minus; 62° = 118 องศา<br>&bull; มุม P + มุม S = 180° &rarr; มุม S = 180° &minus; 105° = 75 องศา'
+      },
+      {
+        id: 'C22_MC_04', category: 'C22', type: 'mc', standard: 'ค 2.2 ป.5/2',
+        stem: 'รูปสี่เหลี่ยม ABCD เป็นรูปสี่เหลี่ยมด้านขนาน ถ้ามุม A มีขนาด 68 องศา ผลรวมของขนาดมุม B และมุม D เท่ากับกี่องศา',
+        choices: ['112 องศา', '136 องศา', '224 องศา', '292 องศา'],
+        answer: 3,
+        explanation: 'ในรูปสี่เหลี่ยมด้านขนาน มุมประชิดรวมกันได้ 180°: มุม B = 180° &minus; 68° = 112°<br>มุมตรงข้ามมีขนาดเท่ากัน: มุม D = มุม B = 112°<br>ผลรวมของขนาดมุม B และมุม D = 112° + 112° = 224 องศา'
+      },
+      {
+        id: 'C22_MC_05', category: 'C22', type: 'mc', standard: 'ค 2.2 ป.5/2',
+        stem: 'ข้อใดกล่าว<strong>ผิด</strong>เกี่ยวกับสมบัติของรูปสี่เหลี่ยม',
+        choices: [
+          'รูปสี่เหลี่ยมจัตุรัสทุกรูปเป็นรูปสี่เหลี่ยมขนมเปียกปูน',
+          'รูปสี่เหลี่ยมผืนผ้าทุกรูปเป็นรูปสี่เหลี่ยมด้านขนาน',
+          'รูปสี่เหลี่ยมรูปว่าวมีเส้นทแยงมุมตัดกันเป็นมุมฉาก',
+          'รูปสี่เหลี่ยมคางหมูมีด้านขนานกัน 2 คู่'
+        ],
+        answer: 4,
+        explanation: 'รูปสี่เหลี่ยมคางหมูมีด้านขนานกันเพียง <strong>1 คู่</strong> เท่านั้น ตัวเลือก 4) จึงกล่าวผิด'
+      },
+      {
+        id: 'C22_MC_06', category: 'C22', type: 'mc', standard: 'ค 2.2 ป.5/2',
+        stem: 'ไม้บรรทัดรูปสี่เหลี่ยมผืนผ้ามีเส้นทแยงมุมเส้นหนึ่งยาว 26 เซนติเมตร จุดตัดของเส้นทแยงมุมทั้งสองเส้นจะอยู่ห่างจากจุดยอดมุมแต่ละมุมของไม้บรรทัดกี่เซนติเมตร',
+        choices: ['13 เซนติเมตร', '15 เซนติเมตร', '26 เซนติเมตร', '52 เซนติเมตร'],
+        answer: 1,
+        explanation: 'เส้นทแยงมุมของรูปสี่เหลี่ยมผืนผ้ายาวเท่ากันและแบ่งครึ่งซึ่งกันและกัน จุดตัดจึงอยู่ห่างจากจุดยอดมุมแต่ละมุมเท่ากับครึ่งหนึ่งของเส้นทแยงมุม = 26 &divide; 2 = 13 เซนติเมตร'
+      },
+
+      // -----------------------------------------------------------------------
+      // หมวด 5: ค 3.1 กราฟเส้นและแผนภูมิรูปวงกลม (ปรนัย 1 ข้อ / ระบายเลข 1 ข้อ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'C31_MC_01', category: 'C31', type: 'mc', standard: 'ค 3.1 ป.5/1',
+        stem: 'จากกราฟเส้นแสดงปริมาณน้ำฝนเฉลี่ยในจังหวัดหนึ่ง ช่วงระหว่างสองเดือนติดต่อกันคู่ใดที่มีปริมาณน้ำฝน<strong>เปลี่ยนแปลงมากที่สุด</strong> และเปลี่ยนแปลงกี่มิลลิเมตร',
+        visual: `
+          <svg viewBox="0 0 420 190" class="w-full max-w-md bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <!-- Grid lines -->
+            <line x1="50" y1="30" x2="390" y2="30" stroke="#e2e8f0"/>
+            <line x1="50" y1="65" x2="390" y2="65" stroke="#e2e8f0"/>
+            <line x1="50" y1="100" x2="390" y2="100" stroke="#e2e8f0"/>
+            <line x1="50" y1="135" x2="390" y2="135" stroke="#e2e8f0"/>
+            <line x1="50" y1="155" x2="390" y2="155" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="50" y1="20" x2="50" y2="155" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Polyline: พ.ค. 145, มิ.ย. 180, ก.ค. 210, ส.ค. 265, ก.ย. 320, ต.ค. 190 -->
+            <polyline fill="none" stroke="#1d4ed8" stroke-width="3" points="75,112 135,98 195,86 255,64 315,42 375,94"/>
+            <circle cx="75" cy="112" r="4.5" fill="#1d4ed8"/><text x="75" y="103" font-size="11" text-anchor="middle" font-weight="bold">145</text>
+            <circle cx="135" cy="98" r="4.5" fill="#1d4ed8"/><text x="135" y="89" font-size="11" text-anchor="middle" font-weight="bold">180</text>
+            <circle cx="195" cy="86" r="4.5" fill="#1d4ed8"/><text x="195" y="77" font-size="11" text-anchor="middle" font-weight="bold">210</text>
+            <circle cx="255" cy="64" r="4.5" fill="#1d4ed8"/><text x="255" y="55" font-size="11" text-anchor="middle" font-weight="bold">265</text>
+            <circle cx="315" cy="42" r="4.5" fill="#dc2626"/><text x="315" y="33" font-size="11" text-anchor="middle" fill="#dc2626" font-weight="bold">320</text>
+            <circle cx="375" cy="94" r="4.5" fill="#dc2626"/><text x="375" y="85" font-size="11" text-anchor="middle" fill="#dc2626" font-weight="bold">190</text>
+            <!-- Labels -->
+            <text x="75" y="172" font-size="11" text-anchor="middle">พ.ค.</text>
+            <text x="135" y="172" font-size="11" text-anchor="middle">มิ.ย.</text>
+            <text x="195" y="172" font-size="11" text-anchor="middle">ก.ค.</text>
+            <text x="255" y="172" font-size="11" text-anchor="middle">ส.ค.</text>
+            <text x="315" y="172" font-size="11" text-anchor="middle">ก.ย.</text>
+            <text x="375" y="172" font-size="11" text-anchor="middle">ต.ค.</text>
+            <text x="220" y="14" font-size="11" text-anchor="middle" fill="#334155" font-weight="bold">ปริมาณน้ำฝนเฉลี่ย (มิลลิเมตร)</text>
+          </svg>
+        `,
+        choices: [
+          'กรกฎาคม – สิงหาคม เปลี่ยนแปลง 55 มิลลิเมตร',
+          'สิงหาคม – กันยายน เปลี่ยนแปลง 55 มิลลิเมตร',
+          'กันยายน – ตุลาคม เปลี่ยนแปลง 130 มิลลิเมตร',
+          'พฤษภาคม – มิถุนายน เปลี่ยนแปลง 35 มิลลิเมตร'
+        ],
+        answer: 3,
+        explanation: 'พิจารณาผลต่างระหว่างเดือนที่ติดกัน:<br>&bull; พ.ค. &ndash; มิ.ย. = 180 &minus; 145 = 35 มม.<br>&bull; มิ.ย. &ndash; ก.ค. = 210 &minus; 180 = 30 มม.<br>&bull; ก.ค. &ndash; ส.ค. = 265 &minus; 210 = 55 มม.<br>&bull; ส.ค. &ndash; ก.ย. = 320 &minus; 265 = 55 มม.<br>&bull; <strong>ก.ย. &ndash; ต.ค.</strong> = 320 &minus; 190 = <strong>130 มิลลิเมตร</strong> (เปลี่ยนแปลงมากที่สุด)'
+      },
+      {
+        id: 'C31_MC_02', category: 'C31', type: 'mc', standard: 'ค 3.1 ป.6/1',
+        stem: 'แผนภูมิรูปวงกลมแสดงสัดส่วนค่าใช้จ่ายรายเดือนของครอบครัวหนึ่ง ถ้าครอบครัวนี้มีเงินออมเดือนละ 6,000 บาท ครอบครัวนี้จ่ายค่าอาหารมากกว่าค่าเดินทางเดือนละกี่บาท',
+        visual: `
+          <svg viewBox="0 0 360 175" class="w-full max-w-sm bg-slate-50 rounded-xl border border-slate-200 p-2">
+            <!-- Pie chart cx=95, cy=88, r=68 -->
+            <!-- ค่าอาหาร 35% (0 to 126 deg) -->
+            <path d="M 95,88 L 95,20 A 68,68 0 0,1 150,128 Z" fill="#3b82f6"/>
+            <!-- ค่าผ่อนบ้าน 25% (126 to 216 deg) -->
+            <path d="M 95,88 L 150,128 A 68,68 0 0,1 55,143 Z" fill="#10b981"/>
+            <!-- ค่าเดินทาง 15% (216 to 270 deg) -->
+            <path d="M 95,88 L 55,143 A 68,68 0 0,1 27,88 Z" fill="#f59e0b"/>
+            <!-- สาธารณูปโภค 10% (270 to 306 deg) -->
+            <path d="M 95,88 L 27,88 A 68,68 0 0,1 40,48 Z" fill="#8b5cf6"/>
+            <!-- เงินออม 15% (306 to 360 deg) -->
+            <path d="M 95,88 L 40,48 A 68,68 0 0,1 95,20 Z" fill="#ef4444"/>
+            <!-- Legend -->
+            <rect x="180" y="25" width="12" height="12" fill="#3b82f6"/><text x="198" y="35" font-size="11" font-weight="bold">ค่าอาหาร 35%</text>
+            <rect x="180" y="48" width="12" height="12" fill="#10b981"/><text x="198" y="58" font-size="11" font-weight="bold">ค่าผ่อนบ้าน 25%</text>
+            <rect x="180" y="71" width="12" height="12" fill="#f59e0b"/><text x="198" y="81" font-size="11" font-weight="bold">ค่าเดินทาง 15%</text>
+            <rect x="180" y="94" width="12" height="12" fill="#8b5cf6"/><text x="198" y="104" font-size="11" font-weight="bold">สาธารณูปโภค 10%</text>
+            <rect x="180" y="117" width="12" height="12" fill="#ef4444"/><text x="198" y="127" font-size="11" font-weight="bold" fill="#b91c1c">เงินออม (ส่วนที่เหลือ)</text>
+          </svg>
+        `,
+        choices: ['6,000 บาท', '8,000 บาท', '10,000 บาท', '14,000 บาท'],
+        answer: 2,
+        explanation: 'สัดส่วนเงินออม = 100% &minus; (35% + 25% + 15% + 10%) = 15%<br>เงินออม 15% คิดเป็น 6,000 บาท &rarr; 1% = 6,000 &divide; 15 = 400 บาท<br>ค่าอาหาร (35%) มากกว่า ค่าเดินทาง (15%) อยู่ = 35% &minus; 15% = 20%<br>คิดเป็นเงิน = 20 &times; 400 = 8,000 บาท'
+      },
+      {
+        id: 'C31_MC_03', category: 'C31', type: 'mc', standard: 'ค 3.1 ป.6/1',
+        stem: 'แผนภูมิรูปวงกลมแสดงประเภทหนังสือในห้องสมุด จำนวน 2,400 เล่ม แบ่งเป็น นิทาน 120 องศา, สารคดี 90 องศา, นวนิยาย 60 องศา และที่เหลือเป็นหนังสือแบบเรียน ห้องสมุดนี้มีหนังสือแบบเรียนกี่เล่ม',
+        choices: ['400 เล่ม', '500 เล่ม', '600 เล่ม', '800 เล่ม'],
+        answer: 3,
+        explanation: 'มุมที่จุดศูนย์กลางวงกลมรวมเท่ากับ 360 องศา<br>มุมของหนังสือแบบเรียน = 360° &minus; (120° + 90° + 60°) = 90 องศา<br>จำนวนหนังสือแบบเรียน = <span class="frac"><span>90</span><span>360</span></span> &times; 2,400 = <span class="frac"><span>1</span><span>4</span></span> &times; 2,400 = 600 เล่ม'
+      },
+      {
+        id: 'C31_MC_04', category: 'C31', type: 'mc', standard: 'ค 3.1 ป.5/1',
+        stem: 'ข้อมูลแสดงจำนวนผู้เข้าชมพิพิธภัณฑ์ตั้งแต่เดือนมกราคมถึงพฤษภาคม คือ 1,200 คน, 1,500 คน, 1,350 คน, 1,800 คน และ 2,150 คน ตามลำดับ จำนวนผู้เข้าชมในเดือนพฤษภาคมมากกว่าจำนวนผู้เข้าชมเฉลี่ยของทั้ง 5 เดือนอยู่กี่คน',
+        choices: ['450 คน', '550 คน', '600 คน', '650 คน'],
+        answer: 2,
+        explanation: 'ผลรวมผู้เข้าชมทั้ง 5 เดือน = 1,200 + 1,500 + 1,350 + 1,800 + 2,150 = 8,000 คน<br>ค่าเฉลี่ยต่อเดือน = 8,000 &divide; 5 = 1,600 คน<br>เดือนพฤษภาคม (2,150 คน) มากกว่าค่าเฉลี่ย = 2,150 &minus; 1,600 = 550 คน'
+      },
+
+      // หมวด 5: ค 3.1 อัตนัยระบายตัวเลข (1 ข้อ)
+      {
+        id: 'C31_GR_01', category: 'C31', type: 'grid', standard: 'ค 3.1 ป.6/1',
+        stem: 'แผนภูมิรูปวงกลมแสดงสัดส่วนรายได้จากการขายเครื่องดื่มของร้านกาแฟแห่งหนึ่งใน 1 วัน (รวมเป็นเงิน 12,000 บาท) ดังนี้: กาแฟเย็น 45%, ชาเขียวนม 25%, โกโก้เย็น 18% และน้ำผลไม้ปั่น 12% รายได้จากการขายกาแฟเย็นมากกว่าโกโก้เย็นกี่บาท',
+        unit: 'บาท',
+        answer: 3240,
+        explanation: 'สัดส่วนรายได้กาแฟเย็นมากกว่าโกโก้เย็น = 45% &minus; 18% = 27%<br>คิดเป็นจำนวนเงิน = <span class="frac"><span>27</span><span>100</span></span> &times; 12,000 = 27 &times; 120 = 3,240 บาท'
+      },
+      {
+        id: 'C31_GR_02', category: 'C31', type: 'grid', standard: 'ค 3.1 ป.6/1',
+        stem: 'แผนภูมิรูปวงกลมแสดงจำนวนสัตว์เลี้ยงในฟาร์มแห่งหนึ่ง ประกอบด้วย ไก่ 48%, เป็ด 27%, หมู 15% และวัว 10% ถ้าในฟาร์มนี้มีไก่มากกว่าเป็ดอยู่ 84 ตัว ฟาร์มแห่งนี้มีวัวทั้งหมดกี่ตัว',
+        unit: 'ตัว',
+        answer: 40,
+        explanation: 'ไก่มากกว่าเป็ด = 48% &minus; 27% = 21% คิดเป็น 84 ตัว<br>ดังนั้น 1% = 84 &divide; 21 = 4 ตัว<br>ฟาร์มแห่งนี้มีวัว 10% = 10 &times; 4 = 40 ตัว'
+      },
+      {
+        id: 'C31_GR_03', category: 'C31', type: 'grid', standard: 'ค 3.1 ป.5/1',
+        stem: 'กราฟเส้นแสดงปริมาณการใช้น้ำประปาของบ้านหลังหนึ่ง (หน่วย: ลูกบาศก์เมตร) ตั้งแต่เดือนตุลาคมถึงกุมภาพันธ์ คือ 18, 22, 25, 21 และ 29 ตามลำดับ หากค่าน้ำประปาราคาหน่วยละ 12.50 บาท เดือนที่มีการใช้น้ำมากที่สุดต้องจ่ายค่าน้ำประปามากกว่าเดือนที่มีการใช้น้ำน้อยที่สุดกี่บาท',
+        unit: 'บาท',
+        answer: 137.50,
+        explanation: 'เดือนที่ใช้น้ำมากที่สุด = 29 หน่วย, เดือนที่ใช้น้ำน้อยที่สุด = 18 หน่วย<br>ผลต่างปริมาณน้ำ = 29 &minus; 18 = 11 หน่วย<br>คิดเป็นค่าน้ำประปาที่ต่างกัน = 11 &times; 12.50 = 137.50 บาท'
+      },
+      {
+        id: 'C31_GR_04', category: 'C31', type: 'grid', standard: 'ค 3.1 ป.6/1',
+        stem: 'แผนภูมิรูปวงกลมแสดงสัดส่วนงบประมาณการจัดงานวันเด็กของโรงเรียนแห่งหนึ่ง รวมเป็นเงิน 45,000 บาท แบ่งเป็น ค่าอาหารและเครื่องดื่ม 40%, ค่าของรางวัล 35%, ค่าตกแต่งสถานที่ 15% และค่าใช้จ่ายเบ็ดเตล็ด 10% ถ้าค่าของรางวัลใช้ซื้อตุ๊กตาตัวละ 75 บาท จะซื้อตุ๊กตาได้ทั้งหมดกี่ตัว',
+        unit: 'ตัว',
+        answer: 210,
+        explanation: 'งบประมาณค่าของรางวัล = 35% ของ 45,000 บาท = <span class="frac"><span>35</span><span>100</span></span> &times; 45,000 = 15,750 บาท<br>นำไปซื้อตุ๊กตาตัวละ 75 บาท จะซื้อได้ = 15,750 &divide; 75 = 210 ตัว'
+      }
+    ];
+
+    // =========================================================================
+    // 2. ตัวแปรสถานะของระบบ (Application State)
+    // =========================================================================
+    const BLUEPRINT_CONFIG = [
+      { category: 'C11', name: 'มาตรฐาน ค 1.1 (จำนวนนับ เศษส่วน ทศนิยม อัตราส่วน ร้อยละ)', mcCount: 4, gridCount: 2 },
+      { category: 'C12', name: 'มาตรฐาน ค 1.2 (แบบรูปและความสัมพันธ์)', mcCount: 1, gridCount: 0 },
+      { category: 'C21', name: 'มาตรฐาน ค 2.1 (เวลา ความยาว น้ำหนัก ปริมาตร พื้นที่ วงกลม)', mcCount: 4, gridCount: 1 },
+      { category: 'C22', name: 'มาตรฐาน ค 2.2 (ชนิดและสมบัติของรูปสี่เหลี่ยม)', mcCount: 1, gridCount: 0 },
+      { category: 'C31', name: 'มาตรฐาน ค 3.1 (กราฟเส้น และ แผนภูมิรูปวงกลม)', mcCount: 1, gridCount: 1 }
+    ];
+
+    let candidateInfo = { name: '', id: '', room: '', school: '' };
+    let examQuestions = [];      // ข้อสอบที่สุ่มมา 15 ข้อ (ข้อ 1-11 ปรนัย, ข้อ 12-15 ระบายตัวเลข)
+    let userAnswers = [];        // เก็บคำตอบ: ปรนัยเก็บเลข 1-4 (null ถ้ายังไม่ตอบ), อัตนัยเก็บ string 6 หลัก เช่น "023055" สำหรับ 0230.55
+    let currentIdx = 0;          // ข้อปัจจุบัน 0 - 14
+    let timerInterval = null;
+    let remainingSeconds = 3600; // 60 นาที = 3,600 วินาที
+    let examStartTime = null;
+
+    // =========================================================================
+    // 3. ฟังก์ชันสุ่มข้อสอบตาม Test Blueprint สทศ. (15 ข้อเป๊ะ)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateExamSet() {
+      const mcQuestions = [];
+      const gridQuestions = [];
+
+      BLUEPRINT_CONFIG.forEach(cfg => {
+        const poolMC = shuffleArray(QUESTION_BANK.filter(q => q.category === cfg.category && q.type === 'mc'));
+        const poolGrid = shuffleArray(QUESTION_BANK.filter(q => q.category === cfg.category && q.type === 'grid'));
+
+        mcQuestions.push(...poolMC.slice(0, cfg.mcCount));
+        gridQuestions.push(...poolGrid.slice(0, cfg.gridCount));
+      });
+
+      // รวมเป็น 15 ข้อ: ข้อ 1-11 (index 0-10) เป็นปรนัย 6.50 คะแนน, ข้อ 12-15 (index 11-14) เป็นระบายเลข 7.125 คะแนน
+      const combined = [
+        ...mcQuestions.map(q => ({ ...q, maxScore: 6.5 })),
+        ...gridQuestions.map(q => ({ ...q, maxScore: 7.125 }))
+      ];
+      return combined;
+    }
+
+    // =========================================================================
+    // 4. เริ่มการสอบ & ระบบจับเวลา
+    // =========================================================================
+    function startExam() {
+      const nameVal = document.getElementById('input-name').value.trim();
+      const idVal = document.getElementById('input-id').value.trim();
+      const roomVal = document.getElementById('input-room').value.trim();
+      const schoolVal = document.getElementById('input-school').value.trim();
+
+      const errBox = document.getElementById('start-error');
+      if (!nameVal || !idVal) {
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+
+      candidateInfo = {
+        name: nameVal,
+        id: idVal,
+        room: roomVal || '-',
+        school: schoolVal || '-'
+      };
+
+      examQuestions = generateExamSet();
+      userAnswers = new Array(15).fill(null);
+      currentIdx = 0;
+      remainingSeconds = 3600;
+      examStartTime = Date.now();
+
+      // อัปเดต Header
+      document.getElementById('hdr-name').textContent = candidateInfo.name;
+      document.getElementById('hdr-id').textContent = candidateInfo.id;
+
+      // สลับหน้าจอ
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-exam').classList.remove('hidden');
+
+      renderOMRSheet();
+      renderQuestion(0);
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true); // หมดเวลา ส่งข้อสอบอัตโนมัติ
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const hrs = Math.floor(remainingSeconds / 3600);
+      const mins = Math.floor((remainingSeconds % 3600) / 60);
+      const secs = remainingSeconds % 60;
+
+      const formatted = [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+      const displayEl = document.getElementById('timer-display');
+      const boxEl = document.getElementById('timer-box');
+
+      displayEl.textContent = formatted;
+
+      // เหลือต่ำกว่า 5 นาที (300 วินาที) เปลี่ยนเป็นสีแดงกระพริบเตือน
+      if (remainingSeconds <= 300) {
+        boxEl.classList.add('timer-urgent', 'border-red-400');
+        boxEl.classList.remove('text-emerald-400');
+      } else {
+        boxEl.classList.remove('timer-urgent', 'border-red-400');
+        boxEl.classList.add('text-emerald-400');
+      }
+    }
+
+    // =========================================================================
+    // 5. การแสดงผลโจทย์ทีละข้อ (ปรนัย & ตารางฝนตัวเลข O-NET 6 หลัก)
+    // =========================================================================
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = examQuestions[idx];
+      const qNum = idx + 1;
+
+      document.getElementById('q-number-badge').textContent = `ข้อที่ ${qNum}`;
+      document.getElementById('nav-current-idx').textContent = qNum;
+      document.getElementById('q-standard-badge').textContent = q.standard;
+      document.getElementById('q-score-badge').textContent = `${q.maxScore.toFixed(q.type === 'mc' ? 2 : 3)} คะแนน`;
+
+      if (q.type === 'mc') {
+        document.getElementById('q-type-badge').textContent = 'ตอนที่ 1 : ปรนัย 4 ตัวเลือก';
+        document.getElementById('q-type-badge').className = 'bg-blue-50 text-blue-800 border border-blue-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-lg';
+      } else {
+        document.getElementById('q-type-badge').textContent = 'ตอนที่ 2 : ระบายตัวเลขที่เป็นคำตอบ';
+        document.getElementById('q-type-badge').className = 'bg-amber-50 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-lg';
+      }
+
+      document.getElementById('q-stem').innerHTML = q.stem;
+
+      const visualEl = document.getElementById('q-visual');
+      if (q.visual) {
+        visualEl.innerHTML = q.visual;
+        visualEl.classList.remove('hidden');
+      } else {
+        visualEl.innerHTML = '';
+        visualEl.classList.add('hidden');
+      }
+
+      const answerArea = document.getElementById('q-answer-area');
+      if (q.type === 'mc') {
+        renderMultipleChoiceArea(q, idx, answerArea);
+      } else {
+        renderGridNumericArea(q, idx, answerArea);
+      }
+
+      // ปุ่มก่อนหน้า / ถัดไป
+      document.getElementById('btn-prev').disabled = (idx === 0);
+      document.getElementById('btn-next').disabled = (idx === examQuestions.length - 1);
+
+      // ไฮไลต์ข้อปัจจุบันในกระดาษคำตอบขวา
+      highlightCurrentOMRRow();
+    }
+
+    function renderMultipleChoiceArea(q, idx, container) {
+      const selected = userAnswers[idx]; // 1, 2, 3, 4 หรือ null
+      let html = '<div class="space-y-3">';
+      q.choices.forEach((choiceText, cIdx) => {
+        const choiceNum = cIdx + 1;
+        const isSelected = selected === choiceNum;
+        html += `
+          <button type="button" onclick="selectMC(${idx}, ${choiceNum})"
+            class="w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-4 cursor-pointer ${
+              isSelected
+                ? 'border-blue-700 bg-blue-50/80 shadow-xs'
+                : 'border-slate-200 bg-white hover:border-blue-400 hover:bg-slate-50'
+            }">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm shrink-0 border-2 ${
+              isSelected
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-white text-slate-700 border-slate-300'
+            }">${choiceNum}</span>
+            <span class="text-base text-slate-800 font-medium">${choiceText}</span>
+          </button>
+        `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function selectMC(idx, choiceNum) {
+      userAnswers[idx] = choiceNum;
+      renderQuestion(idx);
+      updateOMRStatus();
+    }
+
+    // -------------------------------------------------------------------------
+    // ตารางฝนตัวเลข O-NET 6 หลัก (หลักพัน ร้อย สิบ หน่วย . ส่วนสิบ ส่วนร้อย)
+    // -------------------------------------------------------------------------
+    function renderGridNumericArea(q, idx, container) {
+      // เก็บคำตอบในรูปแบบ array 6 ตัวอักษร เช่น ['0','2','3','0','5','5'] หรือ null
+      let digits = userAnswers[idx] ? userAnswers[idx].split('') : [' ', ' ', ' ', ' ', ' ', ' '];
+      const colLabels = ['หลักพัน', 'หลักร้อย', 'หลักสิบ', 'หลักหน่วย', 'ส่วนสิบ', 'ส่วนร้อย'];
+
+      let html = `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <div class="text-sm font-bold text-slate-800">กรอกตัวเลขคำตอบ หรือคลิกฝนวงกลมในตาราง O-NET</div>
+              <div class="text-xs text-slate-500">ตัวอย่าง: หากตอบ 230.55 ให้กรอกหรือฝน <strong>0230.55</strong> (หน่วย: ${q.unit || '-'})</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="numeric-quick-input" type="text" inputmode="decimal" placeholder="พิมพ์คำตอบ เช่น 6900"
+                value="${formatDigitsToReadable(digits)}"
+                oninput="handleQuickNumericInput(${idx}, this.value)"
+                class="w-44 px-3 py-2 rounded-lg border-2 border-blue-400 bg-white font-mono text-base font-bold text-right text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <button type="button" onclick="clearGridAnswer(${idx})"
+                class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
+                ล้างค่า
+              </button>
+            </div>
+          </div>
+
+          <!-- ตารางฝนตัวเลขจำลอง O-NET -->
+          <div class="overflow-x-auto">
+            <div class="inline-block min-w-full bg-white border-2 border-slate-400 rounded-xl p-3">
+              <div class="grid grid-cols-7 gap-1.5 text-center items-center">
+                <!-- แถวหัวหลัก -->
+                <div class="text-[11px] font-bold text-slate-600 bg-slate-100 py-1 rounded">หลักพัน</div>
+                <div class="text-[11px] font-bold text-slate-600 bg-slate-100 py-1 rounded">หลักร้อย</div>
+                <div class="text-[11px] font-bold text-slate-600 bg-slate-100 py-1 rounded">หลักสิบ</div>
+                <div class="text-[11px] font-bold text-slate-600 bg-slate-100 py-1 rounded">หลักหน่วย</div>
+                <div class="text-lg font-extrabold text-slate-800">.</div>
+                <div class="text-[11px] font-bold text-slate-600 bg-slate-100 py-1 rounded">ส่วนสิบ</div>
+                <div class="text-[11px] font-bold text-slate-600 bg-slate-100 py-1 rounded">ส่วนร้อย</div>
+
+                <!-- ช่องแสดงตัวเลขที่เลือกในแต่ละหลัก -->
+                ${[0, 1, 2, 3].map(col => `
+                  <div class="h-9 border-2 border-slate-700 rounded-md flex items-center justify-center font-mono text-lg font-extrabold bg-amber-50 text-slate-900">
+                    ${digits[col] !== ' ' ? digits[col] : ''}
+                  </div>
+                `).join('')}
+                <div class="text-2xl font-black text-slate-900">.</div>
+                ${[4, 5].map(col => `
+                  <div class="h-9 border-2 border-slate-700 rounded-md flex items-center justify-center font-mono text-lg font-extrabold bg-amber-50 text-slate-900">
+                    ${digits[col] !== ' ' ? digits[col] : ''}
+                  </div>
+                `).join('')}
+
+                <!-- แถววงกลมเลข 0 - 9 -->
+                ${[0,1,2,3,4,5,6,7,8,9].map(num => {
+                  const nStr = String(num);
+                  return `
+                    ${[0,1,2,3].map(col => `
+                      <div class="py-0.5">
+                        <span onclick="toggleGridBubble(${idx}, ${col}, '${nStr}')"
+                          class="grid-bubble ${digits[col] === nStr ? 'filled' : ''}">${nStr}</span>
+                      </div>
+                    `).join('')}
+                    <div class="text-slate-300 font-bold select-none">&bull;</div>
+                    ${[4,5].map(col => `
+                      <div class="py-0.5">
+                        <span onclick="toggleGridBubble(${idx}, ${col}, '${nStr}')"
+                          class="grid-bubble ${digits[col] === nStr ? 'filled' : ''}">${nStr}</span>
+                      </div>
+                    `).join('')}
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function toggleGridBubble(idx, colIndex, digitChar) {
+      let digits = userAnswers[idx] ? userAnswers[idx].split('') : [' ', ' ', ' ', ' ', ' ', ' '];
+      digits[colIndex] = (digits[colIndex] === digitChar) ? ' ' : digitChar;
+
+      if (digits.every(d => d === ' ')) {
+        userAnswers[idx] = null;
+      } else {
+        // เติม 0 อัตโนมัติในหลักที่ว่างเพื่อให้เป็นรูปแบบมาตรฐาน 6 หลัก
+        const filled = digits.map(d => d === ' ' ? '0' : d);
+        userAnswers[idx] = filled.join('');
+      }
+      renderQuestion(idx);
+      updateOMRStatus();
+    }
+
+    function handleQuickNumericInput(idx, rawVal) {
+      const cleaned = rawVal.replace(/[^0-9.]/g, '');
+      if (!cleaned) {
+        userAnswers[idx] = null;
+        updateOMRStatus();
+        return;
+      }
+      const num = parseFloat(cleaned);
+      if (isNaN(num) || num > 9999.99) return;
+
+      // แปลงเป็น 6 หลัก เช่น 230.5 -> "023050"
+      const parts = cleaned.split('.');
+      const intPart = (parts[0] || '0').slice(-4).padStart(4, '0');
+      const decPart = (parts[1] || '00').slice(0, 2).padEnd(2, '0');
+      userAnswers[idx] = intPart + decPart;
+
+      // อัปเดตตารางฝนวงกลมโดยไม่เสีย focus ช่องพิมพ์
+      const q = examQuestions[idx];
+      const activeInput = document.getElementById('numeric-quick-input');
+      const cursorPos = activeInput ? activeInput.selectionStart : rawVal.length;
+
+      renderGridNumericArea(q, idx, document.getElementById('q-answer-area'));
+      const newInput = document.getElementById('numeric-quick-input');
+      if (newInput) {
+        newInput.value = rawVal;
+        newInput.focus();
+        newInput.setSelectionRange(cursorPos, cursorPos);
+      }
+      updateOMRStatus();
+    }
+
+    function clearGridAnswer(idx) {
+      userAnswers[idx] = null;
+      renderQuestion(idx);
+      updateOMRStatus();
+    }
+
+    function formatDigitsToReadable(digits) {
+      if (!digits || digits.every(d => d === ' ')) return '';
+      const str = digits.map(d => d === ' ' ? '0' : d).join('');
+      const num = parseFloat(str.slice(0, 4) + '.' + str.slice(4, 6));
+      return isNaN(num) ? '' : String(num);
+    }
+
+    function parseGridAnswerToNumber(gridStr) {
+      if (!gridStr || gridStr.length !== 6) return null;
+      const val = parseFloat(gridStr.slice(0, 4) + '.' + gridStr.slice(4, 6));
+      return isNaN(val) ? null : val;
+    }
+
+    // =========================================================================
+    // 6. กระดาษคำตอบจำลอง O-NET 2B (คอลัมน์ขวา 15%) & การตรวจสอบปุ่มส่งข้อสอบ
+    // =========================================================================
+    function renderOMRSheet() {
+      const container = document.getElementById('omr-sheet');
+      let html = '';
+
+      examQuestions.forEach((q, idx) => {
+        const qNum = idx + 1;
+        if (q.type === 'mc') {
+          html += `
+            <div id="omr-row-${idx}" onclick="renderQuestion(${idx})"
+              class="flex items-center justify-between px-2 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 cursor-pointer transition">
+              <span class="text-xs font-extrabold text-slate-700 w-6">${qNum}.</span>
+              <div class="flex items-center gap-1.5">
+                ${[1, 2, 3, 4].map(c => `
+                  <span id="omr-b-${idx}-${c}" class="bubble-2b">${c}</span>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div id="omr-row-${idx}" onclick="renderQuestion(${idx})"
+              class="flex items-center justify-between px-2 py-1.5 rounded-lg border border-amber-200 bg-amber-50/40 hover:bg-amber-100/60 cursor-pointer transition">
+              <span class="text-xs font-extrabold text-amber-900 w-6">${qNum}.</span>
+              <div id="omr-grid-val-${idx}" class="flex-1 text-right font-mono text-xs font-bold text-slate-400 pr-1">
+                [ยังไม่ฝน]
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = html;
+      updateOMRStatus();
+    }
+
+    function highlightCurrentOMRRow() {
+      examQuestions.forEach((_, idx) => {
+        const row = document.getElementById(`omr-row-${idx}`);
+        if (!row) return;
+        if (idx === currentIdx) {
+          row.classList.add('ring-2', 'ring-blue-600', 'bg-blue-50');
+        } else {
+          row.classList.remove('ring-2', 'ring-blue-600', 'bg-blue-50');
+        }
+      });
+    }
+
+    function updateOMRStatus() {
+      let answeredCount = 0;
+
+      examQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans !== null) answeredCount++;
+
+        if (q.type === 'mc') {
+          [1, 2, 3, 4].forEach(c => {
+            const b = document.getElementById(`omr-b-${idx}-${c}`);
+            if (b) {
+              if (ans === c) b.classList.add('filled');
+              else b.classList.remove('filled');
+            }
+          });
+        } else {
+          const valBox = document.getElementById(`omr-grid-val-${idx}`);
+          if (valBox) {
+            if (ans !== null) {
+              const readable = ans.slice(0, 4) + '.' + ans.slice(4, 6);
+              valBox.textContent = readable;
+              valBox.className = 'flex-1 text-right font-mono text-xs font-extrabold text-slate-900 bg-slate-200 px-1.5 py-0.5 rounded';
+            } else {
+              valBox.textContent = '[ยังไม่ฝน]';
+              valBox.className = 'flex-1 text-right font-mono text-xs font-bold text-slate-400 pr-1';
+            }
+          }
+        }
+      });
+
+      document.getElementById('hdr-answered-count').textContent = answeredCount;
+
+      const submitBtn = document.getElementById('btn-submit-exam');
+      const submitHint = document.getElementById('submit-hint');
+
+      if (answeredCount === examQuestions.length) {
+        submitBtn.disabled = false;
+        submitBtn.className = 'w-full py-2.5 px-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-md cursor-pointer';
+        submitHint.textContent = 'ทำครบ 15 ข้อแล้ว พร้อมส่งกระดาษคำตอบ';
+        submitHint.className = 'text-[11px] text-center text-emerald-700 font-bold';
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.className = 'w-full py-2.5 px-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-1.5 bg-slate-300 text-slate-500 cursor-not-allowed';
+        submitHint.textContent = `เหลืออีก ${examQuestions.length - answeredCount} ข้อจึงจะกดส่งได้`;
+        submitHint.className = 'text-[11px] text-center text-amber-700 font-semibold';
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    }
+
+    function nextQuestion() {
+      if (currentIdx < examQuestions.length - 1) renderQuestion(currentIdx + 1);
+    }
+
+    function openConfirmModal() {
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. การตรวจข้อสอบ วิเคราะห์ผลตาม Test Blueprint และแสดงหน้าผลลัพธ์
+    // =========================================================================
+    function submitExam(isAutoTimeout) {
+      closeConfirmModal();
+      if (timerInterval) clearInterval(timerInterval);
+
+      const elapsedSec = Math.min(3600, Math.max(1, 3600 - remainingSeconds));
+      const usedMins = Math.floor(elapsedSec / 60);
+      const usedSecs = elapsedSec % 60;
+
+      let totalScore = 0;
+      let mcScore = 0;
+      let gridScore = 0;
+      let correctCount = 0;
+
+      // เตรียมโครงสร้างวิเคราะห์รายมาตรฐาน
+      const blueprintStats = {};
+      BLUEPRINT_CONFIG.forEach(cfg => {
+        blueprintStats[cfg.category] = {
+          name: cfg.name,
+          totalQ: 0,
+          correctQ: 0,
+          earnedScore: 0,
+          maxScore: 0
+        };
+      });
+
+      const gradedResults = examQuestions.map((q, idx) => {
+        const userAns = userAnswers[idx];
+        let isCorrect = false;
+        let userReadable = 'ไม่ได้ตอบ';
+        let correctReadable = '';
+
+        if (q.type === 'mc') {
+          correctReadable = `ตัวเลือก ${q.answer}) ${q.choices[q.answer - 1]}`;
+          if (userAns !== null) {
+            userReadable = `ตัวเลือก ${userAns}) ${q.choices[userAns - 1]}`;
+            isCorrect = (userAns === q.answer);
+          }
+        } else {
+          correctReadable = `${q.answer} ${q.unit || ''}`;
+          if (userAns !== null) {
+            const parsedNum = parseGridAnswerToNumber(userAns);
+            userReadable = `${parsedNum} ${q.unit || ''}`;
+            isCorrect = (parsedNum !== null && Math.abs(parsedNum - q.answer) < 0.005);
+          }
+        }
+
+        const earned = isCorrect ? q.maxScore : 0;
+        totalScore += earned;
+        if (q.type === 'mc') mcScore += earned;
+        else gridScore += earned;
+        if (isCorrect) correctCount++;
+
+        const st = blueprintStats[q.category];
+        st.totalQ += 1;
+        st.maxScore += q.maxScore;
+        if (isCorrect) {
+          st.correctQ += 1;
+          st.earnedScore += earned;
+        }
+
+        return {
+          qNum: idx + 1,
+          question: q,
+          isCorrect,
+          userReadable,
+          correctReadable,
+          earned
+        };
+      });
+
+      // แสดงข้อมูลสรุปบนหน้าจอผลลัพธ์
+      const examDateStr = new Date().toLocaleDateString('th-TH', {
+        year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      document.getElementById('res-meta-info').innerHTML = `
+        <div><strong>ชื่อ-นามสกุล:</strong> ${candidateInfo.name} &nbsp;|&nbsp; <strong>เลขประจำตัวสอบ:</strong> ${candidateInfo.id}</div>
+        <div><strong>ชั้น/ห้อง:</strong> ${candidateInfo.room} &nbsp;|&nbsp; <strong>โรงเรียน:</strong> ${candidateInfo.school} &nbsp;|&nbsp; <strong>วันที่สอบ:</strong> ${examDateStr} น.</div>
+      `;
+
+      document.getElementById('res-total-score').textContent = totalScore.toFixed(2);
+      document.getElementById('res-correct-count').textContent = `${correctCount} / 15 ข้อ`;
+      document.getElementById('res-mc-score').textContent = `${mcScore.toFixed(2)} / 71.50`;
+      document.getElementById('res-grid-score').textContent = `${gridScore.toFixed(3)} / 28.500`;
+      document.getElementById('res-time-used').textContent = `${String(usedMins).padStart(2, '0')}:${String(usedSecs).padStart(2, '0')} นาที`;
+
+      // สร้างตารางวิเคราะห์ผลรายมาตรฐาน
+      const tbody = document.getElementById('res-blueprint-tbody');
+      tbody.innerHTML = BLUEPRINT_CONFIG.map(cfg => {
+        const st = blueprintStats[cfg.category];
+        const pct = st.maxScore > 0 ? (st.earnedScore / st.maxScore) * 100 : 0;
+
+        let badgeHtml = '';
+        let barColor = '';
+        if (pct < 50) {
+          barColor = 'bg-red-600';
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-red-100 text-red-800 border border-red-300">วิกฤต / เร่งด่วนมาก</span>`;
+        } else if (pct < 75) {
+          barColor = 'bg-amber-500';
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">ปานกลาง / ควรเร่งพัฒนา</span>`;
+        } else {
+          barColor = 'bg-emerald-600';
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">ดีมาก / ผ่านเกณฑ์มาตรฐาน</span>`;
+        }
+
+        return `
+          <tr>
+            <td class="border border-slate-200 p-2.5 font-semibold text-slate-800">${st.name}</td>
+            <td class="border border-slate-200 p-2.5 text-center">${st.correctQ} / ${st.totalQ} ข้อ</td>
+            <td class="border border-slate-200 p-2.5 text-center font-mono font-bold">${st.earnedScore.toFixed(2)} / ${st.maxScore.toFixed(2)}</td>
+            <td class="border border-slate-200 p-2.5 text-center">
+              <div class="font-extrabold text-slate-900 mb-1">${pct.toFixed(1)}%</div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor}" style="width: ${pct}%"></div>
+              </div>
+            </td>
+            <td class="border border-slate-200 p-2.5 text-center">${badgeHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // สร้างรายการเฉลยและคำอธิบายรายข้อ
+      window._gradedResults = gradedResults;
+      renderReviewItems(gradedResults);
+
+      // สลับไปหน้าผลลัพธ์
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReviewItems(items) {
+      const listEl = document.getElementById('res-review-list');
+      if (!items.length) {
+        listEl.innerHTML = `<div class="p-6 text-center text-emerald-700 font-bold bg-emerald-50 rounded-xl">ยอดเยี่ยมมาก! คุณตอบถูกครบทุกข้อ ไม่มีข้อที่ตอบผิด</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const q = item.question;
+        return `
+          <div class="print-card rounded-xl border-2 p-4 sm:p-5 ${
+            item.isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-red-200 bg-red-50/20'
+          }">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-base text-slate-900">ข้อที่ ${item.qNum}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${q.standard}</span>
+              </div>
+              <div>
+                ${
+                  item.isCorrect
+                    ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">&#10003; ตอบถูกต้อง (+${item.earned} คะแนน)</span>`
+                    : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-100 text-red-800">&#10007; ตอบผิด (0 คะแนน)</span>`
+                }
+              </div>
+            </div>
+
+            <div class="text-sm sm:text-base text-slate-900 font-medium mb-3">${q.stem}</div>
+            ${q.visual ? `<div class="mb-3 flex justify-center">${q.visual}</div>` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm mb-3">
+              <div class="p-2.5 rounded-lg border ${
+                item.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
+              }">
+                <span class="font-bold">คำตอบของคุณ:</span> ${item.userReadable}
+              </div>
+              <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-950">
+                <span class="font-bold">เฉลยที่ถูกต้อง:</span> ${item.correctReadable}
+              </div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-slate-900 mb-1">คำอธิบายวิธีคิด:</div>
+              <div>${q.explanation}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterReview(mode) {
+      const btnAll = document.getElementById('filter-all');
+      const btnWrong = document.getElementById('filter-wrong');
+      if (mode === 'wrong') {
+        btnWrong.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white cursor-pointer';
+        btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        renderReviewItems(window._gradedResults.filter(r => !r.isCorrect));
+      } else {
+        btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white cursor-pointer';
+        btnWrong.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        renderReviewItems(window._gradedResults);
+      }
+    }
+
+    function resetToStart() {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-start').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
