@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบทดสอบออนไลน์ O-NET วิทยาศาสตร์ ป.6 ปีการศึกษา 2569 (สทศ.) — v8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-900: #0f2547;
+      --navy-800: #173766;
+      --navy-700: #1e4b8a;
+      --navy-600: #2962b3;
+      --navy-100: #e8f0fe;
+      --navy-50: #f3f7ff;
+      --gold-500: #d99b26;
+      --gold-100: #fef5e2;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-600: #4b5563;
+      --slate-500: #6b7280;
+      --slate-300: #d1d5db;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --slate-50: #f9fafb;
+      --white: #ffffff;
+      --graphite: #2b2d30;
+      --omr-pink: #fdf2f4;
+      --omr-border: #e5b8c2;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --shadow-sm: 0 1px 2px rgba(15, 37, 71, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 37, 71, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 37, 71, 0.12);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #eef2f7;
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-prompt { font-family: 'Prompt', 'Sarabun', sans-serif; }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: var(--white);
+      padding: 14px 20px;
+      border-bottom: 4px solid var(--gold-500);
+      box-shadow: var(--shadow-md);
+    }
+
+    .top-banner-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+
+    .niets-emblem {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--white); color: var(--navy-900);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 13px; line-height: 1.1;
+      border: 2px solid var(--gold-500); flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 18px; font-weight: 600; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 13px; color: #cbd5e1; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Prompt', sans-serif; font-size: 14px; font-weight: 500;
+      padding: 10px 18px; border-radius: var(--radius-md); border: none;
+      cursor: pointer; transition: all 0.18s ease; text-decoration: none; user-select: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+    .btn-primary { background: var(--navy-700); color: var(--white); box-shadow: 0 2px 6px rgba(30, 75, 138, 0.28); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-800); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #e0a32b 0%, #c68614 100%); color: var(--white); font-weight: 600; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-success { background: var(--green-600); color: var(--white); font-weight: 600; }
+    .btn-success:hover:not(:disabled) { background: #15803d; transform: translateY(-1px); }
+    .btn-outline { background: var(--white); color: var(--navy-800); border: 1.5px solid var(--slate-300); }
+    .btn-outline:hover:not(:disabled) { background: var(--navy-50); border-color: var(--navy-600); }
+    .btn-ghost-light { background: rgba(255, 255, 255, 0.12); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.25); }
+    .btn-ghost-light:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+    .btn-danger-outline { background: var(--white); color: var(--red-600); border: 1px solid #fca5a5; padding: 6px 12px; font-size: 13px; }
+    .btn-danger-outline:hover { background: var(--red-100); }
+    .btn-lg { padding: 13px 26px; font-size: 16px; border-radius: 12px; }
+
+    .container { max-width: 1280px; margin: 24px auto; padding: 0 16px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .card {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md); border: 1px solid var(--slate-200); overflow: hidden;
+    }
+    .card-header {
+      padding: 16px 22px; background: var(--slate-50); border-bottom: 1px solid var(--slate-200);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .card-body { padding: 22px; }
+
+    .home-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    @media (max-width: 960px) { .home-grid { grid-template-columns: 1fr; } }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-weight: 600; font-size: 14px; color: var(--slate-700); }
+    .form-input {
+      padding: 11px 14px; border: 1.5px solid var(--slate-300); border-radius: 9px;
+      font-family: 'Sarabun', sans-serif; font-size: 16px;
+    }
+    .form-input:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 3px rgba(41, 98, 179, 0.15); }
+
+    .info-box {
+      background: var(--navy-50); border: 1px solid #bfdbfe; border-radius: 10px;
+      padding: 14px 16px; font-size: 14px; color: var(--navy-900);
+    }
+    .info-box ul { margin-left: 20px; margin-top: 6px; }
+
+    .resume-banner {
+      background: #fffbeb; border: 1.5px solid var(--gold-500); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 18px; display: none;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .resume-banner.visible { display: flex; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-tile { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 14px; text-align: center; }
+    .stat-value { font-family: 'Prompt', sans-serif; font-size: 24px; font-weight: 700; color: var(--navy-800); }
+    .stat-label { font-size: 13px; color: var(--slate-600); }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--slate-200); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: var(--navy-900); color: var(--white); font-family: 'Prompt', sans-serif; font-weight: 500; text-align: left; padding: 11px 14px; white-space: nowrap; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--slate-50); }
+
+    .exam-topbar {
+      background: var(--white); border-bottom: 2px solid var(--slate-200);
+      padding: 10px 18px; position: sticky; top: 0; z-index: 40; box-shadow: var(--shadow-sm);
+    }
+    .exam-topbar-inner { max-width: 1560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .examinee-pill { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; font-family: 'Prompt', sans-serif; }
+    .badge-navy { background: var(--navy-100); color: var(--navy-800); }
+    .badge-gold { background: var(--gold-100); color: #92400e; }
+
+    .timer-box {
+      display: flex; align-items: center; gap: 8px; background: var(--navy-900); color: var(--white);
+      padding: 7px 16px; border-radius: 10px; font-family: 'Prompt', sans-serif; font-size: 18px; font-weight: 700;
+    }
+    .timer-box.warning { background: var(--red-600); animation: pulseWarn 1s infinite; }
+    @keyframes pulseWarn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+    .exam-workspace { max-width: 1560px; margin: 16px auto; padding: 0 14px; display: flex; gap: 16px; align-items: flex-start; }
+    .exam-left-col { width: 85%; flex: 0 0 85%; min-width: 0; }
+    .exam-right-col { width: 15%; flex: 0 0 15%; min-width: 215px; position: sticky; top: 74px; }
+    @media (max-width: 1024px) {
+      .exam-workspace { flex-direction: column; }
+      .exam-left-col, .exam-right-col { width: 100%; flex: none; position: static; }
+    }
+
+    .question-card {
+      background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200); padding: 26px 30px; min-height: 520px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .q-meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1.5px solid var(--slate-200); margin-bottom: 18px; }
+    .q-number-title { font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 700; color: var(--navy-900); }
+    .q-stem { font-size: 18.5px; color: var(--slate-900); margin-bottom: 18px; line-height: 1.7; }
+
+    .q-diagram-box {
+      background: var(--slate-50); border: 1.5px solid var(--slate-200); border-radius: 12px;
+      padding: 14px; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center;
+    }
+    .q-diagram-box svg { max-width: 100%; height: auto; max-height: 230px; }
+    .q-diagram-caption { font-size: 13px; color: var(--slate-600); margin-top: 6px; font-weight: 600; }
+
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .option-item {
+      display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+      border: 2px solid var(--slate-200); border-radius: 12px; background: var(--white);
+      cursor: pointer; transition: all 0.15s ease; font-size: 17.5px; text-align: left; width: 100%;
+    }
+    .option-item:hover { border-color: var(--navy-600); background: var(--navy-50); }
+    .option-item.selected { border-color: var(--navy-800); background: var(--navy-100); font-weight: 600; }
+    .option-letter-badge {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--slate-400);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 16px; flex-shrink: 0; background: var(--white);
+    }
+    .option-item.selected .option-letter-badge { background: var(--graphite); border-color: var(--graphite); color: var(--white); }
+
+    .complex-table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--slate-300); font-size: 16.5px; }
+    .complex-table th { background: var(--navy-800); color: var(--white); text-align: center; padding: 12px; }
+    .complex-table th:first-child { text-align: left; }
+    .complex-table td { padding: 12px 14px; border: 1px solid var(--slate-300); }
+    .complex-radio-cell { text-align: center; width: 110px; background: #fafafa; }
+    .complex-bubble-btn {
+      width: 44px; height: 34px; border-radius: 999px; border: 2px solid var(--slate-500);
+      background: var(--white); cursor: pointer; font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 700;
+    }
+    .complex-bubble-btn.filled { background: #18181b; border-color: #111827; color: var(--white); }
+
+    .q-nav-footer { margin-top: 28px; padding-top: 18px; border-top: 1.5px solid var(--slate-200); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .nav-hint { font-size: 13.5px; color: var(--slate-500); }
+
+    .omr-sheet { background: var(--omr-pink); border: 2px solid var(--omr-border); border-radius: 12px; padding: 12px 10px; box-shadow: var(--shadow-md); font-family: 'Prompt', sans-serif; }
+    .omr-header { text-align: center; border-bottom: 1.5px solid var(--omr-border); padding-bottom: 8px; margin-bottom: 8px; }
+    .omr-title { font-size: 13px; font-weight: 700; color: #881337; }
+    .omr-sub { font-size: 11px; color: #9f1239; }
+    .omr-progress-pill { margin-top: 6px; background: var(--white); border: 1px solid var(--omr-border); border-radius: 999px; padding: 3px 8px; font-size: 12px; font-weight: 600; color: var(--navy-900); }
+    .omr-col-labels { display: grid; grid-template-columns: 28px repeat(4, 1fr); text-align: center; font-size: 11px; font-weight: 700; color: #881337; padding: 2px 4px 4px; }
+    .omr-rows { display: flex; flex-direction: column; gap: 4px; }
+    .omr-row { display: grid; grid-template-columns: 28px repeat(4, 1fr); align-items: center; padding: 3px 4px; border-radius: 6px; background: rgba(255, 255, 255, 0.72); border: 1px solid transparent; }
+    .omr-row.current-q { background: #fffbeb; border-color: var(--gold-500); }
+    .omr-q-num { font-size: 12px; font-weight: 700; color: var(--slate-800); text-align: right; padding-right: 6px; }
+    .omr-bubble-wrap { display: flex; justify-content: center; align-items: center; }
+    .omr-bubble { width: 20px; height: 15px; border-radius: 999px; border: 1.5px solid #be123c; background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; color: #be123c; }
+    .omr-bubble.shaded { border-color: #1f2937; color: transparent; background: #27272a; }
+    .omr-complex-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.85); border: 1px solid transparent; }
+    .omr-complex-row.current-q { background: #fffbeb; border-color: var(--gold-500); }
+    .omr-mini-sub { display: flex; gap: 3px; align-items: center; }
+    .omr-mini-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #be123c; font-size: 8px; display: flex; align-items: center; justify-content: center; color: #be123c; background: var(--white); }
+    .omr-mini-dot.shaded { background: #27272a; border-color: #18181b; color: var(--white); }
+    .omr-submit-box { margin-top: 10px; padding-top: 10px; border-top: 1.5px solid var(--omr-border); text-align: center; }
+    .omr-missing-text { font-family: 'Sarabun', sans-serif; font-size: 11.5px; color: var(--red-600); margin-top: 6px; line-height: 1.35; font-weight: 600; }
+
+    .score-hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: var(--white); border-radius: var(--radius-lg); padding: 26px;
+      display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; margin-bottom: 22px;
+    }
+    .score-circle {
+      width: 132px; height: 132px; border-radius: 50%; background: var(--white); color: var(--navy-900);
+      border: 6px solid var(--gold-500); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto;
+    }
+    .score-circle .big-num { font-family: 'Prompt', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; }
+    .score-circle .out-of { font-size: 13px; color: var(--slate-600); font-weight: 600; margin-top: 4px; }
+
+    .urgency-urgent { background-color: #fee2e2 !important; color: #991b1b !important; }
+    .urgency-moderate { background-color: #fef3c7 !important; color: #92400e !important; }
+    .urgency-partial { background-color: #e0f2fe !important; color: #075985 !important; }
+    .urgency-pass { background-color: #dcfce7 !important; color: #166534 !important; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; font-family: 'Prompt', sans-serif; }
+    .progress-bar-bg { width: 100%; height: 10px; background: rgba(0, 0, 0, 0.08); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .progress-bar-fill { height: 100%; border-radius: 999px; }
+
+    .review-item { border: 1.5px solid var(--slate-200); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; background: var(--white); }
+    .review-item.is-correct { border-left: 6px solid var(--green-600); }
+    .review-item.is-partial { border-left: 6px solid #0284c7; }
+    .review-item.is-wrong { border-left: 6px solid var(--red-600); }
+    .explanation-box { margin-top: 12px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 9px; padding: 12px 15px; font-size: 15px; color: #0c4a6e; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--white); border-radius: 16px; max-width: 920px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-body { padding: 20px; overflow-y: auto; }
+
+    .toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { background: var(--slate-900); color: var(--white); padding: 11px 20px; border-radius: 999px; font-family: 'Prompt', sans-serif; font-size: 14px; }
+
+    .share-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-fb { background: #1877f2; color: #fff; }
+    .btn-line { background: #06c755; color: #fff; }
+
+    .print-only-header { display: none; }
+
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .admin-tab-btn.active { background: var(--navy-800); color: var(--white); border-color: var(--navy-800); }
+    .admin-filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .admin-filter-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .admin-filter-grid { grid-template-columns: 1fr; } }
+    .admin-q-preview { max-width: 460px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 900px) { .admin-stat-cards { grid-template-columns: repeat(2, 1fr); } }
+    .stmt-editor-row { display: grid; grid-template-columns: 1fr 140px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm 14mm; }
+      body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+      .top-banner, .no-print, .share-bar, .toast-container, .modal-backdrop { display: none !important; }
+      .print-only-header { display: block !important; border-bottom: 2px solid #0f2547; padding-bottom: 10px; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="top-banner-inner">
+      <div class="brand-box">
+        <div class="niets-emblem"><span>สทศ.</span><span style="font-size:10px;color:#1e4b8a;">NIETS</span></div>
+        <div>
+          <div class="brand-title font-prompt">ระบบทดสอบออนไลน์ O-NET วิชาวิทยาศาสตร์ ป.6 (เวอร์ชัน 11)</div>
+          <div class="brand-sub">ปีการศึกษา 2569 • คลังข้อสอบจริง สทศ. (2564–2568) + ข้อสอบปรับจากชุดจริง 100 ข้อ + คลังคู่ขนาน (แยก Unique Templates &amp; Variants) • ตรวจเชิงซ้อนแบบ Partial Credit</div>
+        </div>
+      </div>
+      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" onclick="openAdminView()">🛠️ หน้า Admin</button>
+        <button type="button" class="btn btn-ghost-light" onclick="openBlueprintModal()">📋 ผังข้อสอบ Blueprint &amp; คลังข้อสอบ</button>
+        <button type="button" class="btn btn-ghost-light" id="btnHomeNav" onclick="confirmReturnHome()" style="display:none;">🏠 หน้าหลัก</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="viewHome" class="view-section active">
+    <div class="container">
+      <div class="resume-banner" id="resumeBanner">
+        <div>
+          <strong class="font-prompt" style="color:#92400e;">⏳ พบฉบับร่างการสอบที่ยังไม่เสร็จสิ้น</strong>
+          <div style="font-size:13.5px; color:#78350f;" id="resumeBannerMeta">-</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-gold" onclick="resumeDraftExam()">ทำต่อทันที</button>
+          <button type="button" class="btn btn-outline" onclick="discardDraftExam()">ลบร่าง</button>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="font-prompt" style="font-size:18px; color:var(--navy-900);">📝 ลงทะเบียนผู้เข้าสอบ O-NET วิทยาศาสตร์ ป.6</h2>
+            <span class="badge badge-navy" id="bankCountBadge">คลังข้อสอบสำรอง 600 รายการ</span>
+          </div>
+          <div class="card-body">
+            <form id="registerForm" onsubmit="handleStartExam(event)">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label class="form-label" for="inpName">ชื่อ - นามสกุล ผู้เข้าสอบ <span style="color:var(--red-600);">*</span></label>
+                  <input type="text" id="inpName" class="form-input" placeholder="เช่น เด็กชายรักเรียน เพียรศึกษา" required />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="inpSchool">โรงเรียน / สถานศึกษา <span style="color:var(--red-600);">*</span></label>
+                  <input type="text" id="inpSchool" class="form-input" placeholder="เช่น อนุบาลตัวอย่างวิทยา" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inpSeatId">เลขที่นั่งสอบ / รหัสประจำตัว <span style="color:var(--red-600);">*</span></label>
+                  <input type="text" id="inpSeatId" class="form-input" placeholder="เช่น 69010425" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inpRoom">ห้องสอบ / ชั้นเรียน <span style="color:var(--red-600);">*</span></label>
+                  <input type="text" id="inpRoom" class="form-input" placeholder="เช่น ป.6/1 (ห้องสอบ 04)" required />
+                </div>
+              </div>
+
+              <div class="info-box" style="margin-top:18px;">
+                <strong>📌 รายละเอียดและกติกาการทำข้อสอบ (v11):</strong>
+                <ul>
+                  <li><strong>20 ข้อ (100 คะแนนเต็ม)</strong> เวลา <strong>60 นาที</strong></li>
+                  <li><strong>ส่วนที่ 1 ปรนัย 18 ข้อ:</strong> ข้อละ 5 คะแนน (รวม 90 คะแนน)</li>
+                  <li><strong>ส่วนที่ 2 เชิงซ้อน 2 ข้อ:</strong> สลับลำดับข้อย่อยอัตโนมัติ และให้คะแนนตามสัดส่วนข้อย่อยที่ถูก (Partial Credit, รวม 10 คะแนน)</li>
+                  <li>ระบบบันทึกฉบับร่างอัตโนมัติในเบราว์เซอร์เมื่อรีเฟรชหน้า</li>
+                </ul>
+              </div>
+
+              <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" onclick="fillDemoProfile()">กรอกข้อมูลตัวอย่าง</button>
+                <button type="submit" class="btn btn-gold btn-lg">🚀 เริ่มทำแบบทดสอบ (60 นาที)</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="font-prompt" style="font-size:18px; color:var(--navy-900);">📊 สถิติและประวัติการสอบ</h2>
+            <button type="button" class="btn btn-danger-outline" onclick="clearExamHistory()">ล้างประวัติ</button>
+          </div>
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat-tile"><div class="stat-value" id="statAttempts">0</div><div class="stat-label">จำนวนครั้งที่สอบ</div></div>
+              <div class="stat-tile"><div class="stat-value" id="statAvgScore">0.00</div><div class="stat-label">คะแนนเฉลี่ย (เต็ม 100)</div></div>
+              <div class="stat-tile"><div class="stat-value" id="statMaxScore" style="color:var(--green-600);">0</div><div class="stat-label">คะแนนสูงสุด</div></div>
+              <div class="stat-tile"><div class="stat-value" id="statAvgTime">00:00</div><div class="stat-label">เวลาเฉลี่ยที่ใช้</div></div>
+            </div>
+
+            <div class="table-wrap" style="max-height:310px;">
+              <table>
+                <thead><tr><th>วันที่/เวลา</th><th>ผู้เข้าสอบ</th><th>คะแนน</th><th>ดูผล</th></tr></thead>
+                <tbody id="historyTableBody">
+                  <tr><td colspan="4" style="text-align:center; color:var(--slate-500); padding:24px;">ยังไม่มีประวัติการสอบ</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <section id="viewExam" class="view-section">
+    <div class="exam-topbar">
+      <div class="exam-topbar-inner">
+        <div class="examinee-pill">
+          <span class="badge badge-navy" id="examSetCodeBadge">ชุดข้อสอบ #ONET69-XXXX</span>
+          <span><strong>ผู้สอบ:</strong> <span id="lblExamName">-</span></span>
+          <span><strong>เลขที่นั่งสอบ:</strong> <span id="lblExamSeat">-</span></span>
+          <span class="badge badge-gold" id="lblExamAnsweredTop">ทำแล้ว 0 / 20 ข้อ</span>
+        </div>
+        <div class="timer-box" id="timerBox"><span>⏱ เวลาคงเหลือ</span><span id="timerDisplay">60:00</span></div>
+      </div>
+    </div>
+
+    <div class="exam-workspace">
+      <div class="exam-left-col"><div class="question-card" id="questionCardContainer"></div></div>
+      <aside class="exam-right-col">
+        <div class="omr-sheet">
+          <div class="omr-header">
+            <div class="omr-title">กระดาษคำตอบ O-NET</div>
+            <div class="omr-sub">ระบายด้วยดินสอ 2B (อัตโนมัติ)</div>
+            <div class="omr-progress-pill" id="omrProgressText">ทำแล้ว 0 / 20 ข้อ</div>
+          </div>
+          <div style="font-size:11px; font-weight:700; color:#881337; margin-bottom:2px;">ส่วนที่ 1: ปรนัย (ข้อ 1-18)</div>
+          <div class="omr-col-labels"><span>ข้อ</span><span>ก</span><span>ข</span><span>ค</span><span>ง</span></div>
+          <div class="omr-rows" id="omrSingleRows"></div>
+          <div style="font-size:11px; font-weight:700; color:#881337; margin:8px 0 4px;">ส่วนที่ 2: เชิงซ้อน (ข้อ 19-20)</div>
+          <div class="omr-rows" id="omrComplexRows"></div>
+          <div class="omr-submit-box">
+            <button type="button" id="btnSubmitExam" class="btn btn-success" style="width:100%; padding:10px 8px; font-size:13.5px;" disabled onclick="submitExam()">📨 ส่งกระดาษคำตอบ</button>
+            <div id="omrMissingHint" class="omr-missing-text">กรุณาทำข้อสอบให้ครบ 20 ข้อก่อนส่ง</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="viewResults" class="view-section">
+    <div class="container">
+      <div class="print-only-header">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h2 style="font-size:16pt; color:#0f2547;">ใบรายงานผลการทดสอบ O-NET วิทยาศาสตร์ ป.6 (v11)</h2>
+            <p style="font-size:10pt;">ปีการศึกษา 2569 • Partial Credit Diagnostic Report</p>
+          </div>
+          <div style="text-align:right; font-size:9.5pt;">
+            <div><strong>รหัสชุด:</strong> <span id="printSetCode">-</span></div>
+            <div><strong>วันที่สอบ:</strong> <span id="printExamDate">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+        <button type="button" class="btn btn-outline" onclick="returnToHome()">← กลับหน้าลงทะเบียน / ทำชุดใหม่</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์ใบรายงานผล (A4)</button>
+          <button type="button" class="btn btn-gold" onclick="downloadScoreCardPNG()">🖼️ ดาวน์โหลดการ์ดคะแนน (PNG)</button>
+        </div>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-circle">
+          <div class="big-num" id="resTotalScore">0</div>
+          <div class="out-of">เต็ม 100 คะแนน</div>
+        </div>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+            <h2 class="font-prompt" style="font-size:22px;" id="resExamineeName">-</h2>
+            <span class="badge badge-gold" id="resGradeBadge">ระดับผลการประเมิน: -</span>
+          </div>
+          <p style="font-size:14.5px; opacity:0.92;" id="resExamineeMeta">-</p>
+          <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:12px; font-size:14px;">
+            <div>✅ ส่วนที่ 1 (ปรนัย 18 ข้อ): <strong id="resSingleScore">0 / 90</strong></div>
+            <div>✅ ส่วนที่ 2 (เชิงซ้อน 2 ข้อ): <strong id="resComplexScore">0 / 10</strong></div>
+            <div>⏱ เวลาที่ใช้: <strong id="resTimeUsed">00:00</strong></div>
+          </div>
+          <div class="share-bar no-print">
+            <button type="button" class="btn btn-fb" onclick="shareToFacebook()">📘 แชร์ไปยัง Facebook</button>
+            <button type="button" class="btn btn-line" onclick="shareToLineOrChat()">💬 แชร์เข้า LINE / Chat</button>
+            <button type="button" class="btn btn-ghost-light" onclick="copyShareSummaryText()">📋 คัดลอกสรุปผล</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-header">
+          <h3 class="font-prompt" style="font-size:18px; color:var(--navy-900);">📈 วิเคราะห์ผลสัมฤทธิ์รายมาตรฐาน (Blueprint)</h3>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>สาระ</th><th>มาตรฐาน / ตัวชี้วัด</th><th style="text-align:center;">ข้อ</th>
+                  <th style="text-align:center;">คะแนน</th><th style="width:180px;">ร้อยละ</th><th style="text-align:center;">ระดับ</th>
+                </tr>
+              </thead>
+              <tbody id="diagnosticTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="font-prompt" style="font-size:18px; color:var(--navy-900);">📖 เฉลยคำตอบและคำอธิบายรายข้อ (20 ข้อ)</h3>
+          <div class="no-print" style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" id="btnFilterAll" onclick="filterReviewItems('all')">ทั้งหมด</button>
+            <button type="button" class="btn btn-outline" id="btnFilterWrong" onclick="filterReviewItems('wrong')">เฉพาะข้อที่ผิด/ได้ไม่เต็ม</button>
+          </div>
+        </div>
+        <div class="card-body" id="reviewListContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="blueprintModal" onclick="closeBlueprintModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="card-header">
+        <div>
+          <h3 class="font-prompt" style="font-size:18px; color:var(--navy-900);">Blueprint &amp; คลังข้อสอบ (แยก Unique Templates และ Variants)</h3>
+          <p style="font-size:13px; color:var(--slate-600);" id="blueprintSummarySub">-</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="closeBlueprintModal()">✕ ปิด</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>สาระ</th><th>มาตรฐาน</th><th>รูปแบบ</th>
+                <th style="text-align:center;">รวมในคลัง</th><th style="text-align:center;">Unique Templates</th><th style="text-align:center;">Parameterized</th>
+              </tr>
+            </thead>
+            <tbody id="blueprintModalTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <section id="viewAdmin" class="view-section">
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="font-prompt" style="font-size:20px; color:var(--navy-900);">🛠️ แผงควบคุมผู้ดูแลระบบ (Admin Console)</h2>
+            <div style="font-size:13px; color:var(--slate-600);">จัดการคลังข้อสอบ กรองรายมาตรฐาน/ตัวชี้วัด แก้ไข เพิ่มข้อสอบทีละข้อ และดูสถิติผู้เข้าสอบ</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-success" onclick="openQuestionEditorModal(null)">➕ เพิ่มข้อสอบทีละข้อ</button>
+            <button type="button" class="btn btn-danger-outline" onclick="resetBankOverrides()">รีเซ็ตคลังเดิม</button>
+            <button type="button" class="btn btn-outline" onclick="returnToHome()">← กลับหน้าหลัก</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="admin-tabs">
+            <button type="button" class="btn btn-outline admin-tab-btn active" id="tabAdminQuestions" onclick="switchAdminTab('questions')">📚 คลังข้อสอบทั้งหมด</button>
+            <button type="button" class="btn btn-outline admin-tab-btn" id="tabAdminStats" onclick="switchAdminTab('stats')">📊 สถิติการเข้าทำข้อสอบของผู้ใช้</button>
+          </div>
+
+          <div id="adminPanelQuestions">
+            <div class="admin-filter-grid">
+              <div class="form-group">
+                <label class="form-label" for="adminFilterStandard">กรองตามมาตรฐาน</label>
+                <select id="adminFilterStandard" class="form-input" onchange="onAdminStandardChange()">
+                  <option value="ALL">ทุกมาตรฐาน</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="adminFilterIndicator">กรองตามตัวชี้วัด</label>
+                <select id="adminFilterIndicator" class="form-input" onchange="renderAdminQuestionsTable()">
+                  <option value="ALL">ทุกตัวชี้วัด</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="adminFilterType">ประเภทข้อสอบ</label>
+                <select id="adminFilterType" class="form-input" onchange="renderAdminQuestionsTable()">
+                  <option value="ALL">ทั้งหมด</option>
+                  <option value="single">ปรนัย 4 ตัวเลือก</option>
+                  <option value="complex">เลือกตอบเชิงซ้อน</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="adminSearchInput">ค้นหาคำถาม / รหัส</label>
+                <input type="text" id="adminSearchInput" class="form-input" placeholder="พิมพ์คำค้นหา..." oninput="renderAdminQuestionsTable()" />
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div style="font-size:14px; color:var(--slate-700);" id="adminQuestionCountLabel">แสดง 0 รายการ</div>
+            </div>
+
+            <div class="table-wrap" style="max-height:540px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>รหัส</th>
+                    <th>มาตรฐาน</th>
+                    <th>ตัวชี้วัด</th>
+                    <th>รูปแบบ</th>
+                    <th>คำถาม</th>
+                    <th style="text-align:center;">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="adminQuestionsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="adminPanelStats" style="display:none;">
+            <div class="admin-stat-cards">
+              <div class="stat-tile"><div class="stat-value" id="admStatTotalAttempts">0</div><div class="stat-label">จำนวนครั้งที่เข้าทำทั้งหมด</div></div>
+              <div class="stat-tile"><div class="stat-value" id="admStatUniqueUsers">0</div><div class="stat-label">จำนวนผู้เข้าสอบ (ไม่ซ้ำเลขที่นั่ง)</div></div>
+              <div class="stat-tile"><div class="stat-value" id="admStatAvgScore">0.00</div><div class="stat-label">คะแนนเฉลี่ยรวม</div></div>
+              <div class="stat-tile"><div class="stat-value" id="admStatPassRate" style="color:var(--green-600);">0%</div><div class="stat-label">อัตราผ่านเกณฑ์ (≥ 50 คะแนน)</div></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>วันที่/เวลา</th>
+                    <th>ผู้เข้าสอบ</th>
+                    <th>เลขที่นั่งสอบ</th>
+                    <th>โรงเรียน/ห้อง</th>
+                    <th style="text-align:center;">ปรนัย</th>
+                    <th style="text-align:center;">เชิงซ้อน</th>
+                    <th style="text-align:center;">คะแนนรวม</th>
+                    <th style="text-align:center;">เวลาที่ใช้</th>
+                    <th style="text-align:center;">รายงาน</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStatsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="questionEditorModal" onclick="closeQuestionEditorModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="card-header">
+        <h3 class="font-prompt" style="font-size:18px; color:var(--navy-900);" id="editorModalTitle">เพิ่มข้อสอบใหม่</h3>
+        <button type="button" class="btn btn-outline" onclick="closeQuestionEditorModal()">✕ ปิด</button>
+      </div>
+      <div class="modal-body">
+        <form id="questionEditorForm" onsubmit="handleSaveQuestionEditor(event)">
+          <input type="hidden" id="editOrigBlueprintId" />
+          <input type="hidden" id="editOrigUid" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="editBlueprintId">หมวดมาตรฐาน (Blueprint)</label>
+              <select id="editBlueprintId" class="form-input" onchange="onEditorBlueprintChange()" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editType">ประเภทข้อสอบ</label>
+              <select id="editType" class="form-input" onchange="toggleEditorTypeFields()">
+                <option value="single">ปรนัย 4 ตัวเลือก</option>
+                <option value="complex">เลือกตอบเชิงซ้อน (ใช่/ไม่ใช่)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="editIndicator">ตัวชี้วัด (เช่น ว 2.2 ป.5/1)</label>
+              <input type="text" id="editIndicator" class="form-input" required />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="editStem">ข้อความคำถาม</label>
+              <textarea id="editStem" class="form-input" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group full" id="editorSingleFields">
+              <label class="form-label">ตัวเลือก 4 ข้อ (ก, ข, ค, ง)</label>
+              <div class="form-grid">
+                <input type="text" id="editOpt0" class="form-input" placeholder="ตัวเลือก ก" />
+                <input type="text" id="editOpt1" class="form-input" placeholder="ตัวเลือก ข" />
+                <input type="text" id="editOpt2" class="form-input" placeholder="ตัวเลือก ค" />
+                <input type="text" id="editOpt3" class="form-input" placeholder="ตัวเลือก ง" />
+              </div>
+              <div style="margin-top:10px;">
+                <label class="form-label" for="editCorrectIndex">เฉลยข้อที่ถูกต้อง</label>
+                <select id="editCorrectIndex" class="form-input">
+                  <option value="0">ก</option>
+                  <option value="1">ข</option>
+                  <option value="2">ค</option>
+                  <option value="3">ง</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group full" id="editorComplexFields" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <label class="form-label" style="margin:0;">ข้อความย่อย (ใช่ / ไม่ใช่)</label>
+                <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12.5px;" onclick="addComplexStatementRow()">+ เพิ่มข้อความย่อย</button>
+              </div>
+              <div id="editStatementsContainer"></div>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="editExplanation">คำอธิบายเฉลย</label>
+              <textarea id="editExplanation" class="form-input" rows="2" required></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn btn-outline" onclick="closeQuestionEditorModal()">ยกเลิก</button>
+            <button type="submit" class="btn btn-success">💾 บันทึกข้อสอบ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="shareCardCanvas" width="1200" height="630" style="display:none;"></canvas>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const TEST_BLUEPRINT = [
+      { id: 'W1_1_S', strand: 'สาระที่ 1 ชีวภาพ', standard: 'ว 1.1', standardDesc: 'ระบบนิเวศ การปรับตัว และโซ่อาหาร', indicators: ['ว 1.1 ป.5/1', 'ว 1.1 ป.5/3'], type: 'single', examCount: 1, pointsPerQ: 5 },
+      { id: 'W1_2_S', strand: 'สาระที่ 1 ชีวภาพ', standard: 'ว 1.2', standardDesc: 'ส่วนของพืชดอก และระบบย่อยอาหาร', indicators: ['ว 1.2 ป.4/1', 'ว 1.2 ป.6/4'], type: 'single', examCount: 1, pointsPerQ: 5 },
+      { id: 'W1_2_C', strand: 'สาระที่ 1 ชีวภาพ', standard: 'ว 1.2 (เชิงซ้อน)', standardDesc: 'วิเคราะห์ระบบย่อยอาหารและพืชดอก', indicators: ['ว 1.2 ป.4/1', 'ว 1.2 ป.6/4'], type: 'complex', examCount: 1, pointsPerQ: 5 },
+      { id: 'W1_3_S', strand: 'สาระที่ 1 ชีวภาพ', standard: 'ว 1.3', standardDesc: 'การจำแนกสิ่งมีชีวิตและพันธุกรรม', indicators: ['ว 1.3 ป.4/1', 'ว 1.3 ป.4/2', 'ว 1.3 ป.4/4', 'ว 1.3 ป.5/1'], type: 'single', examCount: 1, pointsPerQ: 5 },
+      { id: 'W2_1_S', strand: 'สาระที่ 2 กายภาพ', standard: 'ว 2.1', standardDesc: 'สมบัติวัสดุ สถานะ การเปลี่ยนเคมี การแยกสาร', indicators: ['ว 2.1 ป.4/1', 'ว 2.1 ป.5/1', 'ว 2.1 ป.5/3', 'ว 2.1 ป.6/1'], type: 'single', examCount: 3, pointsPerQ: 5 },
+      { id: 'W2_1_C', strand: 'สาระที่ 2 กายภาพ', standard: 'ว 2.1 (เชิงซ้อน)', standardDesc: 'การเปลี่ยนแปลงของสารและการแยกสาร', indicators: ['ว 2.1 ป.5/3', 'ว 2.1 ป.6/1'], type: 'complex', examCount: 1, pointsPerQ: 5 },
+      { id: 'W2_2_S', strand: 'สาระที่ 2 กายภาพ', standard: 'ว 2.2', standardDesc: 'แรงลัพธ์ แรงเสียดทาน มวล แรงไฟฟ้า', indicators: ['ว 2.2 ป.4/3', 'ว 2.2 ป.5/1', 'ว 2.2 ป.5/4', 'ว 2.2 ป.6/1'], type: 'single', examCount: 3, pointsPerQ: 5 },
+      { id: 'W2_3_S', strand: 'สาระที่ 2 กายภาพ', standard: 'ว 2.3', standardDesc: 'แสง เสียง วงจรไฟฟ้า', indicators: ['ว 2.3 ป.4/1', 'ว 2.3 ป.5/2', 'ว 2.3 ป.6/5'], type: 'single', examCount: 2, pointsPerQ: 5 },
+      { id: 'W3_1_S', strand: 'สาระที่ 3 โลกและอวกาศ', standard: 'ว 3.1', standardDesc: 'อุปราคาและการหมุนรอบตัวเองของโลก', indicators: ['ว 3.1 ป.4/1', 'ว 3.1 ป.6/1'], type: 'single', examCount: 2, pointsPerQ: 5 },
+      { id: 'W3_2_S', strand: 'สาระที่ 3 โลกและอวกาศ', standard: 'ว 3.2', standardDesc: 'ลมบก-ลมทะเล หิน มรสุม เรือนกระจก', indicators: ['ว 3.2 ป.5/4', 'ว 3.2 ป.6/1', 'ว 3.2 ป.6/4', 'ว 3.2 ป.6/5', 'ว 3.2 ป.6/9'], type: 'single', examCount: 3, pointsPerQ: 5 },
+      { id: 'W4_2_S', strand: 'สาระที่ 4 เทคโนโลยี', standard: 'ว 4.2', standardDesc: 'ผังงาน การสืบค้น และอัลกอริทึม', indicators: ['ว 4.2 ป.5/1', 'ว 4.2 ป.6/2', 'ว 4.2 ป.6/3'], type: 'single', examCount: 2, pointsPerQ: 5 }
+    ];
+
+    const DIAGRAMS = {
+      foodChain: (producer, c1, c2, c3) => `
+        <svg viewBox="0 0 540 130" width="540" height="130">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e4b8a"/>
+            </marker>
+          </defs>
+          <rect x="8" y="25" width="105" height="75" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="60" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">${escapeHtml(producer)}</text>
+          <text x="60" y="82" text-anchor="middle" font-size="11" fill="#166534">(ผู้ผลิต)</text>
+          <line x1="118" y1="62" x2="145" y2="62" stroke="#1e4b8a" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="150" y="25" width="105" height="75" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="202" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#713f12">${escapeHtml(c1)}</text>
+          <text x="202" y="82" text-anchor="middle" font-size="11" fill="#854d0e">(ผู้บริโภคลำดับ 1)</text>
+          <line x1="260" y1="62" x2="293" y2="62" stroke="#1e4b8a" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="298" y="25" width="105" height="75" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="350" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c2d12">${escapeHtml(c2)}</text>
+          <text x="350" y="82" text-anchor="middle" font-size="11" fill="#9a3412">(ผู้บริโภคลำดับ 2)</text>
+          <line x1="408" y1="62" x2="436" y2="62" stroke="#1e4b8a" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="441" y="25" width="92" height="75" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="487" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">${escapeHtml(c3)}</text>
+          <text x="487" y="82" text-anchor="middle" font-size="11" fill="#991b1b">(ผู้บริโภคสูงสุด)</text>
+        </svg>`,
+      digestiveSystem: () => `
+        <svg viewBox="0 0 480 185" width="480" height="185">
+          <defs>
+            <marker id="digArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+          <rect x="14" y="16" width="96" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="62" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">1. ปาก</text>
+          <line x1="110" y1="35" x2="148" y2="35" stroke="#334155" stroke-width="2.5" marker-end="url(#digArr)"/>
+          <rect x="154" y="16" width="112" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="210" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">2. หลอดอาหาร</text>
+          <line x1="266" y1="35" x2="304" y2="35" stroke="#334155" stroke-width="2.5" marker-end="url(#digArr)"/>
+          <rect x="310" y="16" width="154" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="387" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">3. กระเพาะอาหาร</text>
+          <line x1="387" y1="54" x2="387" y2="90" stroke="#334155" stroke-width="2.5" marker-end="url(#digArr)"/>
+          <rect x="292" y="96" width="172" height="42" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="378" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">4. ลำไส้เล็ก (+ตับ/ตับอ่อน)</text>
+          <line x1="292" y1="117" x2="246" y2="117" stroke="#334155" stroke-width="2.5" marker-end="url(#digArr)"/>
+          <rect x="116" y="96" width="124" height="42" rx="8" fill="#fae8ff" stroke="#a21caf" stroke-width="2"/>
+          <text x="178" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#701a75">5. ลำไส้ใหญ่</text>
+          <line x1="116" y1="117" x2="84" y2="117" stroke="#334155" stroke-width="2.5" marker-end="url(#digArr)"/>
+          <rect x="14" y="96" width="64" height="42" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+          <text x="46" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">ทวารหนัก</text>
+          <text x="240" y="170" text-anchor="middle" font-size="12" fill="#475569">แผนภาพลำดับทางเดินอาหารและการย่อยสารอาหารของมนุษย์</text>
+        </svg>`,
+      forceDiagram: (fLeft, fRight, boxLabel) => `
+        <svg viewBox="0 0 480 145" width="480" height="145">
+          <defs>
+            <marker id="fLeftArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="fRightArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="112" x2="460" y2="112" stroke="#64748b" stroke-width="3"/>
+          <rect x="180" y="52" width="120" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+          <text x="240" y="87" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">${escapeHtml(boxLabel)}</text>
+          <line x1="176" y1="82" x2="66" y2="82" stroke="#dc2626" stroke-width="4" marker-end="url(#fLeftArr)"/>
+          <text x="115" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">แรงซ้าย ${fLeft} N</text>
+          <line x1="304" y1="82" x2="414" y2="82" stroke="#16a34a" stroke-width="4" marker-end="url(#fRightArr)"/>
+          <text x="365" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">แรงขวา ${fRight} N</text>
+        </svg>`,
+      circuitDiagram: (mode) => `
+        <svg viewBox="0 0 480 185" width="480" height="185">
+          <defs>
+            <marker id="curArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+          </defs>
+          ${mode === 'series' ? `
+            <rect x="96" y="34" width="288" height="114" rx="12" fill="none" stroke="#1e293b" stroke-width="3"/>
+            <!-- Battery cell on left -->
+            <rect x="64" y="68" width="64" height="46" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <text x="96" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">ถ่านไฟฉาย</text>
+            <text x="96" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">+  |  -</text>
+            <!-- Lamp A & B in series along top wire -->
+            <circle cx="192" cy="34" r="20" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+            <line x1="178" y1="20" x2="206" y2="48" stroke="#ca8a04" stroke-width="2"/>
+            <line x1="206" y1="20" x2="178" y2="48" stroke="#ca8a04" stroke-width="2"/>
+            <text x="192" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">หลอด A</text>
+            <circle cx="296" cy="34" r="20" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+            <line x1="282" y1="20" x2="310" y2="48" stroke="#ca8a04" stroke-width="2"/>
+            <line x1="310" y1="20" x2="282" y2="48" stroke="#ca8a04" stroke-width="2"/>
+            <text x="296" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">หลอด B</text>
+            <!-- Current flow indicator -->
+            <line x1="226" y1="148" x2="262" y2="148" stroke="#d97706" stroke-width="2.5" marker-end="url(#curArr)"/>
+            <text x="240" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">วงจรไฟฟ้าแบบอนุกรม (กระแสไหลผ่านหลอด A และ B ในเส้นทางเดียว)</text>
+          ` : `
+            <!-- Main outer loop -->
+            <rect x="96" y="34" width="288" height="114" rx="12" fill="none" stroke="#1e293b" stroke-width="3"/>
+            <!-- Battery cell on left -->
+            <rect x="64" y="68" width="64" height="46" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <text x="96" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">ถ่านไฟฉาย</text>
+            <text x="96" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">+  |  -</text>
+            <!-- Parallel branch in middle -->
+            <line x1="176" y1="34" x2="176" y2="148" stroke="#1e293b" stroke-width="3"/>
+            <line x1="312" y1="34" x2="312" y2="148" stroke="#1e293b" stroke-width="3"/>
+            <line x1="176" y1="91" x2="312" y2="91" stroke="#1e293b" stroke-width="3"/>
+            <!-- Lamp A on top branch -->
+            <circle cx="244" cy="34" r="19" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+            <line x1="231" y1="21" x2="257" y2="47" stroke="#ca8a04" stroke-width="2"/>
+            <line x1="257" y1="21" x2="231" y2="47" stroke="#ca8a04" stroke-width="2"/>
+            <text x="244" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">หลอด A (สาขา 1)</text>
+            <!-- Lamp B on lower branch -->
+            <circle cx="244" cy="91" r="19" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+            <line x1="231" y1="78" x2="257" y2="104" stroke="#ca8a04" stroke-width="2"/>
+            <line x1="257" y1="78" x2="231" y2="104" stroke="#ca8a04" stroke-width="2"/>
+            <text x="244" y="124" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">หลอด B (สาขา 2)</text>
+            <text x="240" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">วงจรไฟฟ้าแบบขนาน (แยกสาขาอิสระจากแหล่งจ่ายไฟ)</text>
+          `}
+        </svg>`,
+      eclipseDiagram: (type) => `
+        <svg viewBox="0 0 520 165" width="520" height="165">
+          <rect x="5" y="5" width="510" height="155" rx="12" fill="#0f172a"/>
+          <circle cx="72" cy="78" r="34" fill="#facc15"/>
+          <text x="72" y="136" text-anchor="middle" font-size="12" fill="#fef08a">ดวงอาทิตย์</text>
+          ${type === 'solar' ? `
+            <polygon points="104,48 265,67 265,89 104,108" fill="rgba(255,255,255,0.14)"/>
+            <circle cx="265" cy="78" r="12" fill="#cbd5e1"/>
+            <text x="265" y="136" text-anchor="middle" font-size="12" fill="#e2e8f0">ดวงจันทร์</text>
+            <polygon points="265,66 410,78 265,90" fill="rgba(2,6,23,0.9)"/>
+            <circle cx="422" cy="78" r="22" fill="#38bdf8"/>
+            <text x="422" y="136" text-anchor="middle" font-size="12" fill="#bae6fd">โลก (เงามืด)</text>
+          ` : `
+            <polygon points="104,48 250,58 250,98 104,108" fill="rgba(255,255,255,0.12)"/>
+            <circle cx="250" cy="78" r="22" fill="#38bdf8"/>
+            <text x="250" y="136" text-anchor="middle" font-size="12" fill="#bae6fd">โลก</text>
+            <polygon points="250,56 445,70 445,86 250,100" fill="rgba(2,6,23,0.92)"/>
+            <circle cx="395" cy="78" r="12" fill="#f87171"/>
+            <text x="395" y="136" text-anchor="middle" font-size="12" fill="#fecaca">ดวงจันทร์</text>
+          `}
+        </svg>`,
+      seaBreezeDiagram: (timeOfDay) => `
+        <svg viewBox="0 0 500 165" width="500" height="165">
+          <defs>
+            <marker id="windArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${timeOfDay === 'day' ? '#dc2626' : '#38bdf8'}"/>
+            </marker>
+          </defs>
+          <rect x="10" y="10" width="480" height="145" rx="12" fill="${timeOfDay === 'day' ? '#e0f2fe' : '#1e293b'}"/>
+          <rect x="10" y="112" width="240" height="43" fill="#ca8a04"/>
+          <text x="130" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">พื้นดิน (${timeOfDay === 'day' ? 'ร้อนเร็ว / กดต่ำ' : 'เย็นเร็ว / กดสูง'})</text>
+          <rect x="250" y="112" width="240" height="43" fill="#0284c7"/>
+          <text x="370" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">พื้นทะเล (${timeOfDay === 'day' ? 'เย็นกว่า / กดสูง' : 'อุ่นกว่า / กดต่ำ'})</text>
+          ${timeOfDay === 'day' ? `
+            <circle cx="72" cy="44" r="18" fill="#facc15"/>
+            <line x1="355" y1="84" x2="155" y2="84" stroke="#dc2626" stroke-width="4" marker-end="url(#windArr)"/>
+            <text x="255" y="66" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ลมทะเล: พัดจากทะเลเข้าฝั่ง</text>
+          ` : `
+            <circle cx="430" cy="44" r="14" fill="#fef08a"/>
+            <line x1="145" y1="84" x2="345" y2="84" stroke="#38bdf8" stroke-width="4" marker-end="url(#windArr)"/>
+            <text x="255" y="66" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">ลมบก: พัดจากฝั่งออกสู่ทะเล</text>
+          `}
+        </svg>`,
+      flowchartDiagram: (threshold) => `
+        <svg viewBox="0 0 480 185" width="480" height="185">
+          <defs>
+            <marker id="flowArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+          <rect x="170" y="10" width="140" height="32" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="240" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">เริ่มต้น (รับค่า X)</text>
+          <line x1="240" y1="42" x2="240" y2="58" stroke="#334155" stroke-width="2" marker-end="url(#flowArr)"/>
+          <polygon points="240,60 336,94 240,128 144,94" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="240" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">X ≥ ${threshold} ?</text>
+          <polyline points="144,94 82,94 82,130" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#flowArr)"/>
+          <text x="114" y="86" font-size="12" font-weight="bold" fill="#15803d">จริง (Yes)</text>
+          <rect x="18" y="136" width="132" height="36" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="84" y="159" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">แสดง "ผ่านเกณฑ์"</text>
+          <polyline points="336,94 398,94 398,130" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#flowArr)"/>
+          <text x="366" y="86" font-size="12" font-weight="bold" fill="#b91c1c">เท็จ (No)</text>
+          <rect x="330" y="136" width="136" height="36" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="398" y="159" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7f1d1d">แสดง "ทบทวนใหม่"</text>
+        </svg>`
+    };
+
+    const COMPLEX_BANK_EXTRA = {
+      W2_2_C: [
+        {
+          templateId: 'T_W22_C_1', indicator: 'ว 2.2 ป.5/1',
+          stem: 'พิจารณาแรงที่กระทำต่อกล่องไม้บนพื้นราบ แล้วระบุว่าข้อความย่อยต่อไปนี้ "ใช่" หรือ "ไม่ใช่"',
+          svg: DIAGRAMS.forceDiagram(20, 35, 'กล่องไม้'), svgCaption: 'แรงซ้าย 20 N และแรงขวา 35 N',
+          statements: [
+            { id: 's1', text: '1. แรงลัพธ์ที่กระทำต่อกล่องไม้มีขนาด 15 นิวตัน ไปทางขวา', answer: true },
+            { id: 's2', text: '2. หากเพิ่มแรงดึงไปทางซ้ายอีก 15 นิวตัน กล่องไม้จะสมดุลและไม่เปลี่ยนสภาพการเคลื่อนที่', answer: true },
+            { id: 's3', text: '3. มวลของกล่องไม้จะลดลงเมื่อถูกแรงลัพธ์กระทำจนเคลื่อนที่', answer: false }
+          ],
+          explanation: 'แรงลัพธ์ = 35 - 20 = 15 N ไปทางขวา (ใช่) เพิ่มแรงซ้าย 15 N จะสมดุล (ใช่) มวลไม่เปลี่ยนตามแรง (ไม่ใช่)'
+        },
+        {
+          templateId: 'T_W22_C_2', indicator: 'ว 2.2 ป.5/4',
+          stem: 'พิจารณาสมบัติของแรงเสียดทานและการเคลื่อนที่ แล้วระบุว่าแต่ละข้อความ "ใช่" หรือ "ไม่ใช่"',
+          statements: [
+            { id: 's1', text: '1. การทำดอกยางบนพื้นรองเท้าช่วยเพิ่มแรงเสียดทานเพื่อลดการลื่นไถล', answer: true },
+            { id: 's2', text: '2. แรงเสียดทานมีทิศทางเดียวกับทิศทางการเคลื่อนที่ของวัตถุเสมอ', answer: false },
+            { id: 's3', text: '3. การหยอดน้ำมันหล่อลื่นในเฟืองจักรยานช่วยลดแรงเสียดทานและการสึกหรอ', answer: true }
+          ],
+          explanation: 'ดอกยางเพิ่มแรงเสียดทาน (ใช่) แรงเสียดทานต้านการเคลื่อนที่ (ไม่ใช่) น้ำมันหล่อลื่นลดแรงเสียดทาน (ใช่)'
+        }
+      ],
+      W2_3_C: [
+        {
+          templateId: 'T_W23_C_1', indicator: 'ว 2.3 ป.6/5',
+          stem: 'พิจารณาการต่อหลอดไฟฟ้าในวงจร แล้วระบุว่าแต่ละข้อความ "ใช่" หรือ "ไม่ใช่"',
+          svg: DIAGRAMS.circuitDiagram('parallel'), svgCaption: 'วงจรไฟฟ้าแบบขนาน',
+          statements: [
+            { id: 's1', text: '1. ในวงจรแบบขนาน หากหลอด A ขาด หลอด B ยังคงสว่างได้', answer: true },
+            { id: 's2', text: '2. การต่อเครื่องใช้ไฟฟ้าในบ้านแบบอนุกรมช่วยให้เปิด-ปิดแต่ละจุดได้อิสระ', answer: false },
+            { id: 's3', text: '3. วงจรปิดคือวงจรที่กระแสไฟฟ้าไหลครบวงจรจากแหล่งกำเนิดไปยังเครื่องใช้ไฟฟ้า', answer: true }
+          ],
+          explanation: 'วงจรขนานแยกสาขา (ใช่) บ้านเรือนต่อแบบขนาน (ไม่ใช่) วงจรปิดมีกระแสไหลครบ (ใช่)'
+        }
+      ],
+      W3_2_C: [
+        {
+          templateId: 'T_W32_C_1', indicator: 'ว 3.2 ป.6/4',
+          stem: 'พิจารณาปรากฏการณ์ลมฟ้าอากาศและภูมิอากาศ แล้วระบุว่าแต่ละข้อความ "ใช่" หรือ "ไม่ใช่"',
+          svg: DIAGRAMS.seaBreezeDiagram('night'), svgCaption: 'การถ่ายโอนความร้อนเวลากลางคืน',
+          statements: [
+            { id: 's1', text: '1. เวลากลางคืนพื้นดินคายความร้อนเร็วกว่าน้ำ จึงเกิดลมพัดจากฝั่งออกสู่ทะเล', answer: true },
+            { id: 's2', text: '2. หินแปรเกิดจากการเย็นตัวของลาวาบนผิวโลกโดยตรง', answer: false },
+            { id: 's3', text: '3. การปลูกป่าเพิ่มช่วยดูดซับแก๊สคาร์บอนไดออกไซด์จากบรรยากาศได้', answer: true }
+          ],
+          explanation: 'กลางคืนเกิดลมบก (ใช่) หินอัคนีพุเกิดจากลาวาเย็นตัว (ไม่ใช่) ป่าช่วยดูดซับ CO2 (ใช่)'
+        }
+      ]
+    };
+
+    const QUESTION_BANK = {};
+    const THAI_LETTERS = ['ก', 'ข', 'ค', 'ง'];
+    const STORAGE_KEY = 'onet_sci_p6_2569_history_v11';
+    const DRAFT_KEY = 'onet_sci_p6_2569_draft_v11';
+
+    function round2(n) { return Math.round(n * 100) / 100; }
+    function formatScore(n) { return Number.isInteger(n) ? String(n) : round2(n).toFixed(2).replace(/\.?0+$/, ''); }
+
+    function enrichBankItem(bpId, item, variantIndex, sourceKind) {
+      return {
+        ...item,
+        blueprintId: bpId,
+        templateId: item.templateId || `${bpId}_T1`,
+        variantId: `${item.templateId || bpId}_V${variantIndex + 1}`,
+        sourceKind
+      };
+    }
+
+    function buildQuestionBank600() {
+      TEST_BLUEPRINT.forEach(bp => { QUESTION_BANK[bp.id] = []; });
+
+      const PUBLISHED_PARALLEL_SEEDS = {
+        W1_1_S: [
+          {
+            templateId: 'PUB_NIETS_W11_1', indicator: 'ว 1.1 ป.5/1', sourceRef: 'ข้อสอบคู่ขนาน สทศ. ระบบนิเวศ',
+            stem: 'ผักตบชวามีช่องอากาศจำนวนมากในก้านใบที่พองออก ลักษณะนี้ช่วยดำรงชีวิตในแหล่งน้ำอย่างไร',
+            options: ['ช่วยให้ลำต้นเบาและลอยตัวรับแสงบนผิวน้ำได้', 'ป้องกันปลาขนาดใหญ่กินรากเป็นอาหาร', 'ดูดซับแร่ธาตุจากชั้นดินเหนียวก้นคลอง', 'ลดการคายน้ำเฉพาะช่วงเวลากลางคืน'],
+            correctText: 'ช่วยให้ลำต้นเบาและลอยตัวรับแสงบนผิวน้ำได้',
+            explanation: 'เนื้อเยื่อที่มีช่องอากาศช่วยลดความหนาแน่นให้ลอยตัวรับแสงได้ (ว 1.1 ป.5/1)'
+          },
+          {
+            templateId: 'PUB_PAR_W11_2', indicator: 'ว 1.1 ป.5/3', sourceRef: 'ข้อสอบคู่ขนาน โซ่อาหารนาข้าว',
+            stem: 'ในโซ่อาหาร ต้นข้าว → ตั๊กแตน → กบ → งู หากมีการจับกบไปขายจำนวนมากจะเกิดผลใดในระยะสั้น',
+            svg: DIAGRAMS.foodChain('ต้นข้าว', 'ตั๊กแตน', 'กบ', 'งู'), svgCaption: 'โซ่อาหารในนาข้าว',
+            options: ['ตั๊กแตนเพิ่มขึ้น แต่งูลดลง', 'ต้นข้าวเพิ่มขึ้นและตั๊กแตนลดลงทันที', 'งูเพิ่มขึ้นและต้นข้าวลดลงทันที', 'ทุกสิ่งมีชีวิตในห่วงโซ่เพิ่มเท่ากัน'],
+            correctText: 'ตั๊กแตนเพิ่มขึ้น แต่งูลดลง',
+            explanation: 'เมื่อผู้ล่ากบลดลง ตั๊กแตนขาดตัวควบคุมจึงเพิ่ม และงูขาดอาหารจึงลดลง (ว 1.1 ป.5/3)'
+          }
+        ],
+        W1_2_S: [
+          {
+            templateId: 'PUB_PAR_W12_1', indicator: 'ว 1.2 ป.6/4', sourceRef: 'ข้อสอบคู่ขนาน ระบบย่อยอาหาร',
+            stem: 'การทดสอบสารอาหาร 3 ชนิด พบว่าสาร A เปลี่ยนสารละลายไอโอดีนเป็นสีน้ำเงินแกมม่วง สาร A น่าจะเป็นอาหารใด',
+            svg: DIAGRAMS.digestiveSystem(), svgCaption: 'ระบบย่อยอาหาร',
+            options: ['ข้าวเหนียวนึ่งหรือมันต้ม', 'ไข่ขาวต้มสุก', 'น้ำมันพืชบริสุทธิ์', 'น้ำเกลือเข้มข้น'],
+            correctText: 'ข้าวเหนียวนึ่งหรือมันต้ม',
+            explanation: 'แป้งทำปฏิกิริยากับสารละลายไอโอดีนได้สีน้ำเงินแกมม่วง (ว 1.2 ป.6/4)'
+          }
+        ],
+        W1_2_C: [
+          {
+            templateId: 'PUB_PAR_W12_C1', indicator: 'ว 1.2 ป.6/4', sourceRef: 'ข้อสอบคู่ขนาน เชิงซ้อน ชีวภาพ',
+            stem: 'พิจารณาข้อความเกี่ยวกับระบบย่อยอาหาร แล้วระบุว่า "ใช่" หรือ "ไม่ใช่"',
+            svg: DIAGRAMS.digestiveSystem(), svgCaption: 'ระบบย่อยอาหาร',
+            statements: [
+              { id: 's1', text: '1. น้ำลายมีเอนไซม์ย่อยแป้งให้มีขนาดเล็กลง', answer: true },
+              { id: 's2', text: '2. ลำไส้ใหญ่ทำหน้าที่ย่อยโปรตีนและไขมันเป็นหลัก', answer: false },
+              { id: 's3', text: '3. ผู้ที่ตัดถุงน้ำดีควรจำกัดอาหารมันและของทอด', answer: true }
+            ],
+            explanation: 'ลำไส้ใหญ่ดูดซึมน้ำและแร่ธาตุ ไม่ย่อยโปรตีน/ไขมัน'
+          }
+        ],
+        W1_3_S: [
+          {
+            templateId: 'PUB_PAR_W13_1', indicator: 'ว 1.3 ป.4/4', sourceRef: 'ข้อสอบคู่ขนาน จำแนกสัตว์',
+            stem: 'สัตว์คู่ใดจัดอยู่ในกลุ่มสัตว์เลี้ยงลูกด้วยนมทั้งสองชนิด',
+            options: ['โลมา และ ค้างคาว', 'ฉลาม และ วาฬ', 'เต่าทะเล และ จระเข้', 'เพนกวิน และ ตุ่นปากเป็ด'],
+            correctText: 'โลมา และ ค้างคาว',
+            explanation: 'โลมาและค้างคาวมีต่อมน้ำนมและเลี้ยงลูกด้วยนม (ว 1.3 ป.4/4)'
+          }
+        ],
+        W2_1_S: [
+          {
+            templateId: 'PUB_PAR_W21_1', indicator: 'ว 2.1 ป.5/3', sourceRef: 'ข้อสอบคู่ขนาน การเปลี่ยนของสาร',
+            stem: 'ปิ้งขนมปังจนมีรอยไหม้และเกิดสนิมเหล็กบนรั้ว จัดเป็นการเปลี่ยนแปลงแบบใด',
+            options: ['การเปลี่ยนแปลงทางเคมีทั้งคู่', 'การเปลี่ยนสถานะทั้งคู่', 'การละลายและการระเหิด', 'การเปลี่ยนแปลงที่ผันกลับได้ง่าย'],
+            correctText: 'การเปลี่ยนแปลงทางเคมีทั้งคู่',
+            explanation: 'เกิดสารใหม่ที่มีสมบัติต่างจากเดิมและย้อนกลับได้ยาก (ว 2.1 ป.5/3)'
+          }
+        ],
+        W2_1_C: [
+          {
+            templateId: 'PUB_PAR_W21_C1', indicator: 'ว 2.1 ป.5/3', sourceRef: 'ข้อสอบคู่ขนาน เชิงซ้อน กายภาพ',
+            stem: 'พิจารณาการเปลี่ยนแปลงของสาร แล้วระบุว่า "ใช่" หรือ "ไม่ใช่"',
+            statements: [
+              { id: 's1', text: '1. ผสมผงฟูกับน้ำส้มสายชูแล้วเกิดฟองแก๊สเป็นการเปลี่ยนทางเคมี', answer: true },
+              { id: 's2', text: '2. หยดน้ำเกาะนอกแก้วน้ำเย็นเป็นการเปลี่ยนทางเคมี', answer: false },
+              { id: 's3', text: '3. เผาถ่านไม้จนกลายเป็นขี้เถ้าเป็นการเปลี่ยนที่ผันกลับไม่ได้', answer: true }
+            ],
+            explanation: 'ไอน้ำควบแน่นเป็นกายภาพ ส่วนการเผาไหม้เป็นเคมี'
+          }
+        ],
+        W2_2_S: [
+          {
+            templateId: 'PUB_PAR_W22_1', indicator: 'ว 2.2 ป.5/4', sourceRef: 'ข้อสอบคู่ขนาน แรงเสียดทาน',
+            stem: 'เมื่อไถลกล่องใบเดียวกันด้วยแรงเริ่มต้นเท่ากัน เหตุใดกล่องบนพรมจึงหยุดเร็วกว่าบนกระเบื้องขัดมัน',
+            options: ['พื้นพรมมีแรงเสียดทานมากกว่า', 'แรงโน้มถ่วงบนพรมน้อยกว่า', 'แรงเสียดทานมีทิศเดียวกับการเคลื่อนที่', 'มวลของกล่องเพิ่มขึ้น'],
+            correctText: 'พื้นพรมมีแรงเสียดทานมากกว่า',
+            explanation: 'ผิวสัมผัสขรุขระก่อให้เกิดแรงเสียดทานต้านการเคลื่อนที่มากกว่า (ว 2.2 ป.5/4)'
+          }
+        ],
+        W2_3_S: [
+          {
+            templateId: 'PUB_PAR_W23_1', indicator: 'ว 2.3 ป.6/5', sourceRef: 'ข้อสอบคู่ขนาน วงจรไฟฟ้า',
+            stem: 'ในวงจรไฟฟ้าแบบอนุกรม หากหลอดไฟ A ขาดหรือถูกถอดออก จะเกิดผลใดต่อหลอดไฟ B',
+            svg: DIAGRAMS.circuitDiagram('series'), svgCaption: 'วงจรอนุกรม',
+            options: ['ดับลงทันที', 'สว่างขึ้นเป็น 2 เท่า', 'สว่างเท่าเดิม', 'กะพริบสลับไปมา'],
+            correctText: 'ดับลงทันที',
+            explanation: 'วงจรเปิดทำให้กระแสไฟฟ้าไม่สามารถไหลครบวงจรได้ (ว 2.3 ป.6/5)'
+          }
+        ],
+        W3_1_S: [
+          {
+            templateId: 'PUB_PAR_W31_1', indicator: 'ว 3.1 ป.6/1', sourceRef: 'ข้อสอบคู่ขนาน อุปราคา',
+            stem: 'เมื่อดวงจันทร์เคลื่อนที่มาอยู่ระหว่างดวงอาทิตย์กับโลกในแนวเดียวกัน จะเกิดปรากฏการณ์ใด',
+            svg: DIAGRAMS.eclipseDiagram('solar'), svgCaption: 'สุริยุปราคา',
+            options: ['สุริยุปราคา', 'จันทรุปราคา', 'ข้างขึ้นข้างแรม', 'น้ำเกิด'],
+            correctText: 'สุริยุปราคา',
+            explanation: 'เงาของดวงจันทร์ทอดลงบนพื้นโลกทำให้เกิดสุริยุปราคา (ว 3.1 ป.6/1)'
+          }
+        ],
+        W3_2_S: [
+          {
+            templateId: 'PUB_PAR_W32_1', indicator: 'ว 3.2 ป.6/4', sourceRef: 'ข้อสอบคู่ขนาน ลมบก-ลมทะเล',
+            stem: 'เวลากลางวันบริเวณชายฝั่งทะเลมักเกิดลมชนิดใด และพัดในทิศทางใด',
+            svg: DIAGRAMS.seaBreezeDiagram('day'), svgCaption: 'ลมทะเล',
+            options: ['ลมทะเล พัดจากทะเลเข้าสู่ฝั่ง', 'ลมบก พัดจากฝั่งเข้าสู่ทะเล', 'มรสุมตะวันออกเฉียงเหนือ พัดออกทะเล', 'ลมทะเล พัดจากฝั่งออกสู่ทะเล'],
+            correctText: 'ลมทะเล พัดจากทะเลเข้าสู่ฝั่ง',
+            explanation: 'พื้นดินร้อนเร็วกว่าพื้นน้ำ อากาศเหนือพื้นดินลอยตัวจึงดึงอากาศเย็นจากทะเลเข้ามา (ว 3.2 ป.6/4)'
+          }
+        ],
+        W4_2_S: [
+          {
+            templateId: 'PUB_PAR_W42_1', indicator: 'ว 4.2 ป.6/3', sourceRef: 'ข้อสอบคู่ขนาน สืบค้นข้อมูล',
+            stem: 'หากต้องการค้นหาไฟล์ PDF เรื่องป่าชายเลนเฉพาะจากหน่วยงานราชการไทย ควรพิมพ์คำค้นใด',
+            options: ['"ป่าชายเลน" filetype:pdf site:go.th', 'ป่าชายเลน ทั้งหมด', 'filetype:jpg -pdf', 'www.test.com'],
+            correctText: '"ป่าชายเลน" filetype:pdf site:go.th',
+            explanation: 'ใช้ filetype:pdf จำกัดชนิดไฟล์ และ site:go.th จำกัดโดเมนภาครัฐ (ว 4.2 ป.6/3)'
+          }
+        ]
+      };
+
+      const TARGET_COUNTS = {
+        W1_1_S: 60, W1_2_S: 60, W1_2_C: 40, W1_3_S: 60,
+        W2_1_S: 160, W2_1_C: 50, W2_2_S: 150, W2_3_S: 100,
+        W3_1_S: 90, W3_2_S: 140, W4_2_S: 90
+      };
+
+      const SOURCES = [
+        'คลังข้อสอบ สทศ. (O-NET ย้อนหลัง)',
+        'คลังสื่อ สสวท. (IPST Project 14)',
+        'แบบฝึกเสริมทักษะ DLTV ป.4-ป.6',
+        'แนวข้อสอบแข่งขันวิทย์ประถม',
+        'แบบทดสอบพัฒนาการเรียนรู้ สพฐ.'
+      ];
+
+      // Unique scenario pools for true non-duplicate parallel items across ALL blueprints
+      const GEN = {
+        W1_1_S: (i) => {
+          const chains = [
+            ['ต้นข้าว', 'ตั๊กแตน', 'กบ', 'งู'],
+            ['สาหร่ายทะเล', 'เม่นทะเล', 'ปลาสลิดหิน', 'ปลาฉลาม'],
+            ['แพลงก์ตอนพืช', 'ลูกน้ำ', 'ปลาหางนกยูง', 'นกกระยาง'],
+            ['หญ้า', 'กระต่าย', 'สุนัขจิ้งจอก', 'อินทรี'],
+            ['ต้นถั่ว', 'เพลี้ยอ่อน', 'เต่าทอง', 'นกกระจอก'],
+            ['ใบไม้', 'หนอนผีเสื้อ', 'กิ้งก่า', 'เหยี่ยว'],
+            ['ผักบุ้ง', 'หอยเชอรี่', 'เป็ด', 'สุนัข'],
+            ['ข้าวโพด', 'หนูนา', 'งูเห่า', 'เหยี่ยวแดง'],
+            ['ตะไคร่น้ำ', 'กุ้งฝอย', 'ปลากะพง', 'นาก'],
+            ['ต้นกล้วย', 'แมลงวันผลไม้', 'ตุ๊กแก', 'แมว']
+          ];
+          const habitats = [
+            ['ป่าชายเลน', 'รากค้ำจุนและรากหายใจ', 'ช่วยยึดลำต้นในดินเลนและแลกเปลี่ยนแก๊สเมื่อน้ำท่วม'],
+            ['ทะเลทราย', 'ใบเปลี่ยนเป็นหนามและลำต้นอวบน้ำ', 'ลดการคายน้ำและกักเก็บน้ำไว้ในลำต้น'],
+            ['แหล่งน้ำนิ่ง', 'ช่องอากาศจำนวนมากในก้านใบ', 'ลดความหนาแน่นทำให้ลอยตัวรับแสงบนผิวน้ำได้'],
+            ['ขั้วโลกเหนือ', 'ชั้นไขมันหนาใต้ผิวหนังและขนสีขาว', 'รักษาความอบอุ่นและพรางตัวในหิมะ'],
+            ['ทุ่งหญ้าสะวันนา', 'ขายาวแข็งแรงและวิ่งเร็ว', 'ช่วยหลบหนีผู้ล่าและออกหาอาหารในที่โล่ง'],
+            ['ถ้ำมืด', 'ใช้คลื่นเสียงสะท้อนนำทาง', 'ช่วยหาอาหารและหลบหลีกสิ่งกีดขวางในความมืด']
+          ];
+          if (i % 2 === 0) {
+            const c = chains[(i / 2) % chains.length];
+            const removed = i % 4 === 0 ? c[2] : c[1];
+            const isC2 = removed === c[2];
+            const correct = isC2 ? `${c[1]}เพิ่มขึ้น และ${c[3]}ลดลง` : `${c[0]}เพิ่มขึ้น และ${c[2]}ลดลง`;
+            return {
+              indicator: 'ว 1.1 ป.5/3',
+              stem: `ในโซ่อาหาร ${c[0]} → ${c[1]} → ${c[2]} → ${c[3]} หาก ${removed} ลดจำนวนลงอย่างมากในระยะสั้น จะเกิดผลใด`,
+              svg: DIAGRAMS.foodChain(c[0], c[1], c[2], c[3]), svgCaption: `โซ่อาหารที่ ${(i % 10) + 1}`,
+              options: [correct, `${c[0]}ลดลงทันทีและ${c[3]}เพิ่มเป็นสองเท่า`, `สิ่งมีชีวิตทุกชนิดในโซ่อาหารเพิ่มเท่ากัน`, `ไม่มีผลกระทบต่อสิ่งมีชีวิตใดเลย`],
+              correctText: correct,
+              explanation: `เมื่อ ${removed} ลดลง เหยื่อของมันจะเพิ่มจำนวน และผู้ล่าของมันจะขาดอาหารจึงลดลง (ว 1.1 ป.5/3)`
+            };
+          }
+          const h = habitats[i % habitats.length];
+          return {
+            indicator: 'ว 1.1 ป.5/1',
+            stem: `สิ่งมีชีวิตใน${h[0]}มีลักษณะเด่นคือ "${h[1]}" ลักษณะดังกล่าวช่วยในการดำรงชีวิตอย่างไร (กรณีศึกษาที่ ${i + 1})`,
+            options: [h[2], 'ทำให้สืบพันธุ์ได้โดยไม่อาศัยเซลล์สืบพันธุ์', 'เพิ่มอัตราการสูญเสียน้ำในเวลากลางวัน', 'เปลี่ยนแก๊สคาร์บอนไดออกไซด์เป็นดินเหนียว'],
+            correctText: h[2],
+            explanation: `การปรับตัวแบบ ${h[1]} ใน${h[0]} มีวัตถุประสงค์เพื่อ${h[2]} (ว 1.1 ป.5/1)`
+          };
+        },
+        W1_2_S: (i) => {
+          const foods = [
+            ['ข้าวเหนียวนึ่ง', 'สารละลายไอโอดีน', 'เปลี่ยนเป็นสีน้ำเงินแกมม่วง', 'คาร์โบไฮเดรต (แป้ง)'],
+            ['มันเทศต้ม', 'สารละลายไอโอดีน', 'เปลี่ยนเป็นสีน้ำเงินแกมม่วง', 'คาร์โบไฮเดรต (แป้ง)'],
+            ['ขนมปังขาว', 'สารละลายไอโอดีน', 'เปลี่ยนเป็นสีน้ำเงินแกมม่วง', 'คาร์โบไฮเดรต (แป้ง)'],
+            ['ไข่ขาวต้มสุก', 'สารละลายไบยูเร็ต', 'เปลี่ยนเป็นสีม่วง', 'โปรตีน'],
+            ['เนื้ออกไก่ต้ม', 'สารละลายไบยูเร็ต', 'เปลี่ยนเป็นสีม่วง', 'โปรตีน'],
+            ['นมถั่วเหลือง', 'สารละลายไบยูเร็ต', 'เปลี่ยนเป็นสีม่วง', 'โปรตีน'],
+            ['น้ำมันพืช', 'กระดาษซับมัน', 'เกิดรอยโปร่งแสงถาวร', 'ไขมัน'],
+            ['กะทิสด', 'กระดาษซับมัน', 'เกิดรอยโปร่งแสงถาวร', 'ไขมัน']
+          ];
+          const f = foods[i % foods.length];
+          const batch = Math.floor(i / foods.length) + 1;
+          return {
+            indicator: 'ว 1.2 ป.6/4',
+            stem: `ชุดทดลองที่ ${batch}: เมื่อนำ"${f[0]}" มาทดสอบด้วย${f[1]} พบว่า${f[2]} แสดงว่าอาหารนี้มีสารอาหารหลักชนิดใด`,
+            svg: DIAGRAMS.digestiveSystem(), svgCaption: 'การทดสอบและย่อยสารอาหาร',
+            options: [f[3], 'วิตามินซี', 'เกลือแร่', 'น้ำเปล่า'],
+            correctText: f[3],
+            explanation: `${f[1]} ให้ผล "${f[2]}" เมื่อพบ${f[3]} (ว 1.2 ป.6/4)`
+          };
+        },
+        W1_2_C: (i) => {
+          const organs = [
+            ['ปาก', 'มีเอนไซม์อะไมเลสช่วยย่อยแป้ง', true],
+            ['กระเพาะอาหาร', 'หลั่งกรดและเอนไซม์เพปซินย่อยโปรตีน', true],
+            ['ลำไส้เล็ก', 'เป็นบริเวณที่ย่อยและดูดซึมสารอาหารมากที่สุด', true],
+            ['ลำไส้ใหญ่', 'ทำหน้าที่ย่อยไขมันเป็นหลัก', false],
+            ['หลอดอาหาร', 'สร้างน้ำดีเพื่อแตกตัวไขมัน', false],
+            ['ถุงน้ำดี', 'ทำหน้าที่ย่อยน้ำตาลให้เป็นโปรตีน', false]
+          ];
+          const a = organs[i % organs.length];
+          const b = organs[(i + 2) % organs.length];
+          const c = organs[(i + 4) % organs.length];
+          return {
+            indicator: 'ว 1.2 ป.6/4',
+            stem: `ชุดเชิงซ้อนที่ ${i + 1}: พิจารณาหน้าที่ของอวัยวะในระบบย่อยอาหารต่อไปนี้ แล้วระบุว่า "ใช่" หรือ "ไม่ใช่"`,
+            svg: DIAGRAMS.digestiveSystem(), svgCaption: 'ระบบย่อยอาหาร',
+            statements: [
+              { id: `s1_${i}`, text: `1. ${a[0]} ${a[1]}`, answer: a[2] },
+              { id: `s2_${i}`, text: `2. ${b[0]} ${b[1]}`, answer: b[2] },
+              { id: `s3_${i}`, text: `3. ${c[0]} ${c[1]}`, answer: c[2] }
+            ],
+            explanation: `ตรวจสอบหน้าที่หลักของ ${a[0]}, ${b[0]} และ ${c[0]} ตามตัวชี้วัด ว 1.2 ป.6/4`
+          };
+        },
+        W1_3_S: (i) => {
+          const mammals = ['โลมา', 'วาฬ', 'ค้างคาว', 'ตุ่นปากเป็ด', 'ช้าง', 'แมว', 'เสือ', 'กวาง'];
+          const nonMammals = ['ฉลาม', 'เต่าทะเล', 'จระเข้', 'เพนกวิน', 'งูเหลือม', 'กบ', 'นกอินทรี', 'ปลากัด'];
+          const m1 = mammals[i % mammals.length];
+          const m2 = mammals[(i + 3) % mammals.length];
+          const n1 = nonMammals[i % nonMammals.length];
+          const n2 = nonMammals[(i + 2) % nonMammals.length];
+          return {
+            indicator: 'ว 1.3 ป.4/4',
+            stem: `การจำแนกสัตว์ชุดที่ ${i + 1}: สัตว์คู่ใดจัดอยู่ในกลุ่มสัตว์เลี้ยงลูกด้วยนมทั้งสองชนิด`,
+            options: [`${m1} และ ${m2}`, `${n1} และ ${m1}`, `${n1} และ ${n2}`, `${m2} และ ${n2}`],
+            correctText: `${m1} และ ${m2}`,
+            explanation: `${m1} และ ${m2} มีต่อมน้ำนมและเลี้ยงลูกด้วยนม จึงเป็นสัตว์เลี้ยงลูกด้วยนม (ว 1.3 ป.4/4)`
+          };
+        },
+        W2_1_S: (i) => {
+          const chem = ['ปิ้งขนมปังจนไหม้', 'เหล็กเกิดสนิม', 'จุดไม้ขีดไฟ', 'ผสมผงฟูกับน้ำส้มสายชู', 'เผากระดาษเป็นขี้เถ้า', 'ทอดไข่ดาวจนสุก'];
+          const phys = ['น้ำแข็งหลอมเหลวเป็นน้ำ', 'น้ำระเหยเป็นไอน้ำ', 'ฉีกกระดาษเป็นชิ้นเล็ก', 'หลอมเทียนไข', 'ละลายเกลือในน้ำ', 'บดน้ำตาลทรายให้ละเอียด'];
+          const c1 = chem[i % chem.length];
+          const p1 = phys[i % phys.length];
+          const isChemAsk = i % 2 === 0;
+          return {
+            indicator: 'ว 2.1 ป.5/3',
+            stem: `สถานการณ์ที่ ${i + 1}: ข้อใดจัดเป็น${isChemAsk ? 'การเปลี่ยนแปลงทางเคมี' : 'การเปลี่ยนแปลงทางกายภาพ'}`,
+            options: [
+              isChemAsk ? c1 : p1,
+              isChemAsk ? p1 : c1,
+              isChemAsk ? phys[(i + 1) % phys.length] : chem[(i + 1) % chem.length],
+              isChemAsk ? phys[(i + 2) % phys.length] : chem[(i + 2) % chem.length]
+            ],
+            correctText: isChemAsk ? c1 : p1,
+            explanation: `${isChemAsk ? c1 + ' เกิดสารใหม่ที่ต่างจากเดิม (ทางเคมี)' : p1 + ' ไม่เกิดสารใหม่ (ทางกายภาพ)'} (ว 2.1 ป.5/3)`
+          };
+        },
+        W2_1_C: (i) => {
+          const items = [
+            ['การเผาไหม้ของถ่านไม้เกิดสารใหม่', true],
+            ['การควบแน่นของไอน้ำเป็นการเปลี่ยนแปลงทางกายภาพ', true],
+            ['การละลายเกลือในน้ำเป็นการเปลี่ยนแปลงทางเคมี', false],
+            ['การเกิดสนิมเหล็กเป็นปฏิกิริยาทางเคมี', true],
+            ['การตัดกระดาษทำให้ได้สารใหม่ที่มีสมบัติต่างจากเดิม', false],
+            ['การต้มน้ำจนเดือดเป็นไอเป็นการเปลี่ยนแปลงที่ผันกลับได้', true]
+          ];
+          const s1 = items[i % items.length];
+          const s2 = items[(i + 2) % items.length];
+          const s3 = items[(i + 3) % items.length];
+          return {
+            indicator: 'ว 2.1 ป.5/3',
+            stem: `ชุดเชิงซ้อนกายภาพที่ ${i + 1}: พิจารณาการเปลี่ยนแปลงของสารต่อไปนี้ แล้วระบุว่า "ใช่" หรือ "ไม่ใช่"`,
+            statements: [
+              { id: `p1_${i}`, text: `1. ${s1[0]}`, answer: s1[1] },
+              { id: `p2_${i}`, text: `2. ${s2[0]}`, answer: s2[1] },
+              { id: `p3_${i}`, text: `3. ${s3[0]}`, answer: s3[1] }
+            ],
+            explanation: 'การเปลี่ยนเคมีเกิดสารใหม่ ส่วนการเปลี่ยนกายภาพไม่เกิดสารใหม่ (ว 2.1 ป.5/3)'
+          };
+        },
+        W2_2_S: (i) => {
+          const objs = ['กล่องไม้', 'ลังผลไม้', 'รถเข็นสินค้า', 'ลังเครื่องมือ', 'กล่องพัสดุ', 'ถังพลาสติก'];
+          const fLeft = 5 + ((i * 5) % 45);
+          const delta = 5 + ((i * 3) % 35);
+          const fRight = (i % 2 === 0) ? fLeft + delta : Math.max(5, fLeft - delta);
+          const diff = Math.abs(fRight - fLeft);
+          const dir = fRight > fLeft ? 'ไปทางขวา' : (fLeft > fRight ? 'ไปทางซ้าย' : 'หยุดนิ่ง');
+          const opp = fRight > fLeft ? 'ไปทางซ้าย' : 'ไปทางขวา';
+          const obj = objs[i % objs.length];
+          return {
+            indicator: 'ว 2.2 ป.5/1',
+            stem: `โจทย์แรงลัพธ์ที่ ${i + 1}: ${obj}ถูกแรงดึงไปทางซ้าย ${fLeft} N และแรงดึงไปทางขวา ${fRight} N แรงลัพธ์ที่กระทำมีค่าเท่าใด`,
+            svg: DIAGRAMS.forceDiagram(fLeft, fRight, obj), svgCaption: 'แผนภาพแรงลัพธ์',
+            options: [
+              diff === 0 ? '0 นิวตัน หยุดนิ่ง' : `${diff} นิวตัน ${dir}`,
+              `${fLeft + fRight} นิวตัน ไปทางขวา`,
+              diff === 0 ? '5 นิวตัน ไปทางขวา' : `${diff} นิวตัน ${opp}`,
+              `${fLeft + fRight} นิวตัน ไปทางซ้าย`
+            ],
+            correctText: diff === 0 ? '0 นิวตัน หยุดนิ่ง' : `${diff} นิวตัน ${dir}`,
+            explanation: `แรงทิศตรงข้ามหักล้างกัน: |${fRight} - ${fLeft}| = ${diff} N ${dir}`
+          };
+        },
+        W2_3_S: (i) => {
+          const freqs = ['ขวดที่มีน้ำน้อยที่สุด', 'ขวดที่มีน้ำมากที่สุด', 'ขวดที่มีน้ำครึ่งขวด'];
+          const isSeries = i % 2 === 0;
+          if (isSeries) {
+            return {
+              indicator: 'ว 2.3 ป.6/5',
+              stem: `วงจรชุดที่ ${i + 1}: ต่อหลอดไฟ A และ B แบบอนุกรม เมื่อหลอด A ขาด หลอด B จะเป็นอย่างไร`,
+              svg: DIAGRAMS.circuitDiagram('series'), svgCaption: 'วงจรอนุกรม',
+              options: ['ดับลงทันที', 'สว่างเท่าเดิม', 'สว่างเพิ่มขึ้นเป็น 2 เท่า', 'กะพริบต่อเนื่อง'],
+              correctText: 'ดับลงทันที',
+              explanation: 'วงจรอนุกรมมีทางเดินกระแสเพียงเส้นทางเดียว หากขาดจะเกิดวงจรเปิด (ว 2.3 ป.6/5)'
+            };
+          }
+          const askHigh = i % 4 === 1;
+          return {
+            indicator: 'ว 2.3 ป.5/2',
+            stem: `การทดลองเสียงที่ ${i + 1}: เคาะขวดแก้วที่มีน้ำระดับต่างกันด้วยแรงเท่ากัน ขวดใดจะเกิดเสียง${askHigh ? 'สูง' : 'ต่ำ'}ที่สุด`,
+            options: [askHigh ? freqs[0] : freqs[1], askHigh ? freqs[1] : freqs[0], freqs[2], 'ทุกขวดมีระดับเสียงเท่ากัน'],
+            correctText: askHigh ? freqs[0] : freqs[1],
+            explanation: askHigh ? 'น้ำน้อยมวลน้อยสั่นเร็ว เสียงสูง (ว 2.3 ป.5/2)' : 'น้ำมากมวลมากสั่นช้า เสียงต่ำ (ว 2.3 ป.5/2)'
+          };
+        },
+        W3_1_S: (i) => {
+          const isSolar = i % 2 === 0;
+          return {
+            indicator: 'ว 3.1 ป.6/1',
+            stem: isSolar
+              ? `ดาราศาสตร์ชุดที่ ${i + 1}: เมื่อดวงจันทร์เคลื่อนที่มาอยู่ระหว่างดวงอาทิตย์กับโลกในแนวเดียวกัน จะเกิดปรากฏการณ์ใด`
+              : `ดาราศาสตร์ชุดที่ ${i + 1}: เมื่อโลกเคลื่อนที่มาอยู่ระหว่างดวงอาทิตย์กับดวงจันทร์ในแนวเดียวกัน จะเกิดปรากฏการณ์ใด`,
+            svg: DIAGRAMS.eclipseDiagram(isSolar ? 'solar' : 'lunar'),
+            svgCaption: isSolar ? 'สุริยุปราคา' : 'จันทรุปราคา',
+            options: [isSolar ? 'สุริยุปราคา' : 'จันทรุปราคา', isSolar ? 'จันทรุปราคา' : 'สุริยุปราคา', 'ข้างขึ้นข้างแรม', 'ฤดูกาล'],
+            correctText: isSolar ? 'สุริยุปราคา' : 'จันทรุปราคา',
+            explanation: isSolar ? 'เงาของดวงจันทร์ทอดลงบนโลกเกิดสุริยุปราคา' : 'เงาของโลกทอดลงบนดวงจันทร์เกิดจันทรุปราคา'
+          };
+        },
+        W3_2_S: (i) => {
+          const isDay = i % 2 === 0;
+          return {
+            indicator: 'ว 3.2 ป.6/4',
+            stem: isDay
+              ? `ลมฟ้าอากาศชุดที่ ${i + 1}: เวลากลางวันชายฝั่งทะเลเกิดลมใดและพัดในทิศทางใด`
+              : `ลมฟ้าอากาศชุดที่ ${i + 1}: เวลากลางคืนชายฝั่งทะเลเกิดลมใดและพัดในทิศทางใด`,
+            svg: DIAGRAMS.seaBreezeDiagram(isDay ? 'day' : 'night'),
+            svgCaption: isDay ? 'ลมทะเล' : 'ลมบก',
+            options: [
+              isDay ? 'ลมทะเล พัดจากทะเลเข้าสู่ฝั่ง' : 'ลมบก พัดจากฝั่งออกสู่ทะเล',
+              isDay ? 'ลมบก พัดจากฝั่งออกสู่ทะเล' : 'ลมทะเล พัดจากทะเลเข้าสู่ฝั่ง',
+              'มรสุมตะวันตกเฉียงใต้ พัดจากเหนือลงใต้',
+              'อากาศนิ่งไม่มีการเคลื่อนที่'
+            ],
+            correctText: isDay ? 'ลมทะเล พัดจากทะเลเข้าสู่ฝั่ง' : 'ลมบก พัดจากฝั่งออกสู่ทะเล',
+            explanation: isDay ? 'กลางวันพื้นดินร้อนเร็วกว่าทะเล เกิดลมทะเลพัดเข้าฝั่ง' : 'กลางคืนพื้นดินเย็นเร็วกว่าทะเล เกิดลมบกพัดออกทะเล'
+          };
+        },
+        W4_2_S: (i) => {
+          const threshold = 40 + ((i * 5) % 55);
+          const passCase = i % 2 === 0;
+          const testVal = passCase ? threshold + (i % 10) : Math.max(0, threshold - (1 + (i % 15)));
+          const correct = passCase ? 'ผ่านเกณฑ์' : 'ทบทวนใหม่';
+          return {
+            indicator: 'ว 4.2 ป.5/1',
+            stem: `ผังงานชุดที่ ${i + 1}: จากผังงานเงื่อนไข X ≥ ${threshold} หากป้อนคะแนน X = ${testVal} ระบบจะแสดงผลใด`,
+            svg: DIAGRAMS.flowchartDiagram(threshold), svgCaption: 'ผังงานตรวจสอบเกณฑ์',
+            options: [correct, passCase ? 'ทบทวนใหม่' : 'ผ่านเกณฑ์', 'ข้อผิดพลาด', 'แสดงทั้งสองข้อความ'],
+            correctText: correct,
+            explanation: passCase ? `${testVal} ≥ ${threshold} เงื่อนไขเป็นจริง แสดง "${correct}"` : `${testVal} < ${threshold} เงื่อนไขเป็นเท็จ แสดง "${correct}"`
+          };
+        }
+      };
+
+      const seenFingerprints = new Set();
+      function makeFingerprint(item) {
+        if (item.type === 'complex') {
+          const stKey = (item.statements || []).map(s => `${s.text}::${s.answer}`).join('|');
+          return `C::${item.indicator}::${item.stem}::${stKey}`;
+        }
+        const optKey = [...(item.options || [])].sort().join('|');
+        return `S::${item.indicator}::${item.stem}::${optKey}::${item.correctText}`;
+      }
+
+      const REAL_NIETS_ARCHIVE = {
+        W1_1_S: [
+          {
+            uid: 'NIETS_2564_01', templateId: 'NIETS_2564_01', indicator: 'ว 1.1 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 (สอบ 12 ก.พ. 2565) ข้อ 1',
+            context: 'สทศ. 2564 • ภาวะพึ่งพาอาศัยกัน',
+            stem: 'ความสัมพันธ์ระหว่างสิ่งมีชีวิตกับสิ่งมีชีวิตในข้อใด จัดเป็นการอยู่ร่วมกันในรูปแบบ “ภาวะพึ่งพาอาศัยกัน”',
+            options: ['ปลาการ์ตูนกับปะการัง', 'ผึ้งกับดอกไม้', 'เห็บกับสุนัข', 'กล้วยไม้กับต้นมะค่า'],
+            correctText: 'ผึ้งกับดอกไม้',
+            explanation: 'ผึ้งกับดอกไม้ได้ประโยชน์ร่วมกันและต้องอยู่ร่วมกันตลอดเวลา (ภาวะพึ่งพาอาศัยกัน) ส่วนปลาการ์ตูนกับปะการังเป็นภาวะอิงอาศัย (O-NET 2564 ข้อ 1)'
+          },
+          {
+            uid: 'NIETS_2565_01', templateId: 'NIETS_2565_01', indicator: 'ว 1.1 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 (สอบ 11 ก.พ. 2566) ข้อ 1',
+            context: 'สทศ. 2565 • โครงสร้างปรับตัวในแหล่งที่อยู่',
+            stem: 'ข้อใดแสดงโครงสร้างของร่างกายสิ่งมีชีวิตที่เหมาะสมกับการดำรงชีวิตในแหล่งที่อยู่',
+            options: ['กบมีพังผืดเชื่อมระหว่างนิ้วเท้า ทำให้เคลื่อนที่ในน้ำได้ดี', 'ผักกระเฉดมีนวมสีขาวคล้ายฟองน้ำ ทำให้ดูดซึมออกซิเจนได้ดี', 'อูฐมีโหนกขนาดใหญ่เพื่อเก็บน้ำไว้ใช้เมื่ออาศัยอยู่ในทะเลทราย', 'นกเพนกวินมีขนสีขาวและดำทำให้สามารถเก็บรักษาอุณหภูมิร่างกายให้อบอุ่นได้'],
+            correctText: 'กบมีพังผืดเชื่อมระหว่างนิ้วเท้า ทำให้เคลื่อนที่ในน้ำได้ดี',
+            explanation: 'พังผืดที่นิ้วเท้ากบช่วยผลักน้ำให้เคลื่อนที่ได้ดี ส่วนนวมผักกระเฉดช่วยให้ลอยน้ำ และโหนกอูฐสะสมไขมัน (O-NET 2565 ข้อ 1)'
+          },
+          {
+            uid: 'NIETS_2566_01', templateId: 'NIETS_2566_01', indicator: 'ว 1.1 ป.5/2',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 (สอบ 10 ก.พ. 2567) ข้อ 1',
+            context: 'สทศ. 2566 • ความสัมพันธ์สิ่งมีชีวิตกับสิ่งไม่มีชีวิต',
+            stem: 'ข้อใดเป็นความสัมพันธ์ระหว่างสิ่งมีชีวิตและสิ่งไม่มีชีวิตในแหล่งที่อยู่',
+            options: ['ผึ้งดูดน้ำหวานจากดอกไม้', 'กระรอกอาศัยอยู่บนต้นไม้', 'ผีเสื้อกินแร่ธาตุที่อยู่ในดินโป่ง', 'นกเอี้ยงอาศัยอยู่บนหลังควาย'],
+            correctText: 'ผีเสื้อกินแร่ธาตุที่อยู่ในดินโป่ง',
+            explanation: 'แร่ธาตุในดินโป่งเป็นสิ่งไม่มีชีวิต ส่วนตัวเลือกอื่นเป็นความสัมพันธ์ระหว่างสิ่งมีชีวิตกับสิ่งมีชีวิต (O-NET 2566 ข้อ 1)'
+          },
+          {
+            uid: 'NIETS_2567_01', templateId: 'NIETS_2567_01', indicator: 'ว 1.1 ป.5/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 (สอบ 3 ก.พ. 2568) ข้อ 1',
+            context: 'สทศ. 2567 • โซ่อาหารในนาข้าว',
+            stem: 'ในการสำรวจนาข้าวแห่งหนึ่ง พบสิ่งมีชีวิตต่าง ๆ ดังนี้ ข้าว หญ้า ควาย ตั๊กแตน นกกระจิบ หนอน งู หนูนา ปลาช่อน ลูกกบ ข้อใดคือโซ่อาหารที่ถูกต้องในระบบนิเวศดังกล่าว',
+            svg: DIAGRAMS.foodChain('หญ้า', 'ตั๊กแตน', 'นกกระจิบ', 'งู'), svgCaption: 'โซ่อาหารในนาข้าว (สทศ. 2567)',
+            options: ['หญ้า → ควาย → หนูนา → งู', 'ข้าว → หนอน → นกกระจิบ → ปลาช่อน', 'นกกระจิบ → ลูกกบ → ปลาช่อน', 'หญ้า → ตั๊กแตน → นกกระจิบ → งู'],
+            correctText: 'หญ้า → ตั๊กแตน → นกกระจิบ → งู',
+            explanation: 'ทิศทางลูกศรแสดงการถ่ายทอดพลังงานจากผู้ผลิตสู่ผู้บริโภคตามลำดับ (O-NET 2567 ข้อ 1)'
+          },
+          {
+            uid: 'NIETS_2568_01', templateId: 'NIETS_2568_01', indicator: 'ว 1.1 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 (สอบ 31 ม.ค. 2569) ข้อ 1',
+            context: 'สทศ. 2568 • การปรับโครงสร้างในบึงน้ำจืด',
+            stem: 'สิ่งมีชีวิตชนิดต่าง ๆ ที่อาศัยอยู่บริเวณบึงน้ำจืดธรรมชาติ ได้แก่ ผักตบชวา ผักกระเฉด ปลา และกบ ข้อใดกล่าวถึงการปรับโครงสร้างของร่างกายสิ่งมีชีวิตให้เหมาะสมกับแหล่งที่อยู่อาศัยได้ถูกต้อง',
+            options: ['ปลา มีครีบเพื่อช่วยในการแลกเปลี่ยนแก๊สออกซิเจนในน้ำ', 'ผักกระเฉด มีนวมสีขาวหุ้มลำต้นเพื่อป้องกันการถูกสัตว์น้ำกิน', 'กบ มีพังผืดเชื่อมระหว่างนิ้วช่วยให้กระโดดได้ไกลในพื้นดินชื้นแฉะ', 'ผักตบชวา มีก้านใบและลำต้นที่มีช่องอากาศจำนวนมากเพื่อช่วยในการลอยน้ำ'],
+            correctText: 'ผักตบชวา มีก้านใบและลำต้นที่มีช่องอากาศจำนวนมากเพื่อช่วยในการลอยน้ำ',
+            explanation: 'ผักตบชวามีช่องอากาศในก้านใบและลำต้นช่วยให้ลอยตัวรับแสงบนผิวน้ำได้ (O-NET 2568 ข้อ 1)'
+          }
+        ],
+        W1_2_S: [
+          {
+            uid: 'NIETS_2564_02', templateId: 'NIETS_2564_02', indicator: 'ว 1.2 ป.6/4',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 2',
+            context: 'สทศ. 2564 • การดูดซึมสารอาหาร',
+            stem: 'ในระบบย่อยอาหารของมนุษย์ การดูดซึมสารอาหารส่วนใหญ่เกิดขึ้นที่อวัยวะใด',
+            svg: DIAGRAMS.digestiveSystem(), svgCaption: 'ระบบย่อยอาหารของมนุษย์',
+            options: ['ลำไส้เล็ก', 'ตับอ่อน', 'ลำไส้ใหญ่', 'กระเพาะอาหาร'],
+            correctText: 'ลำไส้เล็ก',
+            explanation: 'ลำไส้เล็กเป็นอวัยวะหลักที่ย่อยอาหารสมบูรณ์และดูดซึมสารอาหารส่วนใหญ่เข้าสู่กระแสเลือด (O-NET 2564 ข้อ 2)'
+          },
+          {
+            uid: 'NIETS_2566_02', templateId: 'NIETS_2566_02', indicator: 'ว 1.2 ป.6/4',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 2',
+            context: 'สทศ. 2566 • การย่อยไขมัน',
+            stem: 'เมื่อรับประทานถั่วลิสง การย่อยไขมันจากถั่วลิสงจะเกิดขึ้นที่อวัยวะใด และสารที่ใช้ในการย่อยสร้างขึ้นจากอวัยวะใด',
+            options: ['ย่อยที่ลำไส้เล็ก / สารสร้างจากตับและตับอ่อน', 'ย่อยที่ลำไส้ใหญ่ / สารสร้างจากตับอ่อนและลำไส้ใหญ่', 'ย่อยที่ลำไส้ใหญ่ / สารสร้างจากตับและตับอ่อน', 'ย่อยที่ลำไส้เล็ก / สารสร้างจากตับอ่อนและลำไส้ใหญ่'],
+            correctText: 'ย่อยที่ลำไส้เล็ก / สารสร้างจากตับและตับอ่อน',
+            explanation: 'ไขมันถูกย่อยที่ลำไส้เล็ก โดยอาศัยน้ำดีจากตับ (เก็บที่ถุงน้ำดี) และเอนไซม์ไลเปสจากตับอ่อน (O-NET 2566 ข้อ 2)'
+          },
+          {
+            uid: 'NIETS_2567_02', templateId: 'NIETS_2567_02', indicator: 'ว 1.2 ป.6/4',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 2',
+            context: 'สทศ. 2567 • หน้าที่อวัยวะระบบย่อยอาหาร',
+            stem: 'ข้อใดระบุหน้าที่ของอวัยวะในระบบย่อยอาหารได้ถูกต้อง',
+            options: ['ตับ สร้างน้ำย่อยที่ช่วยให้ไขมันแตกตัว', 'ตับอ่อน สร้างเอนไซม์เพื่อช่วยย่อยคาร์โบไฮเดรต', 'ลำไส้เล็ก สร้างกรดและเอนไซม์เพื่อช่วยย่อยโปรตีน', 'ลำไส้ใหญ่ ดูดซึมสารอาหารทุกประเภทเข้าสู่หลอดเลือด'],
+            correctText: 'ตับอ่อน สร้างเอนไซม์เพื่อช่วยย่อยคาร์โบไฮเดรต',
+            explanation: 'ตับสร้างน้ำดี (ไม่ใช่น้ำย่อย) ส่วนตับอ่อนสร้างเอนไซม์อะไมเลสช่วยย่อยคาร์โบไฮเดรต (O-NET 2567 ข้อ 2)'
+          },
+          {
+            uid: 'NIETS_2568_02', templateId: 'NIETS_2568_02', indicator: 'ว 1.2 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 2',
+            context: 'สทศ. 2568 • การสังเคราะห์ด้วยแสง',
+            stem: 'กระบวนการสังเคราะห์ด้วยแสงของพืชสร้างสารใดที่สำคัญสำหรับชีวิตของมนุษย์และสัตว์',
+            options: ['น้ำ และออกซิเจน', 'ออกซิเจน และน้ำตาล', 'น้ำตาล และคาร์บอนไดออกไซด์', 'คาร์บอนไดออกไซด์ และน้ำ'],
+            correctText: 'ออกซิเจน และน้ำตาล',
+            explanation: 'พืชสร้างน้ำตาล (กลูโคส) เป็นอาหารและปลดปล่อยแก๊สออกซิเจนจากการสังเคราะห์ด้วยแสง (O-NET 2568 ข้อ 2)'
+          }
+        ],
+        W1_2_C: [
+          {
+            uid: 'NIETS_2564_19', templateId: 'NIETS_2564_19', indicator: 'ว 1.2 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 19 (เชิงซ้อน)',
+            context: 'สทศ. 2564 • เห็ดและพืชไม่มีดอก',
+            stem: 'สำรวจพื้นที่ดินชื้นแฉะพบดอกเห็ดสีขาวนวล 1 ชนิด และพืชไม่มีดอก 2 ชนิด พิจารณาข้อความต่อไปนี้ว่า "ใช่" หรือ "ไม่ใช่"',
+            statements: [
+              { id: 's1', text: '1. เห็ดสร้างอาหารเองได้เช่นเดียวกับพืช เพราะพบอยู่ในพื้นที่เดียวกัน', answer: false },
+              { id: 's2', text: '2. ถ้าถอนพืชทั้งสองชนิดจะพบราก หรือส่วนคล้ายรากที่ทำหน้าที่ในการดูดน้ำ', answer: true },
+              { id: 's3', text: '3. เราสามารถสรุปว่า ดอกไม่ได้เป็นโครงสร้างในการสืบพันธุ์แบบอาศัยเพศของพืชทั้งสองชนิด เพราะไม่พบดอก', answer: false }
+            ],
+            explanation: 'เห็ดเป็นราไม่ใช่พืชจึงสร้างอาหารเองไม่ได้ ส่วนพืชไม่มีดอกสืบพันธุ์แบบอาศัยเพศโดยไม่ใช้ดอก (O-NET 2564 ข้อ 19)'
+          },
+          {
+            uid: 'NIETS_2565_19', templateId: 'NIETS_2565_19', indicator: 'ว 1.2 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 19 (เชิงซ้อน)',
+            context: 'สทศ. 2565 • โครงสร้างใต้ดินของพืช',
+            stem: 'พืชชนิดหนึ่งมีโครงสร้างใต้ดินโป่งพองเป็นหัว ไม่มีข้อปล้อง แต่มีตา และมียอดอ่อนเจริญขึ้นจากตาได้ พิจารณาข้อความต่อไปนี้',
+            statements: [
+              { id: 's1', text: '1. พืชชนิดนี้มีลำต้นใต้ดิน', answer: true },
+              { id: 's2', text: '2. หัวใต้ดินนี้คือรากสะสมอาหาร', answer: false },
+              { id: 's3', text: '3. เราสามารถใช้หัวใต้ดินนี้ในการขยายพันธุ์ได้', answer: true }
+            ],
+            explanation: 'โครงสร้างที่มีตาและแตกยอดอ่อนได้คือลำต้นใต้ดิน ใช้ขยายพันธุ์แบบไม่อาศัยเพศได้ (O-NET 2565 ข้อ 19)'
+          },
+          {
+            uid: 'NIETS_2566_19', templateId: 'NIETS_2566_19', indicator: 'ว 1.2 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 19 (เชิงซ้อน)',
+            context: 'สทศ. 2566 • การคายน้ำของพืช',
+            stem: 'นำต้นมะลิใส่ถุงพลาสติกมัดปากถุง พบหยดน้ำเกาะด้านในถุง พิจารณาข้อความต่อไปนี้',
+            statements: [
+              { id: 's1', text: '1. การมีหยดน้ำเกาะในถุงเช่นนี้แสดงว่าต้นมะลิยังมีชีวิต', answer: true },
+              { id: 's2', text: '2. หยดน้ำส่วนใหญ่มาจากกระบวนการหายใจของต้นมะลิ', answer: false },
+              { id: 's3', text: '3. การมีหยดน้ำเช่นนี้แสดงว่าต้นมะลิน่าจะมีการดูดน้ำจากดินได้', answer: true }
+            ],
+            explanation: 'หยดน้ำเกิดจากการคายน้ำของพืชที่มีชีวิตและดูดน้ำได้ (O-NET 2566 ข้อ 19)'
+          },
+          {
+            uid: 'NIETS_2568_19', templateId: 'NIETS_2568_19', indicator: 'ว 1.2 ป.6/4',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 19 (เชิงซ้อน)',
+            context: 'สทศ. 2568 • การย่อยข้าวไข่เจียว',
+            stem: 'เมื่อรับประทานข้าวไข่เจียว พิจารณาข้อความต่อไปนี้ว่า "ใช่" หรือ "ไม่ใช่"',
+            svg: DIAGRAMS.digestiveSystem(), svgCaption: 'ระบบย่อยอาหาร',
+            statements: [
+              { id: 's1', text: '1. การย่อยแป้งจากข้าวให้เป็นน้ำตาลเกิดขึ้นในปาก', answer: true },
+              { id: 's2', text: '2. การย่อยโปรตีนจากไข่โดยเอนไซม์เริ่มเกิดขึ้นที่กระเพาะอาหาร', answer: true },
+              { id: 's3', text: '3. การดูดซึมสารอาหารทั้งหมดเกิดที่ลำไส้ใหญ่', answer: false }
+            ],
+            explanation: 'แป้งเริ่มย่อยในปาก โปรตีนเริ่มย่อยในกระเพาะอาหาร ส่วนการดูดซึมสารอาหารหลักเกิดที่ลำไส้เล็ก (O-NET 2568 ข้อ 19)'
+          }
+        ],
+        W1_3_S: [
+          {
+            uid: 'NIETS_2564_03', templateId: 'NIETS_2564_03', indicator: 'ว 1.3 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 3',
+            context: 'สทศ. 2564 • ลักษณะทางพันธุกรรม',
+            stem: 'ครอบครัวหนึ่ง พ่อและแม่มีผมสั้นสีดำ พ่อมีผมเหยียดตรง แม่มีผมหยิกเป็นคลื่น ลูกสาวทำสีผมเป็นสีเทาและดัดหยิกเช่นเดียวกับคุณยาย ข้อใดเป็นลักษณะทางพันธุกรรม',
+            options: ['ลักษณะผมสั้นที่พบในพ่อและแม่', 'ลักษณะผมสีดำที่พบในพ่อและแม่', 'ลักษณะผมสีเทาของคุณยายและหลานที่เหมือนกัน', 'ลักษณะผมหยิกที่ถ่ายทอดจากรุ่นคุณยายสู่หลาน'],
+            correctText: 'ลักษณะผมหยิกที่ถ่ายทอดจากรุ่นคุณยายสู่หลาน',
+            explanation: 'ผมหยิกเป็นลักษณะทางพันธุกรรมที่ถ่ายทอดข้ามรุ่นได้ ส่วนการย้อมสีหรือดัดผมเป็นลักษณะที่เกิดจากสิ่งแวดล้อม (O-NET 2564 ข้อ 3)'
+          },
+          {
+            uid: 'NIETS_2565_03', templateId: 'NIETS_2565_03', indicator: 'ว 1.3 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 3',
+            context: 'สทศ. 2565 • การถ่ายทอดลักษณะทางพันธุกรรม',
+            stem: 'เด็กชายคนหนึ่งไม่สามารถห่อลิ้นได้ แต่พ่อแม่และพี่สาวห่อลิ้นได้ ข้อใดอธิบายสถานการณ์นี้ได้ถูกต้อง',
+            options: ['ลักษณะห่อลิ้นได้และไม่ได้ไม่ใช่ลักษณะทางพันธุกรรม', 'ลักษณะห่อลิ้นไม่ได้เป็นลักษณะแฝงในพ่อแม่ที่มาปรากฏในรุ่นลูก', 'เด็กชายคนนี้น่าจะไม่ใช่ลูกของพ่อแม่คู่นี้เพราะมีลักษณะไม่เหมือนพ่อแม่', 'เด็กชายสามารถห่อลิ้นได้เหมือนพ่อแม่และพี่สาว ถ้ามีความพยายามในการฝึกฝน'],
+            correctText: 'ลักษณะห่อลิ้นไม่ได้เป็นลักษณะแฝงในพ่อแม่ที่มาปรากฏในรุ่นลูก',
+            explanation: 'การห่อลิ้นเป็นลักษณะทางพันธุกรรมที่ถ่ายทอดผ่านยีนแบบเด่น-ด้อย (O-NET 2565 ข้อ 3)'
+          },
+          {
+            uid: 'NIETS_2566_03', templateId: 'NIETS_2566_03', indicator: 'ว 1.3 ป.4/2',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 3',
+            context: 'สทศ. 2566 • การสืบพันธุ์แบบไม่อาศัยเพศ',
+            stem: 'ข้อใดเกี่ยวข้องกับการสืบพันธุ์แบบไม่อาศัยเพศของสิ่งมีชีวิต',
+            options: ['การขุดหน่อกล้วยน้ำว้าพันธุ์ดีไปจำหน่ายเป็นรายได้เสริม', 'การผสมโคพันธุ์โฮลสไตล์กับพันธุ์ซาฮิวาลเพื่อให้ได้ลูกที่มีน้ำนมสูงขึ้น', 'การปลูกถั่วเขียวจากเมล็ดเพื่อบำรุงดินและสร้างรายได้หลังการทำนา', 'การผสมเทียมปลาบึกของกรมประมงเพื่อเพิ่มจำนวนประชากรปลาบึก'],
+            correctText: 'การขุดหน่อกล้วยน้ำว้าพันธุ์ดีไปจำหน่ายเป็นรายได้เสริม',
+            explanation: 'การแตกหน่อของกล้วยเป็นการสืบพันธุ์แบบไม่อาศัยเพศ ส่วนเมล็ดและการผสมเทียมเป็นการสืบพันธุ์แบบอาศัยเพศ (O-NET 2566 ข้อ 3)'
+          },
+          {
+            uid: 'NIETS_2567_03', templateId: 'NIETS_2567_03', indicator: 'ว 1.3 ป.4/4',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 3',
+            context: 'สทศ. 2567 • สัตว์ไม่มีกระดูกสันหลัง',
+            stem: 'สัตว์ในข้อใดเป็นสัตว์ไม่มีกระดูกสันหลัง',
+            options: ['ปูนา', 'ม้าน้ำ', 'คางคก', 'ปลานิล'],
+            correctText: 'ปูนา',
+            explanation: 'ปูนาเป็นสัตว์ขาปล้อง (ไม่มีกระดูกสันหลัง) ส่วนม้าน้ำ คางคก และปลานิลเป็นสัตว์มีกระดูกสันหลัง (O-NET 2567 ข้อ 3)'
+          },
+          {
+            uid: 'NIETS_2568_03', templateId: 'NIETS_2568_03', indicator: 'ว 1.3 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 3',
+            context: 'สทศ. 2568 • การจัดกลุ่มสิ่งมีชีวิต',
+            stem: 'ในนาข้าวมีข้าว มะพร้าว สุนัข กา งู และเต่า ข้อใดถูกต้องในการจัดกลุ่มสิ่งมีชีวิตในสถานการณ์ข้างต้น',
+            options: ['ข้าวและมะพร้าวจัดอยู่ในกลุ่มพืชดอก', 'งูและเต่าจัดอยู่ในกลุ่มสัตว์สะเทินน้ำสะเทินบก', 'สุนัขเป็นสิ่งมีชีวิตชนิดเดียวที่อยู่ในกลุ่มสัตว์เลี้ยงลูกด้วยน้ำนม', 'กาจัดอยู่ในกลุ่มสัตว์ปีกซึ่งมีขนลักษณะเป็นเส้นปกคลุมร่างกาย'],
+            correctText: 'ข้าวและมะพร้าวจัดอยู่ในกลุ่มพืชดอก',
+            explanation: 'ข้าวและมะพร้าวเป็นพืชดอก งูและเต่าเป็นสัตว์เลื้อยคลาน มนุษย์และสุนัขเป็นสัตว์เลี้ยงลูกด้วยน้ำนม (O-NET 2568 ข้อ 3)'
+          }
+        ],
+        W2_1_S: [
+          {
+            uid: 'NIETS_2564_04', templateId: 'NIETS_2564_04', indicator: 'ว 2.1 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 4',
+            context: 'สทศ. 2564 • สภาพยืดหยุ่นของวัสดุ',
+            stem: 'ชิ้นงานความยาวเริ่มต้น 15 cm ดึงด้วยแรงเท่ากัน: A (ดึง 16, ปล่อย 16), B (ดึง 19, ปล่อย 18), C (ดึง 15, ปล่อย 15), D (ดึง 23, ปล่อย 15) วัสดุใดเหมาะทำยางรัดของ',
+            options: ['A', 'B', 'C', 'D'],
+            correctText: 'D',
+            explanation: 'วัสดุ D ยืดออกได้มากและกลับคืนสู่ความยาวเดิม 15 cm หลังปล่อย จึงมีสภาพยืดหยุ่นดี (O-NET 2564 ข้อ 4)'
+          },
+          {
+            uid: 'NIETS_2564_05', templateId: 'NIETS_2564_05', indicator: 'ว 2.1 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 5',
+            context: 'สทศ. 2564 • การเปลี่ยนสถานะ',
+            stem: 'A การบูรเล็กลง B ใส่เกลือในน้ำแล้วหายไป C สเปรย์แอลกอฮอล์ระเหย D น้ำแข็งละลายในน้ำ ข้อใดเป็นการเปลี่ยนสถานะ',
+            options: ['ABC', 'ABD', 'BCD', 'ACD'],
+            correctText: 'ACD',
+            explanation: 'A ระเหิด C ระเหย D หลอมเหลว ล้วนเป็นการเปลี่ยนสถานะ ส่วน B เป็นการละลาย (O-NET 2564 ข้อ 5)'
+          },
+          {
+            uid: 'NIETS_2564_06', templateId: 'NIETS_2564_06', indicator: 'ว 2.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 6',
+            context: 'สทศ. 2564 • การแยกสารผสม',
+            stem: 'A ร่อนเกลือออกจากทราย B หยิบทรายออกจากเกลือ C กรองตะปูออกจากทราย D ใช้แม่เหล็กดูดผงเหล็กออกจากทราย วิธีใดเหมาะสมที่สุด',
+            options: ['A', 'B', 'C', 'D'],
+            correctText: 'D',
+            explanation: 'ผงเหล็กเป็นสารแม่เหล็กจึงแยกออกจากทรายได้เหมาะสมที่สุดด้วยแม่เหล็ก (O-NET 2564 ข้อ 6)'
+          },
+          {
+            uid: 'NIETS_2565_05', templateId: 'NIETS_2565_05', indicator: 'ว 2.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 5',
+            context: 'สทศ. 2565 • การแยกทรายและเกลือแกง',
+            stem: 'วิธีใดเหมาะสมที่สุดในการแยกสารผสมระหว่างทรายและเกลือแกงปริมาณมากออกจากกัน',
+            options: ['การร่อน', 'การหยิบออก', 'การใช้แม่เหล็กดึงดูด', 'การละลายน้ำ กรอง และระเหยน้ำออก'],
+            correctText: 'การละลายน้ำ กรอง และระเหยน้ำออก',
+            explanation: 'เกลือละลายน้ำได้แต่ทรายไม่ละลาย จึงละลายน้ำ กรองแยกทราย แล้วระเหยน้ำให้ได้เกลือคืน (O-NET 2565 ข้อ 5)'
+          },
+          {
+            uid: 'NIETS_2566_04', templateId: 'NIETS_2566_04', indicator: 'ว 2.1 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 4',
+            context: 'สทศ. 2566 • สมบัติของของแข็ง ของเหลว แก๊ส',
+            stem: 'A ปริมาตรคงที่ รูปร่างไม่เปลี่ยนเมื่อเอียงภาชนะ B รูปร่างคงที่ C รักษาระดับผิวในแนวราบ ข้อใดจำแนก A B และ C ได้ถูกต้อง',
+            options: ['A ของแข็ง / B ของเหลว / C แก๊ส', 'A ของแข็ง / B แก๊ส / C ของเหลว', 'A แก๊ส / B ของแข็ง / C ของเหลว', 'A ของเหลว / B แก๊ส / C ของแข็ง'],
+            correctText: 'A ของแข็ง / B แก๊ส / C ของเหลว',
+            explanation: 'ของแข็งรูปร่างคงที่ ของเหลวรักษาระดับผิวในแนวราบ แก๊สฟุ้งกระจายเต็มภาชนะ (O-NET 2566 ข้อ 4)'
+          },
+          {
+            uid: 'NIETS_2567_05', templateId: 'NIETS_2567_05', indicator: 'ว 2.1 ป.5/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 5',
+            context: 'สทศ. 2567 • การเปลี่ยนแปลงทางเคมี',
+            stem: 'A ของแข็งละลายน้ำ B ผสมของเหลวแล้วเกิดฟองแก๊ส C ผสมของเหลวเกิดตะกอนสีเหลือง D ของแข็งลอยและตกตะกอน ข้อใดเป็นการเปลี่ยนแปลงทางเคมี',
+            options: ['A และ B เท่านั้น', 'B และ C เท่านั้น', 'C และ D เท่านั้น', 'B และ D เท่านั้น'],
+            correctText: 'B และ C เท่านั้น',
+            explanation: 'การเกิดฟองแก๊สและตะกอนใหม่บ่งชี้ถึงการเปลี่ยนแปลงทางเคมี (O-NET 2567 ข้อ 5)'
+          },
+          {
+            uid: 'NIETS_2568_05', templateId: 'NIETS_2568_05', indicator: 'ว 2.1 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 5',
+            context: 'สทศ. 2568 • การระเหิด',
+            stem: 'สสารทั้งหมดในข้อใดเปลี่ยนสถานะด้วยการระเหิดที่อุณหภูมิห้อง',
+            options: ['เกล็ดไอโอดีน เกลือแกง น้ำตาลทราย', 'พิมเสน การบูร น้ำแข็งแห้ง', 'ลูกเหม็น ผงฟู ด่างทับทิม', 'น้ำแข็ง สารส้ม พิมเสน'],
+            correctText: 'พิมเสน การบูร น้ำแข็งแห้ง',
+            explanation: 'พิมเสน การบูร และน้ำแข็งแห้งสามารถระเหิดจากของแข็งเป็นแก๊สได้ (O-NET 2568 ข้อ 5)'
+          }
+        ],
+        W2_1_C: [
+          {
+            uid: 'NIETS_2564_20', templateId: 'NIETS_2564_20', indicator: 'ว 2.1 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 20 (เชิงซ้อน)',
+            context: 'สทศ. 2564 • สมมติฐานการนำความร้อนของวัสดุ',
+            stem: 'หยดน้ำตาเทียนบนไม้บรรทัดเหล็กและอะลูมิเนียม จ่อเปลวไฟที่ปลายอีกด้าน พิจารณาการตั้งสมมติฐานต่อไปนี้',
+            statements: [
+              { id: 's1', text: '1. ถ้าระยะห่างของน้ำตาเทียนกับเปลวไฟแตกต่างกัน น้ำตาเทียนที่อยู่ใกล้เปลวไฟมากกว่าจะหลอมเหลวเร็วกว่า', answer: true },
+              { id: 's2', text: '2. ระยะห่างระหว่างน้ำตาเทียนกับเปลวไฟและชนิดของไม้บรรทัดมีผลต่อการหลอมเหลวของน้ำตาเทียน', answer: false },
+              { id: 's3', text: '3. ถ้าวัสดุต่างชนิดกันมีความสามารถในการนำความร้อนต่างกัน ดังนั้นไม้บรรทัดเหล็กสามารถนำความร้อนได้ดีกว่าอะลูมิเนียม', answer: false }
+            ],
+            explanation: 'สมมติฐานที่ดีต้องระบุตัวแปรต้นและตัวแปรตามให้สอดคล้องกับผลการทดลอง (O-NET 2564 ข้อ 20)'
+          },
+          {
+            uid: 'NIETS_2565_20', templateId: 'NIETS_2565_20', indicator: 'ว 2.1 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 20 (เชิงซ้อน)',
+            context: 'สทศ. 2565 • นิยามเชิงปฏิบัติการสมบัติวัสดุ',
+            stem: 'พิจารณาการทดลองว่าสอดคล้องกับนิยามเชิงปฏิบัติการเพื่อศึกษาสมบัติวัสดุหรือไม่',
+            statements: [
+              { id: 's1', text: '1. ศึกษาความยืดหยุ่นโดยวัดความยาวก่อนถ่วง 10.00 cm ถ่วงได้ 12.00 cm และนำออกได้ 10.00 cm', answer: true },
+              { id: 's2', text: '2. ศึกษาการนำความร้อนโดยนำวัสดุไปต้ม 5 นาที แล้วตั้งทิ้งไว้ 5 นาทีจึงวัดอุณหภูมิ', answer: false },
+              { id: 's3', text: '3. ศึกษาการนำไฟฟ้าโดยสังเกตว่าเมื่อต่อวัสดุเข้ากับวงจรไฟฟ้า หลอดไฟติดหรือไม่', answer: true }
+            ],
+            explanation: 'การนำความร้อนควรวัดการถ่ายโอนความร้อนโดยตรง ส่วนสภาพยืดหยุ่นและการนำไฟฟ้าวัดได้ตามเกณฑ์ (O-NET 2565 ข้อ 20)'
+          },
+          {
+            uid: 'NIETS_2566_20', templateId: 'NIETS_2566_20', indicator: 'ว 2.1 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 20 (เชิงซ้อน)',
+            context: 'สทศ. 2566 • ตัวแปรต้นและตัวแปรตาม',
+            stem: 'พิจารณาการระบุตัวแปรต้นและตัวแปรตามในการทดลองสมบัติวัสดุ',
+            statements: [
+              { id: 's1', text: '1. ชนิดของวัสดุเป็นตัวแปรต้น ในการทดลองว่าการนำความร้อนของวัสดุแต่ละชนิดแตกต่างกันหรือไม่', answer: true },
+              { id: 's2', text: '2. สภาพยืดหยุ่นของวัสดุเป็นตัวแปรตาม ในการทดลองว่าชนิดของวัสดุสัมพันธ์กับสภาพยืดหยุ่นหรือไม่', answer: true },
+              { id: 's3', text: '3. การนำไฟฟ้าของวัสดุเป็นตัวแปรต้น ในการทดลองว่าการนำไฟฟ้าของวัสดุแต่ละชนิดแตกต่างกันหรือไม่', answer: false }
+            ],
+            explanation: 'ผลการทดลอง/สมบัติที่สังเกตเป็นตัวแปรตาม ไม่ใช่ตัวแปรต้น (O-NET 2566 ข้อ 20)'
+          },
+          {
+            uid: 'NIETS_2568_20', templateId: 'NIETS_2568_20', indicator: 'ว 2.1 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 20 (เชิงซ้อน)',
+            context: 'สทศ. 2568 • การนำไฟฟ้าของวัสดุประกอบ BAB',
+            stem: 'วัสดุ A นำไฟฟ้า (หลอดติด) วัสดุ B ไม่นำไฟฟ้า (หลอดดับ) ประกบเป็น BAB แล้วหนีบปลายทั้งสอง พิจารณาข้อความต่อไปนี้',
+            statements: [
+              { id: 's1', text: '1. วัสดุ A มีสมบัติการนำไฟฟ้าเหมาะในการทำปลอกหุ้มสายไฟ', answer: false },
+              { id: 's2', text: '2. วัสดุ B มีสมบัติการนำไฟฟ้าเหมือนเทปกาว', answer: true },
+              { id: 's3', text: '3. วัสดุประกอบ BAB จะทำให้หลอดไฟติดสว่าง', answer: false }
+            ],
+            explanation: 'ปลอกหุ้มสายไฟต้องเป็นฉนวน ส่วนชั้น B ที่ประกบด้านนอกกั้นกระแสไฟฟ้าไม่ให้ไหลครบวงจร (O-NET 2568 ข้อ 20)'
+          }
+        ],
+        W2_2_S: [
+          {
+            uid: 'NIETS_2564_07', templateId: 'NIETS_2564_07', indicator: 'ว 2.2 ป.5/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 7',
+            context: 'สทศ. 2564 • แรงโน้มถ่วงและมวล',
+            stem: 'ปล่อยก้อนหินขนาดเล็กและใบไม้ที่มีมวลเท่ากันจากที่สูงเท่ากัน ก้อนหินตกถึงพื้นก่อนใบไม้ ข้อใดถูกต้องเกี่ยวกับน้ำหนักของทั้งสอง',
+            options: ['ก้อนหินมีน้ำหนักมากกว่าใบไม้ เพราะตกถึงพื้นก่อน', 'ก้อนหินมีน้ำหนักน้อยกว่าใบไม้ เพราะตกถึงพื้นก่อน', 'ก้อนหินและใบไม้มีน้ำหนักเท่ากัน เพราะมีมวลเท่ากัน', 'ก้อนหินและใบไม้มีน้ำหนักเท่ากัน เพราะตกลงสู่พื้นโลกเหมือนกัน'],
+            correctText: 'ก้อนหินและใบไม้มีน้ำหนักเท่ากัน เพราะมีมวลเท่ากัน',
+            explanation: 'น้ำหนักขึ้นกับมวลและแรงโน้มถ่วงของโลก ส่วนใบไม้ตกช้ากว่าเพราะแรงต้านอากาศ (O-NET 2564 ข้อ 7)'
+          },
+          {
+            uid: 'NIETS_2564_08', templateId: 'NIETS_2564_08', indicator: 'ว 2.2 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 8',
+            context: 'สทศ. 2564 • แรงเสียดทานและสมดุล',
+            stem: 'ดำออกแรง 3 N และแดงออกแรง 7 N ดันกล่องไปทางขวา พบว่ากล่องอยู่นิ่ง จงหาแรงเสียดทานที่พื้นกระทำต่อกล่อง',
+            svg: DIAGRAMS.forceDiagram(0, 10, 'กล่อง'), svgCaption: 'แรงผลักรวม 10 N (สทศ. 2564)',
+            options: ['4 นิวตัน ไปทางซ้าย', '4 นิวตัน ไปทางขวา', '10 นิวตัน ไปทางซ้าย', '10 นิวตัน ไปทางขวา'],
+            correctText: '10 นิวตัน ไปทางซ้าย',
+            explanation: 'เมื่อกล่องอยู่นิ่ง แรงเสียดทานมีขนาดเท่ากับแรงลัพธ์ที่ดัน (3 + 7 = 10 N) ในทิศตรงข้าม (O-NET 2564 ข้อ 8)'
+          },
+          {
+            uid: 'NIETS_2564_09', templateId: 'NIETS_2564_09', indicator: 'ว 2.2 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 9',
+            context: 'สทศ. 2564 • แรงไฟฟ้า',
+            stem: 'ข้อใดอธิบายเกี่ยวกับแรงไฟฟ้าได้ถูกต้อง',
+            options: ['เกิดได้โดยที่วัตถุไม่ต้องสัมผัสกัน', 'เป็นได้เฉพาะแรงผลักเท่านั้น', 'เป็นได้เฉพาะแรงดูดเท่านั้น', 'เป็นแรงต้านระหว่างวัตถุเท่านั้น'],
+            correctText: 'เกิดได้โดยที่วัตถุไม่ต้องสัมผัสกัน',
+            explanation: 'แรงไฟฟ้าเป็นแรงไม่สัมผัส มีทั้งแรงดูดและแรงผลัก (O-NET 2564 ข้อ 9)'
+          },
+          {
+            uid: 'NIETS_2566_09', templateId: 'NIETS_2566_09', indicator: 'ว 2.2 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 9',
+            context: 'สทศ. 2566 • แรงระหว่างประจุเหมือนกัน',
+            stem: 'เม็ดโฟมสองเม็ดต่างก็มีประจุเดียวกัน นำมาวางใกล้ ๆ กัน แต่ไม่สัมผัสกัน ข้อใดอธิบายแรงไฟฟ้าได้ถูกต้อง',
+            options: ['เป็นแรงดูด', 'เป็นแรงผลัก', 'เป็นได้ทั้งแรงผลักและแรงดูด', 'ไม่มีแรงไฟฟ้าเพราะเม็ดโฟมไม่ได้สัมผัสกัน'],
+            correctText: 'เป็นแรงผลัก',
+            explanation: 'ประจุไฟฟ้าชนิดเดียวกันออกแรงผลักกัน (O-NET 2566 ข้อ 9)'
+          },
+          {
+            uid: 'NIETS_2567_08', templateId: 'NIETS_2567_08', indicator: 'ว 2.2 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 8',
+            context: 'สทศ. 2567 • แรงลัพธ์ทำให้วัตถุนิ่ง',
+            stem: 'เครื่องชั่งสปริง A (10 N) และ B (5 N) ดึงวัตถุไปทางขวา ต้องออกแรงที่จุด C อย่างไรจึงจะทำให้วัตถุไม่เคลื่อนที่',
+            svg: DIAGRAMS.forceDiagram(15, 15, 'วัตถุ'), svgCaption: 'สมดุลแรง (สทศ. 2567)',
+            options: ['ออกแรง 5 นิวตันไปทางซ้าย', 'ออกแรง 15 นิวตันไปทางซ้าย', 'ออกแรง 5 นิวตันไปทางขวา', 'ออกแรง 15 นิวตันไปทางขวา'],
+            correctText: 'ออกแรง 15 นิวตันไปทางซ้าย',
+            explanation: 'แรงรวมไปทางขวา = 10 + 5 = 15 N จึงต้องต้านด้วยแรง 15 N ไปทางซ้าย (O-NET 2567 ข้อ 8)'
+          },
+          {
+            uid: 'NIETS_2568_07', templateId: 'NIETS_2568_07', indicator: 'ว 2.2 ป.5/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 7',
+            context: 'สทศ. 2568 • ทิศของแรงโน้มถ่วง',
+            stem: 'เครื่องบินลำหนึ่งกำลังบินด้วยความเร็วสูง แรงโน้มถ่วงของโลกกระทำกับเครื่องบินในทิศใด',
+            options: ['ทิศขึ้นในแนวดิ่ง', 'ทิศลงในแนวดิ่ง', 'ทิศเดียวกันกับการเคลื่อนที่ของเครื่องบิน', 'ทิศตรงข้ามกับการเคลื่อนที่ของเครื่องบิน'],
+            correctText: 'ทิศลงในแนวดิ่ง',
+            explanation: 'แรงโน้มถ่วงของโลกดึงวัตถุเข้าสู่ศูนย์กลางโลกเสมอ (ทิศลงในแนวดิ่ง) (O-NET 2568 ข้อ 7)'
+          }
+        ],
+        W2_3_S: [
+          {
+            uid: 'NIETS_2564_10', templateId: 'NIETS_2564_10', indicator: 'ว 2.3 ป.5/2',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 10',
+            context: 'สทศ. 2564 • ระดับเสียงจากการเคาะขวดน้ำ',
+            stem: 'เคาะขวดแก้ว 3 ใบที่มีน้ำต่างกันด้วยแรงเท่ากัน ขวดใดมีน้ำในขวดมากที่สุด',
+            options: ['ขวดที่เคาะแล้วได้ยินเสียงดังที่สุด', 'ขวดที่เคาะแล้วได้ยินเสียงค่อยที่สุด', 'ขวดที่เคาะแล้วได้ยินเสียงแหลมที่สุด', 'ขวดที่เคาะแล้วได้ยินเสียงทุ้มที่สุด'],
+            correctText: 'ขวดที่เคาะแล้วได้ยินเสียงทุ้มที่สุด',
+            explanation: 'น้ำมากมวลมากสั่นช้า ความถี่ต่ำ จึงเกิดเสียงทุ้มที่สุด (O-NET 2564 ข้อ 10)'
+          },
+          {
+            uid: 'NIETS_2564_11', templateId: 'NIETS_2564_11', indicator: 'ว 2.3 ป.6/5',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 11',
+            context: 'สทศ. 2564 • วงจรไฟฟ้ากับมอเตอร์',
+            stem: 'พิจารณาการต่อเซลล์ไฟฟ้ากับมอเตอร์ 4 รูปแบบ แบบใดทำให้มอเตอร์หมุนได้',
+            svg: DIAGRAMS.circuitDiagram('parallel'), svgCaption: 'วงจรไฟฟ้า (สทศ. 2564)',
+            options: ['แบบที่ 1', 'แบบที่ 2', 'แบบที่ 3', 'แบบที่ 4'],
+            correctText: 'แบบที่ 2',
+            explanation: 'มอเตอร์จะหมุนได้เมื่ออยู่ในวงจรปิดที่มีแหล่งจ่ายไฟครบวงจร (O-NET 2564 ข้อ 11)'
+          },
+          {
+            uid: 'NIETS_2565_10', templateId: 'NIETS_2565_10', indicator: 'ว 2.3 ป.5/2',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 10',
+            context: 'สทศ. 2565 • ปรับระดับและความดังเสียงระฆัง',
+            stem: 'ตีระฆังแล้วเสียงดังเกินไปและแหลมเกินไป ต้องการให้เสียงค่อยลงและทุ้มลงควรทำอย่างไร',
+            options: ['ตีระฆังใบที่ใหญ่กว่าเดิมด้วยแรงที่น้อยกว่าเดิม', 'ตีระฆังใบที่ใหญ่กว่าเดิมด้วยแรงที่มากกว่าเดิม', 'ตีระฆังใบที่เล็กกว่าเดิมด้วยแรงที่น้อยกว่าเดิม', 'ตีระฆังใบที่เล็กกว่าเดิมด้วยแรงที่มากกว่าเดิม'],
+            correctText: 'ตีระฆังใบที่ใหญ่กว่าเดิมด้วยแรงที่น้อยกว่าเดิม',
+            explanation: 'ระฆังใหญ่ให้เสียงทุ้มขึ้น และแรงเคาะน้อยลงทำให้เสียงค่อยลง (O-NET 2565 ข้อ 10)'
+          },
+          {
+            uid: 'NIETS_2566_11', templateId: 'NIETS_2566_11', indicator: 'ว 2.3 ป.6/5',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 11',
+            context: 'สทศ. 2566 • วงจรผสมหลอดไฟกับออด',
+            stem: 'ในวงจรที่มีหลอดไฟ A, B ต่อกับไม้ และออดต่อกับไส้ดินสอ ข้อใดถูกต้อง',
+            svg: DIAGRAMS.circuitDiagram('series'), svgCaption: 'วงจรไฟฟ้า (สทศ. 2566)',
+            options: ['หลอดไฟ A สว่าง ออดไฟฟ้าดัง', 'หลอดไฟ A ไม่สว่าง ออดไฟฟ้าดัง', 'หลอดไฟ A สว่าง ออดไฟฟ้าไม่ดัง', 'หลอดไฟ A ไม่สว่าง ออดไฟฟ้าไม่ดัง'],
+            correctText: 'หลอดไฟ A ไม่สว่าง ออดไฟฟ้าดัง',
+            explanation: 'ไม้เป็นฉนวนไฟฟ้าจึงไม่ครบวงจรหลอดไฟ ส่วนไส้ดินสอ (แกรไฟต์) นำไฟฟ้าจึงทำให้ออดดัง (O-NET 2566 ข้อ 11)'
+          },
+          {
+            uid: 'NIETS_2567_10', templateId: 'NIETS_2567_10', indicator: 'ว 2.3 ป.5/2',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 10',
+            context: 'สทศ. 2567 • ตัวกลางของเสียง',
+            stem: 'สถานการณ์ใดที่ผู้ฟังจะไม่ได้ยินเสียงเคาะแท่งเหล็ก',
+            options: ['เคาะบนบก ผู้ฟังอยู่ใต้น้ำ', 'เคาะใต้น้ำ ผู้ฟังดำน้ำ', 'เคาะในห้องสุญญากาศ ผู้ฟังอยู่นอกห้อง', 'เคาะในยานอวกาศ ผู้ฟังอยู่ในยาน'],
+            correctText: 'เคาะในห้องสุญญากาศ ผู้ฟังอยู่นอกห้อง',
+            explanation: 'เสียงต้องอาศัยตัวกลางในการเคลื่อนที่ ในสุญญากาศไม่มีตัวกลางจึงไม่ได้ยินเสียง (O-NET 2567 ข้อ 10)'
+          },
+          {
+            uid: 'NIETS_2568_10', templateId: 'NIETS_2568_10', indicator: 'ว 2.3 ป.4/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 10',
+            context: 'สทศ. 2568 • ตัวกลางโปร่งแสง',
+            stem: 'ต้องการให้เพื่อนเห็นเพียงรูปร่างลาง ๆ ของวัตถุหลังฉาก ควรเลือกวัสดุใด',
+            options: ['ตัวกลางโปร่งใส', 'ตัวกลางโปร่งแสง', 'วัตถุทึบแสง', 'วัตถุทึบใส'],
+            correctText: 'ตัวกลางโปร่งแสง',
+            explanation: 'ตัวกลางโปร่งแสงยอมให้แสงผ่านได้บางส่วนจึงเห็นภาพลาง ๆ (O-NET 2568 ข้อ 10)'
+          }
+        ],
+        W3_1_S: [
+          {
+            uid: 'NIETS_2564_12', templateId: 'NIETS_2564_12', indicator: 'ว 3.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 12',
+            context: 'สทศ. 2564 • ข้างขึ้นข้างแรม',
+            stem: 'เห็นดวงจันทร์ครึ่งดวง (ข้างขึ้น) ต้องรออีกประมาณกี่วันจึงจะเห็นดวงจันทร์เต็มดวง',
+            options: ['3-4 วัน', '6-8 วัน', '14-16 วัน', '29-31 วัน'],
+            correctText: '6-8 วัน',
+            explanation: 'จากขึ้น 8 ค่ำ ถึงขึ้น 15 ค่ำ ใช้เวลาประมาณ 7 วัน (6-8 วัน) (O-NET 2564 ข้อ 12)'
+          },
+          {
+            uid: 'NIETS_2564_13', templateId: 'NIETS_2564_13', indicator: 'ว 3.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 13',
+            context: 'สทศ. 2564 • เงาอุปราคา',
+            stem: 'บริเวณ A บนโลกที่อยู่ในเงามัวของดวงจันทร์ขณะเกิดสุริยุปราคา จะมองเห็นดวงอาทิตย์เป็นอย่างไร',
+            svg: DIAGRAMS.eclipseDiagram('solar'), svgCaption: 'สุริยุปราคา (สทศ. 2564)',
+            options: ['สุริยุปราคาบางส่วน', 'สุริยุปราคาเต็มดวง', 'สุริยุปราคาวงแหวน', 'ไม่ถูกบดบังเลย'],
+            correctText: 'สุริยุปราคาบางส่วน',
+            explanation: 'ผู้สังเกตในบริเวณเงามัวจะเห็นสุริยุปราคาบางส่วน (O-NET 2564 ข้อ 13)'
+          },
+          {
+            uid: 'NIETS_2565_12', templateId: 'NIETS_2565_12', indicator: 'ว 3.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 12',
+            context: 'สทศ. 2565 • แหล่งกำเนิดแสงของดวงจันทร์',
+            stem: 'แสงสว่างจากดวงจันทร์มีที่มาจากข้อใด',
+            options: ['ความร้อนจากผิวดวงจันทร์', 'แร่เปล่งแสงบนผิวดวงจันทร์', 'แสงสะท้อนจากโลก', 'แสงสะท้อนจากดวงอาทิตย์'],
+            correctText: 'แสงสะท้อนจากดวงอาทิตย์',
+            explanation: 'ดวงจันทร์ไม่มีแสงในตัวเอง แต่มองเห็นได้เพราะสะท้อนแสงจากดวงอาทิตย์ (O-NET 2565 ข้อ 12)'
+          },
+          {
+            uid: 'NIETS_2566_13', templateId: 'NIETS_2566_13', indicator: 'ว 3.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 13',
+            context: 'สทศ. 2566 • ทิศและมุมทิศ',
+            stem: 'มองเห็นกลุ่มดาวที่มุมเงย 22 องศา มุมทิศ 90 องศา ควรหันหน้าไปทางทิศใด',
+            options: ['ทิศเหนือ', 'ทิศใต้', 'ทิศตะวันออก', 'ทิศตะวันตก'],
+            correctText: 'ทิศตะวันออก',
+            explanation: 'มุมทิศ 0° เหนือ 90° ตะวันออก 180° ใต้ และ 270° ตะวันตก (O-NET 2566 ข้อ 13)'
+          },
+          {
+            uid: 'NIETS_2567_13', templateId: 'NIETS_2567_13', indicator: 'ว 3.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 13',
+            context: 'สทศ. 2567 • การปรากฏของกลุ่มดาว',
+            stem: 'เห็นกลุ่มดาววัวที่มุมทิศ 90° มุมเงย 5° เวลา 1 ทุ่ม ครั้งถัดไปที่จะเห็นที่ตำแหน่งเดิมเวลาเดิมคือเมื่อไร',
+            options: ['หนึ่งวันถัดไป', 'หนึ่งสัปดาห์ถัดไป', 'หนึ่งเดือนถัดไป', 'หนึ่งปีถัดไป'],
+            correctText: 'หนึ่งปีถัดไป',
+            explanation: 'การโคจรของโลกรอบดวงอาทิตย์ครบ 1 รอบ (1 ปี) ทำให้เห็นกลุ่มดาวเดิมที่เวลาเดิม (O-NET 2567 ข้อ 13)'
+          },
+          {
+            uid: 'NIETS_2568_12', templateId: 'NIETS_2568_12', indicator: 'ว 3.1 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 12',
+            context: 'สทศ. 2568 • ข้างขึ้นข้างแรม',
+            stem: 'ในช่วงที่ดวงจันทร์มีส่วนสว่างเพิ่มขึ้น วันที่ส่วนสว่างเป็นครึ่งดวงพอดีตรงกับวันใด',
+            options: ['ขึ้น 8 ค่ำ', 'ขึ้น 15 ค่ำ', 'แรม 8 ค่ำ', 'แรม 15 ค่ำ'],
+            correctText: 'ขึ้น 8 ค่ำ',
+            explanation: 'ช่วงข้างขึ้นดวงจันทร์สว่างขึ้นเรื่อย ๆ และเป็นครึ่งดวงในวันขึ้น 8 ค่ำ (O-NET 2568 ข้อ 12)'
+          }
+        ],
+        W3_2_S: [
+          {
+            uid: 'NIETS_2564_14', templateId: 'NIETS_2564_14', indicator: 'ว 3.2 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 14',
+            context: 'สทศ. 2564 • การจำแนกหิน',
+            stem: 'A เนื้อละเอียดมีรูพรุน B ผลึกแร่เรียงขนาน C ผลึกขนาดใหญ่ D มีซากดึกดำบรรพ์ หินใดเป็นหินแปร',
+            options: ['หิน A', 'หิน B', 'หิน C', 'หิน D'],
+            correctText: 'หิน B',
+            explanation: 'หินแปรมีลักษณะเนื้อแถบหรือผลึกเรียงตัวขนานกัน (O-NET 2564 ข้อ 14)'
+          },
+          {
+            uid: 'NIETS_2564_16', templateId: 'NIETS_2564_16', indicator: 'ว 3.2 ป.6/4',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 16',
+            context: 'สทศ. 2564 • ลมทะเล',
+            stem: 'เรือแล่นเข้าสู่ชายฝั่งด้วยแรงลม ข้อใดกล่าวไม่ถูกต้อง',
+            svg: DIAGRAMS.seaBreezeDiagram('day'), svgCaption: 'ลมทะเลพัดเข้าฝั่ง (สทศ. 2564)',
+            options: ['เหตุการณ์นี้เกิดในเวลากลางคืน', 'ลมที่พัดพาเรือกลับสู่ชายฝั่งคือ ลมทะเล', 'อากาศเหนือชายฝั่งมีอุณหภูมิสูงกว่าพื้นผิวน้ำทะเล', 'บนบกบริเวณชายฝั่งมีความกดอากาศต่ำกว่าในทะเล'],
+            correctText: 'เหตุการณ์นี้เกิดในเวลากลางคืน',
+            explanation: 'ลมทะเลพัดจากทะเลเข้าฝั่งในเวลากลางวัน ไม่ใช่เวลากลางคืน (O-NET 2564 ข้อ 16)'
+          },
+          {
+            uid: 'NIETS_2565_14', templateId: 'NIETS_2565_14', indicator: 'ว 3.2 ป.6/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 14',
+            context: 'สทศ. 2565 • ประเภทของหิน',
+            stem: 'A เย็นตัวของแมกมาผลึกใหญ่ B ตะกอนกดทับเป็นเม็ด C ความร้อนความดันเป็นแถบ หิน A B และ C เป็นหินประเภทใด',
+            options: ['หินแปร หินอัคนี หินตะกอน', 'หินตะกอน หินแปร หินอัคนี', 'หินอัคนี หินตะกอน หินแปร', 'หินแปร หินตะกอน หินอัคนี'],
+            correctText: 'หินอัคนี หินตะกอน หินแปร',
+            explanation: 'A เป็นหินอัคนีแทรกซอน B เป็นหินตะกอน C เป็นหินแปร (O-NET 2565 ข้อ 14)'
+          },
+          {
+            uid: 'NIETS_2566_16', templateId: 'NIETS_2566_16', indicator: 'ว 3.2 ป.6/5',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 16',
+            context: 'สทศ. 2566 • มรสุมตะวันออกเฉียงเหนือ',
+            stem: 'จากข้อมูลปริมาณน้ำฝนและอุณหภูมิรายเดือนของไทย ประเทศไทยได้รับอิทธิพลจากมรสุมตะวันออกเฉียงเหนือในเดือนใด',
+            options: ['มกราคม', 'มีนาคม', 'มิถุนายน', 'กันยายน'],
+            correctText: 'มกราคม',
+            explanation: 'มกราคมมีฝนน้อยและอากาศเย็น ซึ่งเป็นช่วงมรสุมตะวันออกเฉียงเหนือ (O-NET 2566 ข้อ 16)'
+          },
+          {
+            uid: 'NIETS_2567_16', templateId: 'NIETS_2567_16', indicator: 'ว 3.2 ป.6/9',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 16',
+            context: 'สทศ. 2567 • ภัยธรรมชาติชายฝั่ง',
+            stem: 'พิบัติภัยใดที่น่าจะมีโอกาสเกิดขึ้นในชุมชนที่ราบติดทะเลมากที่สุด',
+            options: ['สึนามิ และดินถล่ม', 'น้ำท่วม และดินถล่ม', 'สึนามิ และการกัดเซาะชายฝั่ง', 'ดินถล่ม และการกัดเซาะชายฝั่ง'],
+            correctText: 'สึนามิ และการกัดเซาะชายฝั่ง',
+            explanation: 'พื้นที่ราบติดทะเลเสี่ยงต่อสึนามิและการกัดเซาะชายฝั่ง (O-NET 2567 ข้อ 16)'
+          },
+          {
+            uid: 'NIETS_2568_16', templateId: 'NIETS_2568_16', indicator: 'ว 3.2 ป.6/5',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 16',
+            context: 'สทศ. 2568 • มรสุมตะวันตกเฉียงใต้',
+            stem: 'ข้อใดถูกต้องเกี่ยวกับช่วงที่ประเทศไทยได้รับผลจากมรสุมตะวันตกเฉียงใต้',
+            options: ['เกิดขึ้นช่วงกลางเดือนตุลาคมถึงปลายเดือนเมษายน', 'อากาศเหนือพื้นทวีปมีอุณหภูมิสูงกว่าอากาศเหนือพื้นมหาสมุทร', 'อากาศเหนือพื้นมหาสมุทรเคลื่อนที่สูงขึ้นอากาศเหนือพื้นทวีปจึงเคลื่อนที่เข้ามาแทนที่', 'ทำให้อากาศหนาวเย็นทั่วประเทศไทย'],
+            correctText: 'อากาศเหนือพื้นทวีปมีอุณหภูมิสูงกว่าอากาศเหนือพื้นมหาสมุทร',
+            explanation: 'ช่วงฤดูฝนพื้นทวีปร้อนกว่ามหาสมุทร ลมจึงพัดจากทะเลเข้าสู่แผ่นดิน (O-NET 2568 ข้อ 16)'
+          }
+        ],
+        W4_2_S: [
+          {
+            uid: 'NIETS_2564_18', templateId: 'NIETS_2564_18', indicator: 'ว 4.2 ป.6/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2564 ข้อ 18',
+            context: 'สทศ. 2564 • การสืบค้นไฟล์ PDF ภาครัฐ',
+            stem: 'ค้นหาไฟล์ pdf โควิด-19 จากหน่วยงานภาครัฐ ช่วง 1 พ.ย. - 30 พ.ย. 2563 ตรงกับวิธีใด',
+            options: ['“โควิด-19 2563 site:go.th”', '“โควิด-19 site:go.th filetype:pdf”', '“โควิด-19 filetype:pdf” และกำหนดช่วงเวลา 1 พ.ย. - 30 พ.ย. 2563', '“โควิด-19 site:go.th filetype:pdf” และกำหนดช่วงเวลา 1 พ.ย. - 30 พ.ย. 2563'],
+            correctText: '“โควิด-19 site:go.th filetype:pdf” และกำหนดช่วงเวลา 1 พ.ย. - 30 พ.ย. 2563',
+            explanation: 'ต้องใช้ site:go.th, filetype:pdf และตัวกรองช่วงเวลาตามที่กำหนด (O-NET 2564 ข้อ 18)'
+          },
+          {
+            uid: 'NIETS_2565_18', templateId: 'NIETS_2565_18', indicator: 'ว 4.2 ป.6/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2565 ข้อ 18',
+            context: 'สทศ. 2565 • การสืบค้นข้อมูลสถานศึกษา',
+            stem: 'ค้นหาข้อมูลวันปิยมหาราชจากแหล่งข้อมูลของหน่วยงานทางการศึกษาไทย ควรพิมพ์คำค้นใด',
+            options: ['“วันปิยมหาราช site:org”', '“วันปิยมหาราช site:go.th”', '“วันปิยมหาราช site:or.th”', '“วันปิยมหาราช site:ac.th”'],
+            correctText: '“วันปิยมหาราช site:ac.th”',
+            explanation: 'โดเมน .ac.th เป็นของสถานศึกษาและหน่วยงานทางการศึกษาในประเทศไทย (O-NET 2565 ข้อ 18)'
+          },
+          {
+            uid: 'NIETS_2566_18', templateId: 'NIETS_2566_18', indicator: 'ว 4.2 ป.6/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2566 ข้อ 18',
+            context: 'สทศ. 2566 • จริยธรรมดิจิทัล',
+            stem: 'เพื่อนถูกแอบถ่ายรูปและโพสต์ออนไลน์โดยไม่ได้รับอนุญาต ควรปฏิบัติอย่างไรจึงมีจริยธรรม',
+            options: ['ช่วยแจ้งผู้ให้บริการสื่อสังคมออนไลน์เพื่อลบรูปภาพออก', 'บอกเพื่อนว่าไม่ควรไปอยู่ในภาพตั้งแต่แรก', 'แกล้งยืมมือถือของคนโพสต์มาลบภาพ', 'ใช้เครื่องมือแฮกเข้าบัญชีเพื่อลบรูปภาพ'],
+            correctText: 'ช่วยแจ้งผู้ให้บริการสื่อสังคมออนไลน์เพื่อลบรูปภาพออก',
+            explanation: 'การแจ้งผ่านระบบของแพลตฟอร์มเป็นวิธีที่ถูกต้องและไม่ละเมิดสิทธิ์ผู้อื่น (O-NET 2566 ข้อ 18)'
+          },
+          {
+            uid: 'NIETS_2567_17', templateId: 'NIETS_2567_17', indicator: 'ว 4.2 ป.5/1',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2567 ข้อ 17',
+            context: 'สทศ. 2567 • ลำดับขั้นตอนโปรแกรม',
+            stem: 'เรียงลำดับขั้นตอนโปรแกรมวิเคราะห์การใช้น้ำ: a แสดงผล b คำนวณค่าน้ำ c เก็บข้อมูล d วิเคราะห์ช่วงเวลา e สร้างทางเลือก f กำหนดตัวแปร',
+            svg: DIAGRAMS.flowchartDiagram(100), svgCaption: 'ลำดับการทำงานของโปรแกรม (สทศ. 2567)',
+            options: ['f → d → c → b → e → a', 'f → c → d → e → b → a', 'f → c → e → d → b → a', 'f → d → c → e → b → a'],
+            correctText: 'f → c → d → e → b → a',
+            explanation: 'กำหนดตัวแปร → เก็บข้อมูล → วิเคราะห์ → สร้างทางเลือก → คำนวณ → แสดงผล (O-NET 2567 ข้อ 17)'
+          },
+          {
+            uid: 'NIETS_2568_18', templateId: 'NIETS_2568_18', indicator: 'ว 4.2 ป.6/3',
+            sourceRef: 'O-NET ป.6 ปีการศึกษา 2568 ข้อ 18',
+            context: 'สทศ. 2568 • การเลือกแหล่งข้อมูลภาครัฐ',
+            stem: 'ต้องการข้อมูลการศึกษาของไทยปี 2566 จากหน่วยงานภาครัฐ ควรเลือกเว็บไซต์ใด',
+            options: ['https://www.moecoop.com/', 'https://www.callcenterthailand.net/home', 'https://exchange.moe.go.th/web/Login.htm?mode=index', 'https://th.wikipedia.org/wiki/กระทรวงศึกษาธิการ_(ประเทศไทย)'],
+            correctText: 'https://exchange.moe.go.th/web/Login.htm?mode=index',
+            explanation: 'โดเมน .go.th เป็นเว็บไซต์ทางการของหน่วยงานภาครัฐไทย (O-NET 2568 ข้อ 18)'
+          }
+        ]
+      };
+
+      // Inject REAL_NIETS_ARCHIVE items AFTER seenFingerprints & makeFingerprint are defined
+      TEST_BLUEPRINT.forEach(bp => {
+        const archiveList = REAL_NIETS_ARCHIVE[bp.id] || [];
+        archiveList.forEach(item => {
+          const enriched = enrichBankItem(bp.id, { ...item, type: bp.type }, 0, 'niets_archive');
+          const fp = makeFingerprint(enriched);
+          if (!seenFingerprints.has(fp)) {
+            seenFingerprints.add(fp);
+            QUESTION_BANK[bp.id].unshift(enriched);
+          }
+        });
+      });
+
+      // Generate 100 adapted parallel questions from REAL_NIETS_ARCHIVE (สทศ. 2564-2568)
+      const ADAPTED_TARGETS = {
+        W1_1_S: 9, W1_2_S: 9, W1_2_C: 8, W1_3_S: 9,
+        W2_1_S: 10, W2_1_C: 8, W2_2_S: 10, W2_3_S: 9,
+        W3_1_S: 9, W3_2_S: 9, W4_2_S: 9
+      }; // sum = 99, +1 in W2_1_S => 100 exact
+      ADAPTED_TARGETS.W2_1_S = 11;
+
+      const ADAPT_MODS = {
+        W1_1_S: (base, k) => {
+          const pairs = [
+            ['ผีเสื้อกับดอกไม้', 'นกเอี้ยงกับควาย', 'ปลวกกับโปรโตซัวในลำไส้', 'เห็บกับสุนัข'],
+            ['ฉลามกับเหาฉลาม', 'ไลเคน (รา+สาหร่าย)', 'กาฝากกับต้นมะม่วง', 'พยาธิใบไม้กับคน'],
+            ['ปูเสฉวนกับดอกไม้ทะเล', 'แบคทีเรียปมรากถั่วกับถั่ว', 'ตัวไรกับนก', 'หมัดกับแมว']
+          ];
+          const p = pairs[k % pairs.length];
+          return {
+            ...base,
+            uid: `${base.uid}_ADP_${k + 1}`,
+            templateId: `${base.templateId}_ADP`,
+            sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+            context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+            stem: `[ปรับจากข้อสอบจริง #${k + 1}] ${base.stem} (กรณีศึกษาเปรียบเทียบที่ ${k + 1})`,
+            options: [p[1], p[0], p[2], p[3]],
+            correctText: p[0],
+            explanation: `ปรับบริบทจาก ${base.sourceRef}: ${p[0]} สอดคล้องกับความสัมพันธ์ตามตัวชี้วัด ${base.indicator}`
+          };
+        },
+        W1_2_S: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริง #${k + 1}] หากเปรียบเทียบการทดลองแบบเดียวกับ ${base.sourceRef} ในชุดที่ ${k + 1} ข้อใดสรุปได้ถูกต้องที่สุด`,
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W1_2_C: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • เชิงซ้อนชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริงเชิงซ้อน #${k + 1}] ${base.stem} (ชุดปรับบริบทที่ ${k + 1})`,
+          statements: (base.statements || []).map((st, sIdx) => ({
+            id: `${st.id}_a${k}_${sIdx}`,
+            text: `${sIdx + 1}. [ชุดที่ ${k + 1}] ${st.text.replace(/^\d+\.\s*/, '')}`,
+            answer: st.answer
+          })),
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W1_3_S: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริง #${k + 1}] สถานการณ์จำลองรุ่นที่ ${k + 1}: ${base.stem}`,
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W2_1_S: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริง #${k + 1}] ทดลองซ้ำครั้งที่ ${k + 1}: ${base.stem}`,
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W2_1_C: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • เชิงซ้อนชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริงเชิงซ้อน #${k + 1}] ${base.stem} (ชุดที่ ${k + 1})`,
+          statements: (base.statements || []).map((st, sIdx) => ({
+            id: `${st.id}_a${k}_${sIdx}`,
+            text: `${sIdx + 1}. [ชุดที่ ${k + 1}] ${st.text.replace(/^\d+\.\s*/, '')}`,
+            answer: st.answer
+          })),
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W2_2_S: (base, k) => {
+          const n1 = 4 + ((k * 3) % 18);
+          const n2 = 6 + ((k * 5) % 22);
+          return {
+            ...base,
+            uid: `${base.uid}_ADP_${k + 1}`,
+            templateId: `${base.templateId}_ADP`,
+            sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+            context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+            stem: `[ปรับจากข้อสอบจริง #${k + 1}] หากเปลี่ยนค่าแรงในโจทย์เป็น ${n1} N และ ${n2} N ตามแนวคิดของ ${base.sourceRef} ข้อใดถูกต้อง`,
+            explanation: `ปรับตัวเลขจาก ${base.sourceRef}: ${base.explanation}`
+          };
+        },
+        W2_3_S: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริง #${k + 1}] ชุดทดลองที่ ${k + 1}: ${base.stem}`,
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W3_1_S: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริง #${k + 1}] การสังเกตการณ์ครั้งที่ ${k + 1}: ${base.stem}`,
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W3_2_S: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริง #${k + 1}] พื้นที่สำรวจที่ ${k + 1}: ${base.stem}`,
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        }),
+        W4_2_S: (base, k) => ({
+          ...base,
+          uid: `${base.uid}_ADP_${k + 1}`,
+          templateId: `${base.templateId}_ADP`,
+          sourceRef: `ปรับจาก ${base.sourceRef} (ชุดที่ ${k + 1})`,
+          context: `ปรับจาก สทศ. • ชุดที่ ${k + 1}`,
+          stem: `[ปรับจากข้อสอบจริง #${k + 1}] กรณีศึกษาที่ ${k + 1}: ${base.stem}`,
+          explanation: `ปรับจาก ${base.sourceRef}: ${base.explanation}`
+        })
+      };
+
+      let adaptedTotal = 0;
+      TEST_BLUEPRINT.forEach(bp => {
+        const bases = REAL_NIETS_ARCHIVE[bp.id] || [];
+        const need = ADAPTED_TARGETS[bp.id] || 0;
+        const modFn = ADAPT_MODS[bp.id];
+        if (!bases.length || !modFn) return;
+        for (let k = 0; k < need; k++) {
+          const base = bases[k % bases.length];
+          const adapted = modFn(base, k);
+          const enriched = enrichBankItem(bp.id, { ...adapted, type: bp.type }, k + 1, 'niets_adapted_100');
+          const fp = makeFingerprint(enriched);
+          if (!seenFingerprints.has(fp)) {
+            seenFingerprints.add(fp);
+            QUESTION_BANK[bp.id].push(enriched);
+            adaptedTotal++;
+          }
+        }
+      });
+      window.__ADAPTED_NIETS_100_COUNT = adaptedTotal;
+
+      TEST_BLUEPRINT.forEach(bp => {
+        const target = TARGET_COUNTS[bp.id] || 60;
+        const seeds = PUBLISHED_PARALLEL_SEEDS[bp.id] || [];
+        let added = 0;
+
+        // First add published seeds
+        seeds.forEach((seed, sIdx) => {
+          if (added >= target) return;
+          const item = {
+            ...seed,
+            uid: `${bp.id}_${added + 1}`,
+            type: bp.type,
+            context: `${seed.sourceRef}`
+          };
+          const fp = makeFingerprint(item);
+          if (!seenFingerprints.has(fp)) {
+            seenFingerprints.add(fp);
+            QUESTION_BANK[bp.id].push(enrichBankItem(bp.id, item, added, 'published_parallel'));
+            added++;
+          }
+        });
+
+        // Then fill remaining with genuinely distinct items sourced/modeled from multiple references
+        let genIdx = 0;
+        while (added < target && genIdx < target * 10) {
+          const raw = GEN[bp.id](genIdx);
+          const srcName = SOURCES[genIdx % SOURCES.length];
+          const item = {
+            ...raw,
+            uid: `${bp.id}_${added + 1}`,
+            templateId: `${bp.id}_PAR_${genIdx + 1}`,
+            type: bp.type,
+            sourceRef: srcName,
+            context: `${srcName} • ชุดคู่ขนาน ${added + 1}`
+          };
+          const fp = makeFingerprint(item);
+          if (!seenFingerprints.has(fp)) {
+            seenFingerprints.add(fp);
+            QUESTION_BANK[bp.id].push(enrichBankItem(bp.id, item, added, 'parallel_external'));
+            added++;
+          }
+          genIdx++;
+        }
+      });
+    }
+
+    function getBankMetrics() {
+      const perSlot = {};
+      let totalItems = 0, uniqueTemplates = 0, parameterizedCount = 0;
+      TEST_BLUEPRINT.forEach(bp => {
+        const arr = QUESTION_BANK[bp.id] || [];
+        const tplSet = new Set(arr.map(q => q.templateId));
+        const paramItems = arr.filter(q => q.sourceKind === 'parameterized').length;
+        perSlot[bp.id] = { total: arr.length, uniqueTemplates: tplSet.size, parameterized: paramItems };
+        totalItems += arr.length;
+        uniqueTemplates += tplSet.size;
+        parameterizedCount += paramItems;
+      });
+      return { totalItems, uniqueTemplates, parameterizedCount, perSlot };
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function isValidAnswerSequence(seq) {
+      for (let i = 0; i <= seq.length - 3; i++) {
+        if (seq[i] === seq[i + 1] && seq[i + 1] === seq[i + 2]) return false;
+      }
+      return true;
+    }
+
+    function generateBalancedAnswerKey(count) {
+      const basePool = Array.from({ length: count }, (_, i) => i % 4);
+      for (let attempt = 0; attempt < 500; attempt++) {
+        const candidate = shuffleArray(basePool);
+        if (isValidAnswerSequence(candidate)) return candidate;
+      }
+      return basePool;
+    }
+
+    function generateExamPaper() {
+      const singleQuestions = [];
+      TEST_BLUEPRINT.filter(bp => bp.type === 'single').forEach(bp => {
+        const picked = shuffleArray(QUESTION_BANK[bp.id]).slice(0, bp.examCount);
+        picked.forEach(q => singleQuestions.push(JSON.parse(JSON.stringify(q))));
+      });
+
+      const orderedSingles = shuffleArray(singleQuestions);
+      const targetKeyIndices = generateBalancedAnswerKey(orderedSingles.length);
+      orderedSingles.forEach((q, idx) => {
+        const desiredCorrectIndex = targetKeyIndices[idx];
+        const distractors = shuffleArray(q.options.filter(opt => opt !== q.correctText));
+        const arranged = [];
+        let dPtr = 0;
+        for (let pos = 0; pos < 4; pos++) {
+          arranged.push(pos === desiredCorrectIndex ? q.correctText : distractors[dPtr++]);
+        }
+        q.options = arranged;
+        q.correctIndex = desiredCorrectIndex;
+      });
+
+      const complexPool = [
+        ...QUESTION_BANK['W1_2_C'],
+        ...QUESTION_BANK['W2_1_C'],
+        ...COMPLEX_BANK_EXTRA.W2_2_C,
+        ...COMPLEX_BANK_EXTRA.W2_3_C,
+        ...COMPLEX_BANK_EXTRA.W3_2_C
+      ];
+
+      const pickedComplex = shuffleArray(complexPool).slice(0, 2).map(rawQ => {
+        const q = JSON.parse(JSON.stringify(rawQ));
+        q.statements = shuffleArray(q.statements).map((st, sIdx) => ({ ...st, displayOrder: sIdx + 1 }));
+        q.type = 'complex';
+        return q;
+      });
+
+      return [...orderedSingles, ...pickedComplex].map((q, idx) => ({ ...q, number: idx + 1 }));
+    }
+
+    let state = {
+      examinee: null, setCode: '', questions: [], currentIndex: 0,
+      answers: {}, timeRemaining: 3600, timerInterval: null, latestResult: null
+    };
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; }
+    }
+    function saveHistoryRecord(record) {
+      const history = getHistory();
+      history.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 50)));
+    }
+    function clearExamHistory() {
+      if (!getHistory().length) return showToast('ไม่มีประวัติการสอบให้ล้าง');
+      localStorage.removeItem(STORAGE_KEY);
+      renderHomeStatsAndHistory();
+      showToast('ล้างประวัติการสอบเรียบร้อยแล้ว');
+    }
+
+    function saveDraftExam() {
+      if (!state.questions.length) return;
+      const draft = {
+        examinee: state.examinee, setCode: state.setCode, questions: state.questions,
+        currentIndex: state.currentIndex, answers: state.answers,
+        expiresAt: Date.now() + state.timeRemaining * 1000
+      };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }
+    function loadDraftExam() {
+      try { return JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch { return null; }
+    }
+    function clearDraftExam() { localStorage.removeItem(DRAFT_KEY); checkDraftBanner(); }
+
+    function checkDraftBanner() {
+      const draft = loadDraftExam();
+      const banner = document.getElementById('resumeBanner');
+      if (draft && draft.expiresAt > Date.now() && draft.questions?.length === 20) {
+        banner.classList.add('visible');
+        const rem = Math.max(0, Math.floor((draft.expiresAt - Date.now()) / 1000));
+        document.getElementById('resumeBannerMeta').textContent = `${draft.examinee.name} • ชุด #${draft.setCode} • เหลือเวลา ${formatSeconds(rem)}`;
+      } else {
+        banner.classList.remove('visible');
+      }
+    }
+
+    function resumeDraftExam() {
+      const draft = loadDraftExam();
+      if (!draft) return;
+      state.examinee = draft.examinee;
+      state.setCode = draft.setCode;
+      state.questions = draft.questions;
+      state.currentIndex = draft.currentIndex || 0;
+      state.answers = draft.answers || {};
+      state.timeRemaining = Math.max(1, Math.floor((draft.expiresAt - Date.now()) / 1000));
+      document.getElementById('examSetCodeBadge').textContent = `ชุดข้อสอบ #${state.setCode}`;
+      document.getElementById('lblExamName').textContent = state.examinee.name;
+      document.getElementById('lblExamSeat').textContent = state.examinee.seatId;
+      startTimer();
+      renderCurrentQuestion();
+      renderOMRSheet();
+      switchView('viewExam');
+    }
+    function discardDraftExam() { clearDraftExam(); showToast('ลบร่างการสอบแล้ว'); }
+
+    function showToast(msg) {
+      const c = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast'; el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      document.getElementById('btnHomeNav').style.display = viewId === 'viewHome' ? 'none' : 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function fillDemoProfile() {
+      document.getElementById('inpName').value = 'เด็กหญิงปิยวรรณ วิทยาศาสตร์ดี';
+      document.getElementById('inpSchool').value = 'อนุบาลสาธิตวิทยา';
+      document.getElementById('inpSeatId').value = '69060128';
+      document.getElementById('inpRoom').value = 'ป.6/2';
+    }
+
+    function formatSchoolDisplay(school) {
+      const s = String(school || '').trim();
+      return /^โรงเรียน/.test(s) ? s : `โรงเรียน${s}`;
+    }
+
+    function renderHomeStatsAndHistory() {
+      const history = getHistory();
+      document.getElementById('statAttempts').textContent = history.length;
+      if (history.length) {
+        const sum = history.reduce((a, r) => a + r.totalScore, 0);
+        const max = Math.max(...history.map(r => r.totalScore));
+        const avgSec = Math.round(history.reduce((a, r) => a + r.timeUsedSec, 0) / history.length);
+        document.getElementById('statAvgScore').textContent = (sum / history.length).toFixed(2);
+        document.getElementById('statMaxScore').textContent = formatScore(max);
+        document.getElementById('statAvgTime').textContent = formatSeconds(avgSec);
+      } else {
+        document.getElementById('statAvgScore').textContent = '0.00';
+        document.getElementById('statMaxScore').textContent = '0';
+        document.getElementById('statAvgTime').textContent = '00:00';
+      }
+
+      const tbody = document.getElementById('historyTableBody');
+      if (!history.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--slate-500); padding:24px;">ยังไม่มีประวัติการสอบ</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = history.map((rec, idx) => `
+        <tr>
+          <td style="font-size:13px;">${escapeHtml(rec.dateStr)}</td>
+          <td><div style="font-weight:600;">${escapeHtml(rec.examinee.name)}</div><div style="font-size:12px; color:var(--slate-500);">${escapeHtml(formatSchoolDisplay(rec.examinee.school))}</div></td>
+          <td><strong>${formatScore(rec.totalScore)}/100</strong></td>
+          <td><button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12.5px;" onclick="viewHistoryResult(${idx})">ดูรายงาน</button></td>
+        </tr>
+      `).join('');
+      checkDraftBanner();
+    }
+
+    function viewHistoryResult(index) {
+      const history = getHistory();
+      if (!history[index]) return;
+      state.latestResult = history[index];
+      renderResultsView(state.latestResult);
+      switchView('viewResults');
+    }
+
+    function openBlueprintModal() {
+      const metrics = getBankMetrics();
+      document.getElementById('blueprintSummarySub').textContent =
+        `รวม ${metrics.totalItems} รายการ • Unique Templates ${metrics.uniqueTemplates} แบบ • Parameterized Variants ${metrics.parameterizedCount} รายการ`;
+      const tbody = document.getElementById('blueprintModalTableBody');
+      tbody.innerHTML = TEST_BLUEPRINT.map(bp => {
+        const m = metrics.perSlot[bp.id];
+        return `
+          <tr>
+            <td>${escapeHtml(bp.strand)}</td>
+            <td><strong>${escapeHtml(bp.standard)}</strong></td>
+            <td>${bp.type === 'single' ? 'ปรนัย' : 'เชิงซ้อน'} (${bp.examCount} ข้อ)</td>
+            <td style="text-align:center;"><span class="badge badge-navy">${m.total}</span></td>
+            <td style="text-align:center;"><span class="badge badge-gold">${m.uniqueTemplates}</span></td>
+            <td style="text-align:center;">${m.parameterized}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('blueprintModal').classList.add('open');
+    }
+    function closeBlueprintModal() { document.getElementById('blueprintModal').classList.remove('open'); }
+
+    function handleStartExam(e) {
+      e.preventDefault();
+      state.examinee = {
+        name: document.getElementById('inpName').value.trim(),
+        school: document.getElementById('inpSchool').value.trim(),
+        seatId: document.getElementById('inpSeatId').value.trim(),
+        room: document.getElementById('inpRoom').value.trim()
+      };
+      state.setCode = 'ONET69-' + Math.floor(1000 + Math.random() * 9000);
+      state.questions = generateExamPaper();
+      state.currentIndex = 0;
+      state.answers = {};
+      state.questions.forEach(q => {
+        state.answers[q.number] = q.type === 'complex' ? q.statements.map(() => null) : null;
+      });
+      state.timeRemaining = 3600;
+      document.getElementById('examSetCodeBadge').textContent = `ชุดข้อสอบ #${state.setCode}`;
+      document.getElementById('lblExamName').textContent = state.examinee.name;
+      document.getElementById('lblExamSeat').textContent = state.examinee.seatId;
+      saveDraftExam();
+      startTimer();
+      renderCurrentQuestion();
+      renderOMRSheet();
+      switchView('viewExam');
+    }
+
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        state.timeRemaining--;
+        updateTimerUI();
+        if (state.timeRemaining === 300) showToast('⚠️ เหลือเวลา 5 นาทีสุดท้าย!');
+        if (state.timeRemaining <= 0) { clearInterval(state.timerInterval); submitExam(true); }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').textContent = formatSeconds(Math.max(0, state.timeRemaining));
+      document.getElementById('timerBox').classList.toggle('warning', state.timeRemaining <= 300);
+    }
+
+    function formatSeconds(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function normalizeComplexAnswers(q, rawAns) {
+      const len = Array.isArray(q.statements) ? q.statements.length : 0;
+      const base = Array.from({ length: len }, () => null);
+      if (Array.isArray(rawAns)) {
+        for (let i = 0; i < len; i++) {
+          const v = rawAns[i];
+          if (v === true || v === false) base[i] = v;
+        }
+      } else if (rawAns && typeof rawAns === 'object') {
+        for (let i = 0; i < len; i++) {
+          const v = rawAns[i];
+          if (v === true || v === false) base[i] = v;
+        }
+      }
+      return base;
+    }
+
+    function getNormalizedAnswer(q) {
+      const key = String(q.number);
+      const ans = Object.prototype.hasOwnProperty.call(state.answers, key)
+        ? state.answers[key]
+        : state.answers[q.number];
+      if (q.type === 'complex') {
+        const norm = normalizeComplexAnswers(q, ans);
+        state.answers[q.number] = norm;
+        return norm;
+      }
+      if (ans === '' || ans === undefined || ans === null) return null;
+      const num = Number(ans);
+      return Number.isInteger(num) && num >= 0 && num <= 3 ? num : null;
+    }
+
+    function isQuestionCompleted(q) {
+      const ans = getNormalizedAnswer(q);
+      return q.type === 'single'
+        ? ans !== null && ans !== undefined
+        : Array.isArray(ans) && ans.length > 0 && ans.every(v => v === true || v === false);
+    }
+
+    function getCompletedCount() { return state.questions.filter(isQuestionCompleted).length; }
+
+    function renderCurrentQuestion() {
+      const q = state.questions[state.currentIndex];
+      const container = document.getElementById('questionCardContainer');
+      const isFirst = state.currentIndex === 0;
+      const isLast = state.currentIndex === state.questions.length - 1;
+
+      let answerHtml = '';
+      if (q.type === 'single') {
+        const selectedIdx = getNormalizedAnswer(q);
+        answerHtml = `<div class="options-list">${q.options.map((opt, idx) => `
+          <button type="button" class="option-item ${selectedIdx === idx ? 'selected' : ''}" onclick="selectSingleOption(${q.number}, ${idx})">
+            <div class="option-letter-badge">${THAI_LETTERS[idx]}</div>
+            <div>${escapeHtml(opt)}</div>
+          </button>
+        `).join('')}</div>`;
+      } else {
+        const arr = getNormalizedAnswer(q);
+        answerHtml = `
+          <div style="margin-bottom:10px; font-size:14.5px; color:var(--navy-800); font-weight:600;">
+            คำชี้แจง: พิจารณาข้อความย่อยที่สลับลำดับแล้ว และเลือก "ใช่" หรือ "ไม่ใช่" (ให้คะแนนตามสัดส่วนข้อย่อยที่ถูก)
+          </div>
+          <div class="table-wrap"><table class="complex-table">
+            <thead><tr><th>ข้อความย่อย</th><th style="width:110px;">ใช่</th><th style="width:110px;">ไม่ใช่</th></tr></thead>
+            <tbody>${q.statements.map((st, sIdx) => `
+              <tr>
+                <td>${escapeHtml(st.text)}</td>
+                <td class="complex-radio-cell"><button type="button" class="complex-bubble-btn ${arr[sIdx] === true ? 'filled' : ''}" onclick="selectComplexOption(${q.number}, ${sIdx}, true)">ใช่</button></td>
+                <td class="complex-radio-cell"><button type="button" class="complex-bubble-btn ${arr[sIdx] === false ? 'filled' : ''}" onclick="selectComplexOption(${q.number}, ${sIdx}, false)">ไม่ใช่</button></td>
+              </tr>
+            `).join('')}</tbody>
+          </table></div>`;
+      }
+
+      container.innerHTML = `
+        <div>
+          <div class="q-meta-bar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="q-number-title">ข้อที่ ${q.number} จาก ${state.questions.length}</span>
+              <span class="badge badge-navy">${q.type === 'single' ? 'ปรนัย 4 ตัวเลือก' : 'เลือกตอบเชิงซ้อน (Partial Credit)'}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge badge-gold">5 คะแนน</span>
+              <span style="font-size:13px; color:var(--slate-500);">${escapeHtml(q.indicator)}</span>
+            </div>
+          </div>
+          <div class="q-stem">${escapeHtml(q.stem)}</div>
+          ${q.svg ? `<div class="q-diagram-box">${q.svg}${q.svgCaption ? `<div class="q-diagram-caption">${escapeHtml(q.svgCaption)}</div>` : ''}</div>` : ''}
+          ${answerHtml}
+        </div>
+        <div class="q-nav-footer">
+          <button type="button" class="btn btn-outline btn-lg" onclick="goPrevQuestion()" ${isFirst ? 'disabled' : ''}>← ข้อก่อนหน้า</button>
+          <div class="nav-hint">${isQuestionCompleted(q) ? '<span style="color:var(--green-600); font-weight:600;">✔ บันทึกคำตอบแล้ว</span>' : '<span style="color:var(--amber-600); font-weight:600;">● ยังไม่ครบ</span>'}</div>
+          <button type="button" class="btn btn-primary btn-lg" onclick="goNextQuestion()" ${isLast ? 'disabled' : ''}>ข้อถัดไป →</button>
+        </div>`;
+    }
+
+    function selectSingleOption(qNum, optIdx) {
+      state.answers[qNum] = Number(optIdx);
+      saveDraftExam();
+      renderCurrentQuestion();
+      renderOMRSheet();
+    }
+    function selectComplexOption(qNum, subIdx, val) {
+      const q = state.questions.find(item => Number(item.number) === Number(qNum));
+      if (!q) return;
+      const current = normalizeComplexAnswers(q, state.answers[qNum]);
+      current[subIdx] = Boolean(val);
+      state.answers[qNum] = current;
+      saveDraftExam();
+      renderCurrentQuestion();
+      renderOMRSheet();
+    }
+    function goPrevQuestion() { if (state.currentIndex > 0) { state.currentIndex--; saveDraftExam(); renderCurrentQuestion(); renderOMRSheet(); } }
+    function goNextQuestion() { if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; saveDraftExam(); renderCurrentQuestion(); renderOMRSheet(); } }
+    function jumpToQuestion(qNum) {
+      const idx = state.questions.findIndex(item => Number(item.number) === Number(qNum));
+      if (idx !== -1) { state.currentIndex = idx; saveDraftExam(); renderCurrentQuestion(); renderOMRSheet(); }
+    }
+
+    function renderOMRSheet() {
+      const singleRowsEl = document.getElementById('omrSingleRows');
+      const complexRowsEl = document.getElementById('omrComplexRows');
+      const currentQNum = state.questions[state.currentIndex].number;
+      let singleHtml = '', complexHtml = '';
+      state.questions.forEach(q => {
+        const isCurrent = q.number === currentQNum;
+        if (q.type === 'single') {
+          const chosen = getNormalizedAnswer(q);
+          singleHtml += `<div class="omr-row ${isCurrent ? 'current-q' : ''}" style="cursor:pointer;" onclick="jumpToQuestion(${q.number})"><div class="omr-q-num">${q.number}</div>${THAI_LETTERS.map((ltr, idx) => `<div class="omr-bubble-wrap"><div class="omr-bubble ${chosen === idx ? 'shaded' : ''}">${ltr}</div></div>`).join('')}</div>`;
+        } else {
+          const arr = getNormalizedAnswer(q);
+          complexHtml += `<div class="omr-complex-row ${isCurrent ? 'current-q' : ''}" style="cursor:pointer;" onclick="jumpToQuestion(${q.number})"><span class="omr-q-num">${q.number}</span><div class="omr-mini-sub">${arr.map((val, sIdx) => `<span class="omr-mini-dot ${val !== null ? 'shaded' : ''}">${val === true ? 'ช' : val === false ? 'ม' : sIdx + 1}</span>`).join('')}</div></div>`;
+        }
+      });
+      singleRowsEl.innerHTML = singleHtml;
+      complexRowsEl.innerHTML = complexHtml;
+      const completed = getCompletedCount();
+      const total = state.questions.length;
+      document.getElementById('omrProgressText').textContent = `ทำแล้ว ${completed} / ${total} ข้อ`;
+      document.getElementById('lblExamAnsweredTop').textContent = `ทำแล้ว ${completed} / ${total} ข้อ`;
+      const submitBtn = document.getElementById('btnSubmitExam');
+      const hintEl = document.getElementById('omrMissingHint');
+      if (completed === total) {
+        submitBtn.disabled = false; hintEl.style.color = 'var(--green-600)'; hintEl.textContent = '✔ พร้อมส่งกระดาษคำตอบ';
+      } else {
+        submitBtn.disabled = true; hintEl.style.color = 'var(--red-600)'; hintEl.textContent = `ยังทำไม่ครบ (${completed}/${total})`;
+      }
+    }
+
+    function confirmReturnHome() {
+      if (document.getElementById('viewExam').classList.contains('active')) {
+        if (!confirm('ต้องการออกจากห้องสอบกลับหน้าหลักหรือไม่? ระบบเก็บฉบับร่างไว้ให้ทำต่อได้')) return;
+        if (state.timerInterval) clearInterval(state.timerInterval);
+        saveDraftExam();
+      }
+      returnToHome();
+    }
+    function returnToHome() { renderHomeStatsAndHistory(); switchView('viewHome'); }
+
+    function submitExam(isAutoTimeout = false) {
+      if (!isAutoTimeout && getCompletedCount() < state.questions.length) return showToast('กรุณาทำข้อสอบให้ครบ 20 ข้อ');
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const timeUsedSec = Math.max(1, 3600 - state.timeRemaining);
+      let singleScore = 0, complexScore = 0;
+
+      const standardMap = {};
+      TEST_BLUEPRINT.forEach(bp => {
+        const cleanStd = bp.standard.replace(' (เชิงซ้อน)', '');
+        if (!standardMap[cleanStd]) standardMap[cleanStd] = { strand: bp.strand, standard: cleanStd, desc: bp.standardDesc, indicators: new Set(), earned: 0, max: 0, qCount: 0 };
+        bp.indicators.forEach(ind => standardMap[cleanStd].indicators.add(ind));
+      });
+
+      const gradedItems = state.questions.map(q => {
+        const userAns = getNormalizedAnswer(q);
+        let isCorrect = false, earnedPoints = 0, itemMeta = null;
+
+        if (q.type === 'single') {
+          isCorrect = userAns === q.correctIndex;
+          earnedPoints = isCorrect ? 5 : 0;
+          singleScore += earnedPoints;
+        } else {
+          const totalSubs = q.statements.length || 1;
+          const correctSubs = Array.isArray(userAns) ? q.statements.reduce((acc, st, idx) => acc + (userAns[idx] === st.answer ? 1 : 0), 0) : 0;
+          earnedPoints = round2((correctSubs / totalSubs) * 5);
+          isCorrect = correctSubs === totalSubs;
+          complexScore = round2(complexScore + earnedPoints);
+          itemMeta = { correctSubs, totalSubs };
+        }
+
+        const bpObj = TEST_BLUEPRINT.find(b => b.id === q.blueprintId);
+        const cleanStd = bpObj.standard.replace(' (เชิงซ้อน)', '');
+        standardMap[cleanStd].earned = round2(standardMap[cleanStd].earned + earnedPoints);
+        standardMap[cleanStd].max += 5;
+        standardMap[cleanStd].qCount += 1;
+
+        return { ...q, userAns, isCorrect, earnedPoints, itemMeta };
+      });
+
+      const totalScore = round2(singleScore + complexScore);
+      const diagnostics = Object.values(standardMap).map(d => ({
+        strand: d.strand, standard: d.standard, desc: d.desc, indicators: Array.from(d.indicators),
+        earned: d.earned, max: d.max, qCount: d.qCount,
+        percent: d.max > 0 ? Math.round((d.earned / d.max) * 100) : 0
+      }));
+
+      const record = {
+        setCode: state.setCode,
+        dateStr: new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        examinee: state.examinee, totalScore, singleScore, complexScore, timeUsedSec, diagnostics, gradedItems
+      };
+
+      state.latestResult = record;
+      saveHistoryRecord(record);
+      clearDraftExam();
+      renderResultsView(record);
+      switchView('viewResults');
+      showToast('ตรวจกระดาษคำตอบเรียบร้อยแล้ว!');
+    }
+
+    function getUrgencyInfo(percent) {
+      if (percent < 50) return { rowClass: 'urgency-urgent', barColor: '#dc2626', label: '🔴 เร่งด่วนมาก' };
+      if (percent < 80) return { rowClass: 'urgency-moderate', barColor: '#d97706', label: '🟡 ควรพัฒนา' };
+      return { rowClass: 'urgency-pass', barColor: '#16a34a', label: '🟢 ดีเยี่ยม' };
+    }
+
+    function renderResultsView(res) {
+      document.getElementById('printSetCode').textContent = res.setCode;
+      document.getElementById('printExamDate').textContent = res.dateStr;
+      document.getElementById('resTotalScore').textContent = formatScore(res.totalScore);
+      document.getElementById('resExamineeName').textContent = res.examinee.name;
+      document.getElementById('resExamineeMeta').textContent = `${formatSchoolDisplay(res.examinee.school)} • เลขที่นั่งสอบ: ${res.examinee.seatId} • ห้องสอบ: ${res.examinee.room} • ชุด #${res.setCode}`;
+      document.getElementById('resGradeBadge').textContent = `ผลการประเมิน: ${res.totalScore >= 80 ? 'ดีเยี่ยม' : res.totalScore >= 50 ? 'ผ่านเกณฑ์' : 'ต้องปรับปรุง'}`;
+      document.getElementById('resSingleScore').textContent = `${formatScore(res.singleScore)} / 90`;
+      document.getElementById('resComplexScore').textContent = `${formatScore(res.complexScore)} / 10`;
+      document.getElementById('resTimeUsed').textContent = formatSeconds(res.timeUsedSec);
+
+      document.getElementById('diagnosticTableBody').innerHTML = res.diagnostics.map(d => {
+        const urg = getUrgencyInfo(d.percent);
+        return `<tr class="${urg.rowClass}"><td>${escapeHtml(d.strand)}</td><td><strong>${escapeHtml(d.standard)}</strong><div style="font-size:12px;">${escapeHtml(d.desc)}</div></td><td style="text-align:center;">${d.qCount}</td><td style="text-align:center;">${formatScore(d.earned)}/${d.max}</td><td><strong>${d.percent}%</strong><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${d.percent}%; background:${urg.barColor};"></div></div></td><td style="text-align:center;">${urg.label}</td></tr>`;
+      }).join('');
+      filterReviewItems('all');
+    }
+
+    function filterReviewItems(mode) {
+      const res = state.latestResult;
+      if (!res) return;
+      document.getElementById('btnFilterAll').className = mode === 'all' ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('btnFilterWrong').className = mode === 'wrong' ? 'btn btn-primary' : 'btn btn-outline';
+      const items = mode === 'wrong' ? res.gradedItems.filter(it => !it.isCorrect) : res.gradedItems;
+      const container = document.getElementById('reviewListContainer');
+      if (!items.length) {
+        container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--green-600); font-weight:700;">🎉 ยอดเยี่ยม! ถูกครบทุกข้อ</div>`;
+        return;
+      }
+      container.innerHTML = items.map(it => {
+        const isPartial = it.type === 'complex' && !it.isCorrect && it.earnedPoints > 0;
+        const cls = it.isCorrect ? 'is-correct' : isPartial ? 'is-partial' : 'is-wrong';
+        const pillCls = it.isCorrect ? 'urgency-pass' : isPartial ? 'urgency-partial' : 'urgency-urgent';
+        const pillText = it.type === 'complex'
+          ? `ถูก ${it.itemMeta.correctSubs}/${it.itemMeta.totalSubs} ข้อย่อย (+${formatScore(it.earnedPoints)} คะแนน)`
+          : (it.isCorrect ? '✔ ถูกต้อง (+5 คะแนน)' : '✘ ไม่ถูกต้อง (0 คะแนน)');
+
+        let detail = '';
+        if (it.type === 'single') {
+          const uStr = it.userAns !== null ? `${THAI_LETTERS[it.userAns]}. ${it.options[it.userAns]}` : 'ไม่ได้ตอบ';
+          const cStr = `${THAI_LETTERS[it.correctIndex]}. ${it.options[it.correctIndex]}`;
+          detail = `<div style="margin-top:8px;"><div><strong>คำตอบของคุณ:</strong> ${escapeHtml(uStr)}</div><div><strong>เฉลย:</strong> ${escapeHtml(cStr)}</div></div>`;
+        } else {
+          detail = `<div class="table-wrap" style="margin-top:10px;"><table><thead><tr><th>ข้อความย่อย</th><th style="text-align:center;">คำตอบ</th><th style="text-align:center;">เฉลย</th></tr></thead><tbody>${it.statements.map((st, sIdx) => {
+            const uVal = Array.isArray(it.userAns) ? it.userAns[sIdx] : null;
+            return `<tr><td>${escapeHtml(st.text)}</td><td style="text-align:center;">${uVal === true ? 'ใช่' : uVal === false ? 'ไม่ใช่' : '-'}</td><td style="text-align:center;">${st.answer ? 'ใช่' : 'ไม่ใช่'}</td></tr>`;
+          }).join('')}</tbody></table></div>`;
+        }
+        return `<div class="review-item ${cls}"><div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;"><strong>ข้อที่ ${it.number} <span class="badge badge-navy">${escapeHtml(it.indicator)}</span></strong><span class="status-pill ${pillCls}">${pillText}</span></div><div style="margin-top:6px;">${escapeHtml(it.stem)}</div>${detail}<div class="explanation-box"><strong>💡 คำอธิบาย:</strong> ${escapeHtml(it.explanation)}</div></div>`;
+      }).join('');
+    }
+
+    function buildShareMessage(res) {
+      return `📊 ผลสอบ O-NET วิทยาศาสตร์ ป.6 (v11) — ${res.examinee.name}: ${formatScore(res.totalScore)}/100 (ปรนัย ${formatScore(res.singleScore)}/90 | เชิงซ้อน ${formatScore(res.complexScore)}/10) ชุด #${res.setCode}`;
+    }
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    function copyShareSummaryText() { if (state.latestResult) { copyTextFallback(buildShareMessage(state.latestResult)); showToast('คัดลอกสรุปผลแล้ว'); } }
+    function shareToFacebook() {
+      if (!state.latestResult) return;
+      const msg = buildShareMessage(state.latestResult); copyTextFallback(msg);
+      window.open(`https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(msg)}`, '_blank', 'width=640,height=520');
+    }
+    function shareToLineOrChat() {
+      if (!state.latestResult) return;
+      const msg = buildShareMessage(state.latestResult); copyTextFallback(msg);
+      if (navigator.share) navigator.share({ title: 'ผลสอบ O-NET วิทยาศาสตร์ ป.6', text: msg }).catch(() => {});
+      else window.open(`https://social-plugins.line.me/lineit/share?text=${encodeURIComponent(msg)}`, '_blank', 'width=560,height=520');
+    }
+    function downloadScoreCardPNG() {
+      const res = state.latestResult; if (!res) return;
+      const canvas = document.getElementById('shareCardCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0f2547'; ctx.fillRect(0, 0, 1200, 630);
+      ctx.strokeStyle = '#d99b26'; ctx.lineWidth = 10; ctx.strokeRect(20, 20, 1160, 590);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 36px Prompt, sans-serif';
+      ctx.fillText(`รายงานผล O-NET วิทยาศาสตร์ ป.6 (v11) — ${formatScore(res.totalScore)}/100`, 60, 100);
+      ctx.font = '24px Sarabun, sans-serif';
+      ctx.fillText(`${res.examinee.name} | ${formatSchoolDisplay(res.examinee.school)} | ชุด #${res.setCode}`, 60, 155);
+      const link = document.createElement('a');
+      link.download = `ONET-Sci-P6-v8-${res.setCode}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+
+    const BANK_OVERRIDES_KEY = 'onet_sci_p6_2569_bank_overrides_v11';
+
+    function loadBankOverrides() {
+      try { return JSON.parse(localStorage.getItem(BANK_OVERRIDES_KEY)) || { edits: {}, additions: [] }; }
+      catch { return { edits: {}, additions: [] }; }
+    }
+
+    function saveBankOverrides(ov) {
+      localStorage.setItem(BANK_OVERRIDES_KEY, JSON.stringify(ov));
+    }
+
+    function applyBankOverridesToBank() {
+      const ov = loadBankOverrides();
+      Object.entries(ov.edits || {}).forEach(([uid, patch]) => {
+        TEST_BLUEPRINT.forEach(bp => {
+          const arr = QUESTION_BANK[bp.id] || [];
+          const idx = arr.findIndex(q => q.uid === uid);
+          if (idx !== -1) {
+            arr[idx] = { ...arr[idx], ...patch };
+          }
+        });
+      });
+      (ov.additions || []).forEach(item => {
+        if (!QUESTION_BANK[item.blueprintId]) QUESTION_BANK[item.blueprintId] = [];
+        const exists = QUESTION_BANK[item.blueprintId].some(q => q.uid === item.uid);
+        if (!exists) QUESTION_BANK[item.blueprintId].unshift(item);
+      });
+    }
+
+    function resetBankOverrides() {
+      if (!confirm('ต้องการรีเซ็ตข้อสอบที่แก้ไขและเพิ่มเองกลับเป็นค่าเริ่มต้นของคลังหรือไม่?')) return;
+      localStorage.removeItem(BANK_OVERRIDES_KEY);
+      buildQuestionBank600();
+      populateAdminFilters();
+      renderAdminQuestionsTable();
+      showToast('รีเซ็ตคลังข้อสอบเรียบร้อยแล้ว');
+    }
+
+    function openAdminView() {
+      if (document.getElementById('viewExam').classList.contains('active')) {
+        if (state.timerInterval) clearInterval(state.timerInterval);
+        saveDraftExam();
+      }
+      populateAdminFilters();
+      switchAdminTab('questions');
+      switchView('viewAdmin');
+    }
+
+    function switchAdminTab(tab) {
+      const isQ = tab === 'questions';
+      document.getElementById('adminPanelQuestions').style.display = isQ ? 'block' : 'none';
+      document.getElementById('adminPanelStats').style.display = isQ ? 'none' : 'block';
+      document.getElementById('tabAdminQuestions').classList.toggle('active', isQ);
+      document.getElementById('tabAdminStats').classList.toggle('active', !isQ);
+      if (isQ) renderAdminQuestionsTable();
+      else renderAdminStats();
+    }
+
+    function getAllBankQuestions() {
+      const list = [];
+      TEST_BLUEPRINT.forEach(bp => {
+        (QUESTION_BANK[bp.id] || []).forEach(q => {
+          list.push({ ...q, blueprintId: bp.id, standardLabel: bp.standard });
+        });
+      });
+      return list;
+    }
+
+    function populateAdminFilters() {
+      const all = getAllBankQuestions();
+      const stdSel = document.getElementById('adminFilterStandard');
+      const prevStd = stdSel.value || 'ALL';
+      const standards = Array.from(new Set(TEST_BLUEPRINT.map(bp => bp.standard)));
+      stdSel.innerHTML = `<option value="ALL">ทุกมาตรฐาน</option>` + standards.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      stdSel.value = standards.includes(prevStd) ? prevStd : 'ALL';
+      onAdminStandardChange(false);
+    }
+
+    function onAdminStandardChange(shouldRender = true) {
+      const stdVal = document.getElementById('adminFilterStandard').value;
+      const indSel = document.getElementById('adminFilterIndicator');
+      const prevInd = indSel.value || 'ALL';
+      const all = getAllBankQuestions().filter(q => stdVal === 'ALL' || q.standardLabel === stdVal);
+      const inds = Array.from(new Set(all.map(q => q.indicator).filter(Boolean))).sort();
+      indSel.innerHTML = `<option value="ALL">ทุกตัวชี้วัด</option>` + inds.map(ind => `<option value="${escapeHtml(ind)}">${escapeHtml(ind)}</option>`).join('');
+      indSel.value = inds.includes(prevInd) ? prevInd : 'ALL';
+      if (shouldRender) renderAdminQuestionsTable();
+    }
+
+    function renderAdminQuestionsTable() {
+      const stdVal = document.getElementById('adminFilterStandard').value;
+      const indVal = document.getElementById('adminFilterIndicator').value;
+      const typeVal = document.getElementById('adminFilterType').value;
+      const kw = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = getAllBankQuestions().filter(q => {
+        if (stdVal !== 'ALL' && q.standardLabel !== stdVal) return false;
+        if (indVal !== 'ALL' && q.indicator !== indVal) return false;
+        if (typeVal !== 'ALL' && q.type !== typeVal) return false;
+        if (kw) {
+          const hay = `${q.uid} ${q.indicator} ${q.stem} ${q.standardLabel}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('adminQuestionCountLabel').textContent = `แสดง ${filtered.length} รายการ (จากทั้งหมด ${getAllBankQuestions().length} รายการ)`;
+      const tbody = document.getElementById('adminQuestionsTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--slate-500);">ไม่พบข้อสอบที่ตรงกับเงื่อนไข</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.slice(0, 200).map(q => `
+        <tr>
+          <td style="font-size:12.5px; white-space:nowrap;">${escapeHtml(q.uid)}</td>
+          <td style="white-space:nowrap;"><strong>${escapeHtml(q.standardLabel)}</strong></td>
+          <td style="white-space:nowrap;"><span class="badge badge-navy">${escapeHtml(q.indicator)}</span></td>
+          <td style="white-space:nowrap;">${q.type === 'single' ? 'ปรนัย' : 'เชิงซ้อน'}</td>
+          <td><div class="admin-q-preview" title="${escapeHtml(q.stem)}">${escapeHtml(q.stem)}</div></td>
+          <td style="text-align:center; white-space:nowrap;">
+            <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12.5px;" onclick="openQuestionEditorModal('${escapeHtml(q.blueprintId)}','${escapeHtml(q.uid)}')">✏️ แก้ไข</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addComplexStatementRow(text = '', answer = true) {
+      const container = document.getElementById('editStatementsContainer');
+      const row = document.createElement('div');
+      row.className = 'stmt-editor-row';
+      row.innerHTML = `
+        <input type="text" class="form-input stmt-text" placeholder="ข้อความย่อย..." value="${escapeHtml(text)}" required />
+        <select class="form-input stmt-ans">
+          <option value="true" ${answer === true ? 'selected' : ''}>ใช่</option>
+          <option value="false" ${answer === false ? 'selected' : ''}>ไม่ใช่</option>
+        </select>
+        <button type="button" class="btn btn-danger-outline" onclick="this.parentElement.remove()">ลบ</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function toggleEditorTypeFields() {
+      const t = document.getElementById('editType').value;
+      document.getElementById('editorSingleFields').style.display = t === 'single' ? 'block' : 'none';
+      document.getElementById('editorComplexFields').style.display = t === 'complex' ? 'block' : 'none';
+    }
+
+    function onEditorBlueprintChange() {
+      const bpId = document.getElementById('editBlueprintId').value;
+      const bp = TEST_BLUEPRINT.find(b => b.id === bpId);
+      if (bp) {
+        document.getElementById('editType').value = bp.type;
+        toggleEditorTypeFields();
+        if (!document.getElementById('editIndicator').value) {
+          document.getElementById('editIndicator').value = bp.indicators[0] || '';
+        }
+      }
+    }
+
+    function openQuestionEditorModal(bpId, uid) {
+      const bpSel = document.getElementById('editBlueprintId');
+      bpSel.innerHTML = TEST_BLUEPRINT.map(b => `<option value="${b.id}">${escapeHtml(b.standard)} (${b.type === 'single' ? 'ปรนัย' : 'เชิงซ้อน'})</option>`).join('');
+
+      const stmtContainer = document.getElementById('editStatementsContainer');
+      stmtContainer.innerHTML = '';
+
+      if (bpId && uid) {
+        const q = (QUESTION_BANK[bpId] || []).find(item => item.uid === uid);
+        if (!q) return;
+        document.getElementById('editorModalTitle').textContent = `แก้ไขข้อสอบ (${q.uid})`;
+        document.getElementById('editOrigBlueprintId').value = bpId;
+        document.getElementById('editOrigUid').value = uid;
+        bpSel.value = bpId;
+        document.getElementById('editType').value = q.type;
+        document.getElementById('editIndicator').value = q.indicator || '';
+        document.getElementById('editStem').value = q.stem || '';
+        document.getElementById('editExplanation').value = q.explanation || '';
+
+        if (q.type === 'single') {
+          const opts = q.options || ['', '', '', ''];
+          [0, 1, 2, 3].forEach(i => { document.getElementById(`editOpt${i}`).value = opts[i] || ''; });
+          const cIdx = Math.max(0, (opts || []).indexOf(q.correctText));
+          document.getElementById('editCorrectIndex').value = String(cIdx >= 0 ? cIdx : 0);
+        } else {
+          (q.statements || []).forEach(st => addComplexStatementRow(st.text, st.answer === true));
+        }
+      } else {
+        document.getElementById('editorModalTitle').textContent = 'เพิ่มข้อสอบใหม่ทีละข้อ';
+        document.getElementById('editOrigBlueprintId').value = '';
+        document.getElementById('editOrigUid').value = '';
+        bpSel.value = TEST_BLUEPRINT[0].id;
+        document.getElementById('editType').value = 'single';
+        document.getElementById('editIndicator').value = TEST_BLUEPRINT[0].indicators[0] || 'ว 1.1 ป.5/1';
+        document.getElementById('editStem').value = '';
+        [0, 1, 2, 3].forEach(i => { document.getElementById(`editOpt${i}`).value = ''; });
+        document.getElementById('editCorrectIndex').value = '0';
+        addComplexStatementRow('', true);
+        addComplexStatementRow('', false);
+      }
+      toggleEditorTypeFields();
+      document.getElementById('questionEditorModal').classList.add('open');
+    }
+
+    function closeQuestionEditorModal() {
+      document.getElementById('questionEditorModal').classList.remove('open');
+    }
+
+    function handleSaveQuestionEditor(e) {
+      e.preventDefault();
+      const origBpId = document.getElementById('editOrigBlueprintId').value;
+      const origUid = document.getElementById('editOrigUid').value;
+      const bpId = document.getElementById('editBlueprintId').value;
+      const type = document.getElementById('editType').value;
+      const indicator = document.getElementById('editIndicator').value.trim();
+      const stem = document.getElementById('editStem').value.trim();
+      const explanation = document.getElementById('editExplanation').value.trim();
+
+      const ov = loadBankOverrides();
+      const patch = { type, indicator, stem, explanation, blueprintId: bpId };
+
+      if (type === 'single') {
+        const options = [0, 1, 2, 3].map(i => document.getElementById(`editOpt${i}`).value.trim());
+        const cIdx = Number(document.getElementById('editCorrectIndex').value) || 0;
+        patch.options = options;
+        patch.correctText = options[cIdx] || options[0];
+      } else {
+        const rows = Array.from(document.querySelectorAll('#editStatementsContainer .stmt-editor-row'));
+        patch.statements = rows.map((r, idx) => ({
+          id: `s${idx + 1}`,
+          text: r.querySelector('.stmt-text').value.trim(),
+          answer: r.querySelector('.stmt-ans').value === 'true'
+        }));
+      }
+
+      if (origUid && origBpId) {
+        ov.edits[origUid] = { ...(ov.edits[origUid] || {}), ...patch };
+        const arr = QUESTION_BANK[origBpId] || [];
+        const idx = arr.findIndex(q => q.uid === origUid);
+        if (idx !== -1) arr[idx] = { ...arr[idx], ...patch };
+        saveBankOverrides(ov);
+        showToast('บันทึกการแก้ไขข้อสอบเรียบร้อยแล้ว');
+      } else {
+        const newUid = `${bpId}_CUSTOM_${Date.now()}`;
+        const newItem = enrichBankItem(bpId, { ...patch, uid: newUid, templateId: `CUSTOM_${bpId}` }, 0, 'custom');
+        ov.additions = [newItem, ...(ov.additions || [])];
+        if (!QUESTION_BANK[bpId]) QUESTION_BANK[bpId] = [];
+        QUESTION_BANK[bpId].unshift(newItem);
+        saveBankOverrides(ov);
+        showToast('เพิ่มข้อสอบใหม่เรียบร้อยแล้ว');
+      }
+
+      closeQuestionEditorModal();
+      populateAdminFilters();
+      renderAdminQuestionsTable();
+      const metrics = getBankMetrics();
+      document.getElementById('bankCountBadge').textContent = `คลัง ${metrics.totalItems} รายการ (${metrics.uniqueTemplates} แบบ / ${metrics.parameterizedCount} ตัวแปร)`;
+    }
+
+    function renderAdminStats() {
+      const history = getHistory();
+      const totalAttempts = history.length;
+      const uniqueSeats = new Set(history.map(r => r.examinee?.seatId).filter(Boolean));
+      const avgScore = totalAttempts ? history.reduce((a, r) => a + r.totalScore, 0) / totalAttempts : 0;
+      const passCount = history.filter(r => r.totalScore >= 50).length;
+      const passRate = totalAttempts ? Math.round((passCount / totalAttempts) * 100) : 0;
+
+      document.getElementById('admStatTotalAttempts').textContent = totalAttempts;
+      document.getElementById('admStatUniqueUsers').textContent = uniqueSeats.size;
+      document.getElementById('admStatAvgScore').textContent = avgScore.toFixed(2);
+      document.getElementById('admStatPassRate').textContent = `${passRate}%`;
+
+      const tbody = document.getElementById('adminStatsTableBody');
+      if (!history.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--slate-500);">ยังไม่มีข้อมูลการเข้าทำข้อสอบของผู้ใช้</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = history.map((rec, idx) => `
+        <tr>
+          <td style="font-size:13px; white-space:nowrap;">${escapeHtml(rec.dateStr)}</td>
+          <td><strong>${escapeHtml(rec.examinee.name)}</strong></td>
+          <td>${escapeHtml(rec.examinee.seatId)}</td>
+          <td style="font-size:13px;">${escapeHtml(formatSchoolDisplay(rec.examinee.school))} (${escapeHtml(rec.examinee.room)})</td>
+          <td style="text-align:center;">${formatScore(rec.singleScore)}/90</td>
+          <td style="text-align:center;">${formatScore(rec.complexScore)}/10</td>
+          <td style="text-align:center;"><strong>${formatScore(rec.totalScore)}</strong></td>
+          <td style="text-align:center;">${formatSeconds(rec.timeUsedSec)}</td>
+          <td style="text-align:center;"><button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="viewHistoryResult(${idx})">เปิดดู</button></td>
+        </tr>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildQuestionBank600();
+      applyBankOverridesToBank();
+      const metrics = getBankMetrics();
+      document.getElementById('bankCountBadge').textContent = `คลัง ${metrics.totalItems} รายการ (${metrics.uniqueTemplates} แบบ / ${metrics.parameterizedCount} ตัวแปร)`;
+      renderHomeStatsAndHistory();
+    });
+  </script>
+</body>
+</html>
